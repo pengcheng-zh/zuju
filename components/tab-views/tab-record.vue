@@ -1,0 +1,443 @@
+<template>
+	<view class="record-page tab-view-root" v-show="active">
+		<!-- 上部分：总对局、获胜、胜率、奖励圈 -->
+		<view class="stats-card">
+			<view class="stat-item">
+				<text class="stat-value">{{ stats?.joinMatchCount || 0 }}</text>
+				<text class="stat-label">总对局</text>
+			</view>
+			<view class="stat-item">
+				<text class="stat-value">{{ stats?.winnerCount || 0 }}</text>
+				<text class="stat-label">获胜</text>
+			</view>
+			<view class="stat-item">
+				<text class="stat-value">{{ stats?.winnerRate || 0 }}%</text>
+				<text class="stat-label">胜率</text>
+			</view>
+			<view class="stat-item">
+				<text class="stat-value">{{ stats?.enterFinalCount || 0 }}</text>
+				<text class="stat-label">奖励圈</text>
+			</view>
+		</view>
+
+		<!-- 下部分：筛选 + 对局记录列表 -->
+		<view class="filter-row">
+			<view class="filter-item" @tap="openTimePopup">
+				<text class="filter-label">时间</text>
+				<view class="filter-value-wrap">
+					<text class="filter-value">{{ currentTimeLabel }}</text>
+					<text class="filter-arrow">▼</text>
+				</view>
+			</view>
+			<view class="filter-item" @tap="openTypePopup">
+				<text class="filter-label">对局类型</text>
+				<view class="filter-value-wrap">
+					<text class="filter-value">{{ currentTypeLabel }}</text>
+					<text class="filter-arrow">▼</text>
+				</view>
+			</view>
+		</view>
+
+		<scroll-view class="list-scroll" scroll-y>
+			<view v-if="listLoading" class="loading">加载中...</view>
+			<view v-else-if="!recordList.length" class="empty">暂无对局记录</view>
+			<view v-else class="record-list">
+				<view v-for="item in recordList" :key="item.id" class="record-item" @tap="goDetail(item.matchId || item.id)">
+					<!-- 顶行：比赛名称 + 名次标签 -->
+					<view class="record-top">
+						<text class="record-name">{{ item.matchName|| '未命名比赛' }}</text>
+						<view class="record-rank-tag" :class="rankTagClass(item)">{{ rankLabel(item) }}</view>
+					</view>
+					<!-- 中行：店铺名称 -->
+					<view class="record-store">
+						<text class="store-dot">●</text>
+						<text>{{ item.storeName || '--' }}</text>
+					</view>
+					<!-- 底行：比赛时间 + 最终得分 -->
+					<view class="record-bottom">
+						<text class="record-time">{{ formatTime(item.matchTime) }}</text>
+						<view class="record-score">
+							<text class="score-label">得分</text>
+							<text class="score-value">{{ item.finalScore?? '--' }}</text>
+						</view>
+					</view>
+				</view>
+			</view>
+		</scroll-view>
+
+		<!-- 时间选择 popup -->
+		<uni-popup ref="timePopup" type="bottom" borderRadius="24rpx 24rpx 0 0" background-color="#f0c4d8">
+			<view class="record-popup">
+				<view class="record-popup-title">选择时间</view>
+				<scroll-view scroll-y class="record-popup-list">
+					<view
+						v-for="opt in timeOptions"
+						:key="opt.value"
+						class="record-popup-item"
+						:class="{ active: pendingTimeFilter === opt.value }"
+						@tap="pendingTimeFilter = opt.value"
+					>
+						<text>{{ opt.label }}</text>
+						<text v-if="pendingTimeFilter === opt.value" class="record-popup-check">✓</text>
+					</view>
+				</scroll-view>
+				<view class="record-popup-actions">
+					<view class="record-popup-btn cancel" @tap="closeTimePopup">取消</view>
+					<view class="record-popup-btn confirm" @tap="confirmTime">确定</view>
+				</view>
+			</view>
+		</uni-popup>
+
+		<!-- 对局类型选择 popup -->
+		<uni-popup ref="typePopup" type="bottom" borderRadius="24rpx 24rpx 0 0" background-color="#f0c4d8">
+			<view class="record-popup">
+				<view class="record-popup-title">选择对局类型</view>
+				<scroll-view scroll-y class="record-popup-list">
+					<view
+						v-for="opt in typeOptions"
+						:key="opt.value"
+						class="record-popup-item"
+						:class="{ active: pendingTypeFilter === opt.value }"
+						@tap="pendingTypeFilter = opt.value"
+					>
+						<text>{{ opt.label }}</text>
+						<text v-if="pendingTypeFilter === opt.value" class="record-popup-check">✓</text>
+					</view>
+				</scroll-view>
+				<view class="record-popup-actions">
+					<view class="record-popup-btn cancel" @tap="closeTypePopup">取消</view>
+					<view class="record-popup-btn confirm" @tap="confirmType">确定</view>
+				</view>
+			</view>
+		</uni-popup>
+	</view>
+</template>
+
+<script>
+import { getMatchStats, getMatchRecordList } from '@/utils/api.js'
+
+export default {
+	name: 'TabRecord',
+	props: { active: { type: Boolean, default: false } },
+	data() {
+		return {
+			timeOptions: [
+				{ label: '全部时间', value: 'all' },
+				{ label: '最近一周', value: 'week' },
+				{ label: '最近一月', value: 'month' },
+				{ label: '今年', value: 'year' }
+			],
+			typeOptions: [
+				{ label: '全部对局', value: 'all' },
+				{ label: '仅获胜', value: 'win' },
+				{ label: '仅奖励圈', value: 'reward' }
+			],
+			timeFilter: 'all',
+			typeFilter: 'all',
+			pendingTimeFilter: 'all',
+			pendingTypeFilter: 'all',
+			stats: { total: 0, wins: 0, winRate: 0, rewardCircle: 0 },
+			recordList: [],
+			listLoading: false
+		}
+	},
+	computed: {
+		currentTimeLabel() {
+			return this.timeOptions.find(t => t.value === this.timeFilter)?.label || '全部时间'
+		},
+		currentTypeLabel() {
+			return this.typeOptions.find(t => t.value === this.typeFilter)?.label || '全部对局'
+		}
+	},
+	watch: {
+		active(v) {
+			if (v) {
+				this.loadStats()
+				this.loadList()
+			}
+		}
+	},
+	mounted() {
+		if (this.active) {
+			this.loadStats()
+			this.loadList()
+		}
+	},
+	methods: {
+		async loadStats() {
+			const res = await getMatchStats()
+			if (res?.result && res.object) this.stats = res.object
+		},
+		async loadList() {
+			this.listLoading = true
+			const params = { timeRange: this.timeFilter }
+			if (this.typeFilter === 'win') params.matchType = 'win'
+			else if (this.typeFilter === 'reward') params.matchType = 'reward'
+			const res = await getMatchRecordList(params)
+			this.listLoading = false
+			if (res?.result && res.object?.list) this.recordList = res.object.list
+			else this.recordList = []
+		},
+		openTimePopup() {
+			this.pendingTimeFilter = this.timeFilter
+			this.$refs.timePopup?.open()
+		},
+		closeTimePopup() {
+			this.$refs.timePopup?.close()
+		},
+		confirmTime() {
+			this.timeFilter = this.pendingTimeFilter
+			this.loadList()
+			this.closeTimePopup()
+		},
+		openTypePopup() {
+			this.pendingTypeFilter = this.typeFilter
+			this.$refs.typePopup?.open()
+		},
+		closeTypePopup() {
+			this.$refs.typePopup?.close()
+		},
+		confirmType() {
+			this.typeFilter = this.pendingTypeFilter
+			this.loadList()
+			this.closeTypePopup()
+		},
+		goDetail(id) {
+			if (id) {
+				uni.navigateTo({ url: `/pages/record/match-record-detail/match-record-detail?matchId=${id}` })
+			}
+		},
+		rankLabel(item) {
+			const ranking = item.ranking ?? item.rank
+			if (ranking === 1) return '冠军'
+			if (ranking === 2) return '亚军'
+			if (ranking === 3) return '季军'
+			if (ranking != null) return `第${ranking}名`
+			if (item.isWinner) return '获胜'
+			if (item.enterFinal) return '进圈'
+			return '未进圈'
+		},
+		rankTagClass(item) {
+			const ranking = item.ranking ?? item.rank
+			if (ranking === 1) return 'rank-champion'
+			if (ranking === 2) return 'rank-second'
+			if (ranking === 3) return 'rank-third'
+			if (ranking != null && ranking <= 10) return 'rank-top'
+			if (item.isWinner || item.enterFinal) return 'rank-circle'
+			return 'rank-normal'
+		},
+		formatTime(time) {
+			if (!time) return '--'
+			const normalized = String(time).replace(' ', 'T')
+			const date = new Date(normalized)
+			if (isNaN(date.getTime())) return String(time).split(/[ T]/)[0] || '--'
+			const y = String(date.getFullYear()).padStart(4, '0')
+			const m = String(date.getMonth() + 1).padStart(2, '0')
+			const d = String(date.getDate()).padStart(2, '0')
+			const h = String(date.getHours()).padStart(2, '0')
+			const min = String(date.getMinutes()).padStart(2, '0')
+			return `${y}-${m}-${d} ${h}:${min}`
+		}
+	}
+}
+</script>
+
+<style lang="scss" scoped>
+.record-page {
+	min-height: 100vh;
+	background: #ffd6e8;
+	color: #2a1218;
+	padding: 24rpx;
+	// 底部 tab bar 区域高度
+	padding-bottom: 360rpx;
+}
+
+/* 上部分：统计卡片，value 在上、label 在下，value 放大加粗 */
+.stats-card {
+	display: flex;
+	justify-content: space-between;
+	background: #f0c4d8;
+	border-radius: 16rpx;
+	padding: 32rpx;
+	margin-bottom: 24rpx;
+	.stat-item {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 8rpx;
+		.stat-value { font-size: 36rpx; font-weight: bold; color: #2a1218; }
+		.stat-label { font-size: 24rpx; color: #854058; }
+	}
+}
+
+/* 筛选行：时间、对局类型，下拉样式 */
+.filter-row {
+	display: flex;
+	gap: 24rpx;
+	margin-bottom: 24rpx;
+	.filter-item {
+		flex: 1;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 20rpx 24rpx;
+		background: #f0c4d8;
+		border-radius: 12rpx;
+		.filter-label { font-size: 28rpx; color: #854058; }
+		.filter-value-wrap {
+			display: flex;
+			align-items: center;
+			gap: 8rpx;
+			.filter-value { font-size: 28rpx; color: #2a1218; }
+			.filter-arrow { font-size: 20rpx; color: #854058; }
+		}
+	}
+}
+
+.list-scroll { height: 60vh; box-sizing: border-box; padding-bottom: 40rpx; }
+.loading, .empty { text-align: center; padding: 48rpx; color: #683040; }
+
+.record-list .record-item {
+	background: #f0c4d8;
+	border-radius: 14rpx;
+	padding: 28rpx 28rpx 24rpx;
+	margin-bottom: 16rpx;
+	border-left: 6rpx solid #e098b0;
+	
+	&:active { opacity: 0.8; }
+
+	.record-top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin-bottom: 16rpx;
+		
+		.record-name {
+			flex: 1;
+			font-size: 30rpx;
+			font-weight: 600;
+			color: #2a1218;
+			margin-right: 16rpx;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+		
+		.record-rank-tag {
+			flex-shrink: 0;
+			font-size: 24rpx;
+			font-weight: 600;
+			padding: 8rpx 20rpx;
+			border-radius: 20rpx;
+			
+			&.rank-champion {
+				background: linear-gradient(135deg, #ffd700, #ffaa00);
+				color: #2a1218;
+			}
+			&.rank-second {
+				background: linear-gradient(135deg, #c0c0c0, #a0a0a0);
+				color: #2a1218;
+			}
+			&.rank-third {
+				background: linear-gradient(135deg, #cd7f32, #a0522d);
+				color: #2a1218;
+			}
+			&.rank-top {
+				background: rgba(233, 30, 99, 0.15);
+				color: #e91e63;
+				border: 1rpx solid rgba(34, 197, 94, 0.4);
+			}
+			&.rank-circle {
+				background: rgba(233, 30, 99, 0.15);
+				color: #4ade80;
+				border: 1rpx solid rgba(34, 197, 94, 0.3);
+			}
+			&.rank-normal {
+				background: rgba(100, 100, 100, 0.3);
+				color: #854058;
+			}
+		}
+	}
+
+	.record-store {
+		display: flex;
+		align-items: center;
+		gap: 8rpx;
+		font-size: 26rpx;
+		color: #854058;
+		margin-bottom: 16rpx;
+		
+		.store-dot {
+			font-size: 18rpx;
+			color: #e91e63;
+		}
+	}
+
+	.record-bottom {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		
+		.record-time {
+			font-size: 24rpx;
+			color: #683040;
+		}
+		
+		.record-score {
+			display: flex;
+			align-items: baseline;
+			gap: 8rpx;
+			
+			.score-label {
+				font-size: 22rpx;
+				color: #854058;
+			}
+			
+			.score-value {
+				font-size: 34rpx;
+				font-weight: 700;
+				color: #c9a227;
+			}
+		}
+	}
+}
+
+/* popup 样式，参考 tab-rank */
+.record-popup {
+	padding: 0 0 env(safe-area-inset-bottom);
+	.record-popup-title {
+		padding: 32rpx;
+		font-size: 32rpx;
+		color: #2a1218;
+		text-align: center;
+		border-bottom: 1rpx solid #e098b0;
+	}
+	.record-popup-list { max-height: 50vh; padding: 16rpx 0; }
+	.record-popup-item {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 28rpx 32rpx;
+		font-size: 30rpx;
+		color: #2a1218;
+		&.active { color: #c9a227; }
+		.record-popup-check { color: #c9a227; font-size: 32rpx; }
+	}
+	.record-popup-actions {
+		display: flex;
+		border-top: 1rpx solid #e098b0;
+		padding-bottom: calc(100rpx + env(safe-area-inset-bottom));
+		box-sizing: border-box;
+		.record-popup-btn {
+			flex: 1;
+			padding: 28rpx;
+			font-size: 30rpx;
+			text-align: center;
+			&.cancel { color: #854058; }
+			&.confirm { color: #c9a227; font-weight: 500; }
+		}
+	}
+}
+</style>

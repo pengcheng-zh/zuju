@@ -1,0 +1,14 @@
+{
+  "navigationBarTitleText": "沉默的筹码",
+  "navigationStyle": "custom",
+  "navigationBarBackgroundColor": "#e91e63",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#ffd6e8",
+  "usingComponents": {
+    "custom-tabbar": "../../components/custom-tabbar/custom-tabbar",
+    "tab-square": "../../components/tab-views/tab-square",
+    "tab-rank": "../../components/tab-views/tab-rank",
+    "tab-record": "../../components/tab-views/tab-record",
+    "tab-mine": "../../components/tab-views/tab-mine"
+  }
+}

@@ -1,0 +1,1 @@
+<view class="custom-tabbar data-v-51c48e3c"><view wx:for="{{a}}" wx:for-item="item" wx:key="b" class="{{['tab-item', 'data-v-51c48e3c', item.c && 'active']}}" bindtap="{{item.d}}"><text class="tab-text data-v-51c48e3c">{{item.a}}</text></view></view>

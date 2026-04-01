@@ -1,0 +1,242 @@
+/**
+ * 这里是uni-app内置的常用样式变量
+ *
+ * uni-app 官方扩展插件及插件市场（https://ext.dcloud.net.cn）上很多三方插件均使用了这些样式变量
+ * 如果你是插件开发者，建议你使用scss预处理，并在插件代码中直接使用这些变量（无需 import 这个文件），方便用户通过搭积木的方式开发整体风格一致的App
+ *
+ */
+/**
+ * 如果你是App开发者（插件使用者），你可以通过修改这些变量来定制自己的插件主题，实现自定义主题功能
+ *
+ * 如果你的项目同样使用了scss预处理，你也可以直接在你的 scss 代码中使用如下变量，同时无需 import 这个文件
+ */
+/* 颜色变量 */
+/* 行为相关颜色 */
+/* 文字基本颜色 */
+/* 背景颜色 */
+/* 边框颜色 */
+/* 尺寸变量 */
+/* 文字尺寸 */
+/* 图片尺寸 */
+/* Border Radius */
+/* 水平间距 */
+/* 垂直间距 */
+/* 透明度 */
+/* 文章场景相关 */
+.page.data-v-163f8075 {
+  min-height: 100vh;
+  background: #ffd6e8;
+  color: #2a1218;
+  padding: 24rpx;
+}
+
+/* 时间筛选 */
+.filter-section.data-v-163f8075 {
+  background: #f0c4d8;
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+  margin-bottom: 20rpx;
+}
+.filter-row.data-v-163f8075 {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  flex-wrap: wrap;
+  margin-bottom: 16rpx;
+}
+.date-picker.data-v-163f8075 {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  background: #ffd6e8;
+  border-radius: 10rpx;
+  padding: 14rpx 18rpx;
+  border: 1rpx solid #e098b0;
+}
+.date-picker.active.data-v-163f8075 {
+  border-color: #e91e63;
+}
+.date-picker .date-icon.data-v-163f8075 {
+  font-size: 24rpx;
+}
+.date-picker .date-text.data-v-163f8075 {
+  font-size: 24rpx;
+  color: #2a1218;
+}
+.date-sep.data-v-163f8075 {
+  font-size: 26rpx;
+  color: #854058;
+}
+.filter-btn.data-v-163f8075 {
+  padding: 14rpx 28rpx;
+  background: #e91e63;
+  color: #fff;
+  font-size: 26rpx;
+  border-radius: 10rpx;
+  font-weight: 500;
+}
+.clear-btn.data-v-163f8075 {
+  padding: 14rpx 20rpx;
+  background: #e098b0;
+  color: #2a1218;
+  font-size: 26rpx;
+  border-radius: 10rpx;
+}
+.quick-filter.data-v-163f8075 {
+  display: flex;
+  gap: 12rpx;
+  flex-wrap: wrap;
+}
+.quick-tag.data-v-163f8075 {
+  padding: 10rpx 22rpx;
+  background: #ffd6e8;
+  border-radius: 32rpx;
+  font-size: 24rpx;
+  color: #854058;
+  border: 1rpx solid #e098b0;
+}
+.quick-tag.active.data-v-163f8075 {
+  background: #e91e63;
+  color: #fff;
+  border-color: #e91e63;
+}
+
+/* 统计栏 */
+.stat-bar.data-v-163f8075 {
+  display: flex;
+  gap: 24rpx;
+  padding: 16rpx 4rpx;
+  margin-bottom: 12rpx;
+  flex-wrap: wrap;
+}
+.stat-bar .stat-text.data-v-163f8075 {
+  font-size: 24rpx;
+  color: #854058;
+}
+.stat-bar .stat-text .pos.data-v-163f8075 {
+  color: #22c55e;
+  font-weight: 600;
+}
+.stat-bar .stat-text .neg.data-v-163f8075 {
+  color: #ef4444;
+  font-weight: 600;
+}
+
+/* 记录列表 */
+.loading.data-v-163f8075, .empty.data-v-163f8075 {
+  text-align: center;
+  padding: 80rpx 0;
+  color: #854058;
+  font-size: 28rpx;
+}
+.record-list.data-v-163f8075 {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+.record-item.data-v-163f8075 {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background: #f0c4d8;
+  border-radius: 14rpx;
+  padding: 24rpx;
+  gap: 16rpx;
+}
+.record-left.data-v-163f8075 {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+.record-left .record-type-tag.data-v-163f8075 {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 20rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 20rpx;
+  font-weight: 500;
+}
+.record-left .record-type-tag.type-in.data-v-163f8075 {
+  background: rgba(34, 197, 94, 0.15);
+  color: #22c55e;
+}
+.record-left .record-type-tag.type-out.data-v-163f8075 {
+  background: rgba(233, 30, 99, 0.12);
+  color: #e91e63;
+}
+.record-left .record-type-tag.type-default.data-v-163f8075 {
+  background: rgba(201, 162, 39, 0.15);
+  color: #c9a227;
+}
+.record-left .record-desc.data-v-163f8075 {
+  font-size: 28rpx;
+  color: #2a1218;
+  font-weight: 500;
+}
+.record-left .record-meta.data-v-163f8075 {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+.record-left .record-meta .record-store.data-v-163f8075 {
+  font-size: 22rpx;
+  color: #854058;
+}
+.record-left .record-meta .record-time.data-v-163f8075 {
+  font-size: 22rpx;
+  color: #b06080;
+}
+.record-right.data-v-163f8075 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8rpx;
+}
+.record-right .change-row.data-v-163f8075 {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+.record-right .change-row .change-label.data-v-163f8075 {
+  font-size: 22rpx;
+  color: #854058;
+}
+.record-right .change-row .change-val.data-v-163f8075 {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+.record-right .change-row .change-val.pos.data-v-163f8075 {
+  color: #22c55e;
+}
+.record-right .change-row .change-val.neg.data-v-163f8075 {
+  color: #ef4444;
+}
+.record-right .balance-after.data-v-163f8075 {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  margin-top: 4rpx;
+}
+.record-right .balance-after .after-label.data-v-163f8075 {
+  font-size: 20rpx;
+  color: #b06080;
+}
+.record-right .balance-after .after-val.data-v-163f8075 {
+  font-size: 22rpx;
+  color: #c9a227;
+}
+
+/* 加载更多 */
+.load-more.data-v-163f8075 {
+  text-align: center;
+  padding: 32rpx;
+  color: #e91e63;
+  font-size: 28rpx;
+}
+.no-more.data-v-163f8075 {
+  text-align: center;
+  padding: 32rpx;
+  color: #b06080;
+  font-size: 24rpx;
+}

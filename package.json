@@ -1,0 +1,8 @@
+{
+  "devDependencies": {
+    "sass": "^1.93.2"
+  },
+  "dependencies": {
+    "@dcloudio/uni-ui": "^1.5.11"
+  }
+}

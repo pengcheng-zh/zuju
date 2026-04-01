@@ -1,0 +1,254 @@
+{
+	"pages": [
+		{
+			"path": "pages/middleware/middleware",
+			"style": {
+				"navigationBarTitleText": "",
+				"navigationBarBackgroundColor": "#e91e63",
+				"navigationBarTextStyle": "white"
+			}
+		},
+		{
+			"path": "pages/tab-index/tab-index",
+			"style": {
+				"navigationBarTitleText": "沉默的筹码",
+				"navigationStyle": "custom",
+				"navigationBarBackgroundColor": "#e91e63",
+				"navigationBarTextStyle": "white",
+				"backgroundColor": "#ffd6e8"
+			}
+		},
+		{
+			"path": "pages/square/square",
+			"style": {
+				"navigationBarTitleText": "广场",
+				"navigationBarBackgroundColor": "#e91e63",
+				"navigationBarTextStyle": "white"
+			}
+		},
+		{
+			"path": "pages/rank/rank",
+			"style": {
+				"navigationBarTitleText": "排行榜",
+				"navigationBarBackgroundColor": "#e91e63",
+				"navigationBarTextStyle": "white"
+			}
+		},
+		{
+			"path": "pages/record/record",
+			"style": {
+				"navigationBarTitleText": "对局记录",
+				"navigationBarBackgroundColor": "#e91e63",
+				"navigationBarTextStyle": "white"
+			}
+		},
+		{
+			"path": "pages/record/match-record-detail/match-record-detail",
+			"style": {
+				"navigationBarTitleText": "对局回顾",
+				"navigationBarBackgroundColor": "#e91e63",
+				"navigationBarTextStyle": "white",
+				"disableScroll": false,
+				"backgroundColor": "#ffd6e8"
+			}
+		},
+		{
+			"path": "pages/mine/mine",
+			"style": {
+				"navigationBarTitleText": "我的",
+				"navigationBarBackgroundColor": "#e91e63",
+				"navigationBarTextStyle": "white"
+			}
+		},
+		{
+			"path": "pages/privacy/privacy",
+			"style": {
+				"navigationBarTitleText": "隐私政策",
+				"navigationBarBackgroundColor": "#e91e63",
+				"navigationBarTextStyle": "white"
+			}
+		},
+		{
+			"path": "pages/agreement/agreement",
+			"style": {
+				"navigationBarTitleText": "服务协议",
+				"navigationBarBackgroundColor": "#e91e63",
+				"navigationBarTextStyle": "white"
+			}
+		},
+		{
+			"path": "pages/square/match-detail/match-detail",
+			"style": {
+				"navigationBarTitleText": "对局详情",
+				"navigationBarBackgroundColor": "#e91e63",
+				"navigationBarTextStyle": "white"
+			}
+		},
+		{
+			"path": "pages/square/match-register/match-register",
+			"style": {
+				"navigationBarTitleText": "报名比赛",
+				"navigationBarBackgroundColor": "#e91e63",
+				"navigationBarTextStyle": "white"
+			}
+		},
+		{
+			"path": "pages/square/store-detail/store-detail",
+			"style": {
+				"navigationBarTitleText": "店铺详情",
+				"navigationBarBackgroundColor": "#e91e63",
+				"navigationBarTextStyle": "white"
+			}
+		},
+		{
+			"path": "pages/mine/recharge/recharge",
+			"style": {
+				"navigationBarTitleText": "充值",
+				"navigationBarBackgroundColor": "#e91e63",
+				"navigationBarTextStyle": "white"
+			}
+		},
+		{
+			"path": "pages/mine/consume-record/consume-record",
+			"style": {
+				"navigationBarTitleText": "消费记录",
+				"navigationBarBackgroundColor": "#e91e63",
+				"navigationBarTextStyle": "white"
+			}
+		},
+		{
+			"path": "pages/mine/settings/settings",
+			"style": {
+				"navigationBarTitleText": "用户设置",
+				"navigationBarBackgroundColor": "#e91e63",
+				"navigationBarTextStyle": "white"
+			}
+		},
+		{
+			"path": "pages/mine/admin/admin",
+			"style": {
+				"navigationBarTitleText": "管理员",
+				"navigationBarBackgroundColor": "#e91e63",
+				"navigationBarTextStyle": "white"
+			}
+		},
+		{
+			"path": "pages/mine/admin/store-manage/store-manage",
+			"style": {
+				"navigationBarTitleText": "店铺管理",
+				"navigationBarBackgroundColor": "#e91e63",
+				"navigationBarTextStyle": "white"
+			}
+		},
+		{
+			"path": "pages/mine/admin/store-billing/store-billing",
+			"style": {
+				"navigationBarTitleText": "店铺账单",
+				"navigationBarBackgroundColor": "#e91e63",
+				"navigationBarTextStyle": "white",
+				"backgroundColor": "#ffd6e8"
+			}
+		},
+		{
+			"path": "pages/mine/admin/user-list/user-list",
+			"style": {
+				"navigationBarTitleText": "用户管理",
+				"navigationBarBackgroundColor": "#e91e63",
+				"navigationBarTextStyle": "white"
+			}
+		},
+		{
+			"path": "pages/mine/admin/match-list/match-list",
+			"style": {
+				"navigationBarTitleText": "比赛管理",
+				"navigationBarBackgroundColor": "#e91e63",
+				"navigationBarTextStyle": "white"
+			}
+		},
+		{
+			"path": "pages/mine/admin/season-list/season-list",
+			"style": {
+				"navigationBarTitleText": "赛季管理",
+				"navigationBarBackgroundColor": "#e91e63",
+				"navigationBarTextStyle": "white"
+			}
+		},
+		{
+			"path": "pages/mine/admin/location-picker/location-picker",
+			"style": {
+				"navigationBarTitleText": "选择位置",
+				"navigationBarBackgroundColor": "#e91e63",
+				"navigationBarTextStyle": "white"
+			}
+		},
+		{
+			"path": "pages/mine/admin/honor-list/honor-list",
+			"style": {
+				"navigationBarTitleText": "荣誉管理",
+				"navigationBarBackgroundColor": "#e91e63",
+				"navigationBarTextStyle": "white"
+			}
+		},
+		{
+			"path": "pages/mine/about/about",
+			"style": {
+				"navigationBarTitleText": "关于我们",
+				"navigationBarBackgroundColor": "#e91e63",
+				"navigationBarTextStyle": "white"
+			}
+		},
+		{
+			"path": "pages/mine/user-agreement/user-agreement",
+			"style": {
+				"navigationBarTitleText": "用户协议",
+				"navigationBarBackgroundColor": "#e91e63",
+				"navigationBarTextStyle": "white"
+			}
+		},
+		{
+			"path": "pages/mine/privacy-policy/privacy-policy",
+			"style": {
+				"navigationBarTitleText": "隐私政策",
+				"navigationBarBackgroundColor": "#e91e63",
+				"navigationBarTextStyle": "white"
+			}
+		},
+		{
+			"path": "pages/mine/my-honors/my-honors",
+			"style": {
+				"navigationBarTitleText": "我的荣誉墙",
+				"navigationBarBackgroundColor": "#e91e63",
+				"navigationBarTextStyle": "white"
+			}
+		},
+		{
+			"path": "pages/mine/admin/announcement/announcement",
+			"style": {
+				"navigationBarTitleText": "公告管理",
+				"navigationBarBackgroundColor": "#e91e63",
+				"navigationBarTextStyle": "white"
+			}
+		},
+		{
+			"path": "pages/mine/admin/user-honor/user-honor",
+			"style": {
+				"navigationBarTitleText": "用户荣誉",
+				"navigationBarBackgroundColor": "#e91e63",
+				"navigationBarTextStyle": "white"
+			}
+		}
+	],
+	"globalStyle": {
+		"navigationBarTextStyle": "white",
+		"navigationBarTitleText": "沉默的筹码",
+		"navigationBarBackgroundColor": "#e91e63",
+		"backgroundColor": "#ffd6e8"
+	},
+	"uniIdRouter": {},
+	"lazyCodeLoading": "requiredComponents",
+	"mp-weixin": {
+		"optimization": {
+			"enableAutoComponents": true
+		}
+	}
+}
