@@ -18,20 +18,14 @@ function updateUserInfo(data) {
     message: "更新失败"
   }));
 }
-function getStoresWithMatches() {
-  return utils_request.apiRequest("/store/live-list", "GET", {}).catch(() => ({
-    result: false,
-    object: null
-  }));
-}
 function getOngoingMatches(params = {}) {
   return utils_request.apiRequest("/match/list?status=P", "GET", params).catch(() => ({
     result: false,
     object: null
   }));
 }
-function getStoreAllianceList(params = {}) {
-  return utils_request.apiRequest("/store/list", "GET", params).catch(() => ({
+function getPreparingMatches(params = {}) {
+  return utils_request.apiRequest("/match/list?status=A", "GET", params).catch(() => ({
     result: true,
     object: { list: [] }
   }));
@@ -54,26 +48,15 @@ function joinMatch(matchId, data = {}) {
     message: "加入失败"
   }));
 }
-function reviveInMatch(matchId, data = {}) {
-  return utils_request.apiRequest(`/match-user/${matchId}/relive`, "POST", data).catch(() => ({
+function leaveMatch(matchId) {
+  return utils_request.apiRequest(`/match-user/${matchId}/leave`, "POST", {}).catch(() => ({
     result: false,
-    message: "复活失败"
+    message: "退出失败"
   }));
 }
-function kickPlayerFromMatch(matchId, userId) {
-  return utils_request.apiRequest(`/match-user/${matchId}/kick-out/${userId}`, "POST", {}).catch(() => ({
-    result: false,
-    message: "操作失败"
-  }));
-}
-function recallPlayerToMatch(matchId, userId) {
-  return utils_request.apiRequest(`/match-user/${matchId}/pull-back/${userId}`, "POST", {}).catch(() => ({
-    result: false,
-    message: "操作失败"
-  }));
-}
-function leaveDeskFromMatch(matchId, userId) {
-  return utils_request.apiRequest(`/match-user/${matchId}/leave-desk/${userId}`, "POST", {}).catch(() => ({
+function kickPlayerFromMatch(matchId, userIds) {
+  const ids = Array.isArray(userIds) ? userIds : [userIds];
+  return utils_request.apiRequest(`/match-user/${matchId}/kick-out`, "POST", { userIds: ids }).catch(() => ({
     result: false,
     message: "操作失败"
   }));
@@ -245,16 +228,16 @@ function endMatch(matchId) {
     message: "操作失败"
   }));
 }
-function resetMatch(matchId) {
-  return utils_request.apiRequest(`/match/${matchId}/reset`, "POST", {}).catch(() => ({
-    result: false,
-    message: "操作失败"
-  }));
-}
 function getMatchRules() {
   return utils_request.apiRequest("/match/rule", "GET", {}).catch(() => ({
     result: false,
     object: null
+  }));
+}
+function createLobbyMatch(data) {
+  return utils_request.apiRequest("/match/create", "POST", data).catch(() => ({
+    result: false,
+    message: "创建失败"
   }));
 }
 function giftBalance(data) {
@@ -330,6 +313,7 @@ function useHonor(honorId) {
   }));
 }
 exports.assignHonorToUser = assignHonorToUser;
+exports.createLobbyMatch = createLobbyMatch;
 exports.deductBalance = deductBalance;
 exports.deductTicket = deductTicket;
 exports.deleteSeason = deleteSeason;
@@ -351,28 +335,24 @@ exports.getMatchUserList = getMatchUserList;
 exports.getMyConsumeRecord = getMyConsumeRecord;
 exports.getMyHonors = getMyHonors;
 exports.getOngoingMatches = getOngoingMatches;
+exports.getPreparingMatches = getPreparingMatches;
 exports.getRankingInfo = getRankingInfo;
 exports.getSeasonList = getSeasonList;
-exports.getStoreAllianceList = getStoreAllianceList;
 exports.getStoreBillingSummary = getStoreBillingSummary;
 exports.getStoreDetail = getStoreDetail;
 exports.getStoreInfoForRecharge = getStoreInfoForRecharge;
 exports.getStoreListForRecharge = getStoreListForRecharge;
 exports.getStorePlayerList = getStorePlayerList;
 exports.getStoreRechargeRecords = getStoreRechargeRecords;
-exports.getStoresWithMatches = getStoresWithMatches;
 exports.getUserHonorList = getUserHonorList;
 exports.getUserInfo = getUserInfo;
 exports.giftBalance = giftBalance;
 exports.giftTicket = giftTicket;
 exports.joinMatch = joinMatch;
 exports.kickPlayerFromMatch = kickPlayerFromMatch;
-exports.leaveDeskFromMatch = leaveDeskFromMatch;
-exports.recallPlayerToMatch = recallPlayerToMatch;
+exports.leaveMatch = leaveMatch;
 exports.rechargeToStore = rechargeToStore;
 exports.removeUserHonor = removeUserHonor;
-exports.resetMatch = resetMatch;
-exports.reviveInMatch = reviveInMatch;
 exports.saveAnnouncement = saveAnnouncement;
 exports.saveHonor = saveHonor;
 exports.saveMatch = saveMatch;

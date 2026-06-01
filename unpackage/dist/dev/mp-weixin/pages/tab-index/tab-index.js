@@ -3,6 +3,7 @@ const common_vendor = require("../../common/vendor.js");
 const CustomTabbar = () => "../../components/custom-tabbar/custom-tabbar.js";
 const TabSquare = () => "../../components/tab-views/tab-square.js";
 const TabRank = () => "../../components/tab-views/tab-rank.js";
+const TabCreate = () => "../../components/tab-views/tab-create.js";
 const TabRecord = () => "../../components/tab-views/tab-record.js";
 const TabMine = () => "../../components/tab-views/tab-mine.js";
 const _sfc_main = {
@@ -10,13 +11,14 @@ const _sfc_main = {
     CustomTabbar,
     TabSquare,
     TabRank,
+    TabCreate,
     TabRecord,
     TabMine
   },
   data() {
     return {
       current: 0,
-      tabTitles: ["广场", "排行榜", "对局记录", "我的"],
+      tabTitles: ["组局大厅", "排行榜", "去组局", "对局记录", "我的"],
       statusBarHeight: 20,
       navBarHeight: 44,
       _tabPageShowCount: 0
@@ -36,16 +38,26 @@ const _sfc_main = {
     this.statusBarHeight = sys.statusBarHeight || 20;
     this.navBarHeight = (sys.statusBarHeight || 20) + 44;
     const tab = parseInt(options.tab, 10);
-    if (!isNaN(tab) && tab >= 0 && tab <= 3) {
+    if (!isNaN(tab) && tab >= 0 && tab <= 4) {
       this.current = tab;
     }
+    common_vendor.index.showShareMenu({
+      withShareTicket: true,
+      menus: ["shareAppMessage", "shareTimeline"]
+    });
   },
-  /** 必须在页面根节点注册，子组件内无效 */
   onShareAppMessage() {
     return {
-      title: "尽心对局，智者无声。",
+      title: "麻将组局 — 一键约局",
       imageUrl: "/static/logo.png",
-      path: "/pages/tab-index/tab-index?tab=0"
+      path: `/pages/tab-index/tab-index?tab=${this.current}`
+    };
+  },
+  onShareTimeline() {
+    return {
+      title: "麻将组局 — 一键约局",
+      query: `tab=${this.current}`,
+      imageUrl: "/static/logo.png"
     };
   },
   methods: {
@@ -57,10 +69,11 @@ const _sfc_main = {
 if (!Array) {
   const _component_tab_square = common_vendor.resolveComponent("tab-square");
   const _component_tab_rank = common_vendor.resolveComponent("tab-rank");
+  const _component_tab_create = common_vendor.resolveComponent("tab-create");
   const _component_tab_record = common_vendor.resolveComponent("tab-record");
   const _component_tab_mine = common_vendor.resolveComponent("tab-mine");
   const _easycom_custom_tabbar2 = common_vendor.resolveComponent("custom-tabbar");
-  (_component_tab_square + _component_tab_rank + _component_tab_record + _component_tab_mine + _easycom_custom_tabbar2)();
+  (_component_tab_square + _component_tab_rank + _component_tab_create + _component_tab_record + _component_tab_mine + _easycom_custom_tabbar2)();
 }
 const _easycom_custom_tabbar = () => "../../components/custom-tabbar/custom-tabbar.js";
 if (!Math) {
@@ -68,7 +81,7 @@ if (!Math) {
 }
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
   return {
-    a: common_vendor.t($data.tabTitles[$data.current] || "沉默的筹码"),
+    a: common_vendor.t($data.tabTitles[$data.current] || "麻将组局"),
     b: $data.statusBarHeight + "px",
     c: common_vendor.sr("squareRef", "49e8c611-0"),
     d: common_vendor.p({
@@ -83,15 +96,18 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
     g: common_vendor.p({
       active: $data.current === 3
     }),
-    h: $data.navBarHeight + "px",
-    i: common_vendor.o($options.onTabChange),
-    j: common_vendor.p({
+    h: common_vendor.p({
+      active: $data.current === 4
+    }),
+    i: $data.navBarHeight + "px",
+    j: common_vendor.o($options.onTabChange, "32"),
+    k: common_vendor.p({
       current: $data.current,
       ["single-page"]: true
     })
   };
 }
 const MiniProgramPage = /* @__PURE__ */ common_vendor._export_sfc(_sfc_main, [["render", _sfc_render], ["__scopeId", "data-v-49e8c611"]]);
-_sfc_main.__runtimeHooks = 2;
+_sfc_main.__runtimeHooks = 6;
 wx.createPage(MiniProgramPage);
 //# sourceMappingURL=../../../.sourcemap/mp-weixin/pages/tab-index/tab-index.js.map

@@ -178,14 +178,14 @@ export default {
 <style lang="scss" scoped>
 .page {
 	min-height: 100vh;
-	background: #ffd6e8;
-	color: #2a1218;
+	background: #0a0a0a;
+	color: #ffffff;
 	padding: 24rpx;
 }
 
 /* 时间筛选 */
 .filter-section {
-	background: #f0c4d8;
+	background: #141414;
 	border-radius: 16rpx;
 	padding: 20rpx 24rpx;
 	margin-bottom: 20rpx;
@@ -201,18 +201,18 @@ export default {
 	display: flex;
 	align-items: center;
 	gap: 8rpx;
-	background: #ffd6e8;
+	background: #0a0a0a;
 	border-radius: 10rpx;
 	padding: 14rpx 18rpx;
-	border: 1rpx solid #e098b0;
-	&.active { border-color: #e91e63; }
+	border: 1rpx solid #333333;
+	&.active { border-color: #81c784; }
 	.date-icon { font-size: 24rpx; }
-	.date-text { font-size: 24rpx; color: #2a1218; }
+	.date-text { font-size: 24rpx; color: #ffffff; }
 }
-.date-sep { font-size: 26rpx; color: #854058; }
+.date-sep { font-size: 26rpx; color: rgba(255, 255, 255, 0.5); }
 .filter-btn {
 	padding: 14rpx 28rpx;
-	background: #e91e63;
+	background: #2e7d32;
 	color: #fff;
 	font-size: 26rpx;
 	border-radius: 10rpx;
@@ -220,8 +220,8 @@ export default {
 }
 .clear-btn {
 	padding: 14rpx 20rpx;
-	background: #e098b0;
-	color: #2a1218;
+	background: #333333;
+	color: #ffffff;
 	font-size: 26rpx;
 	border-radius: 10rpx;
 }
@@ -232,15 +232,15 @@ export default {
 }
 .quick-tag {
 	padding: 10rpx 22rpx;
-	background: #ffd6e8;
+	background: #0a0a0a;
 	border-radius: 32rpx;
 	font-size: 24rpx;
-	color: #854058;
-	border: 1rpx solid #e098b0;
+	color: rgba(255, 255, 255, 0.5);
+	border: 1rpx solid #333333;
 	&.active {
-		background: #e91e63;
+		background: #2e7d32;
 		color: #fff;
-		border-color: #e91e63;
+		border-color: #81c784;
 	}
 }
 
@@ -253,7 +253,7 @@ export default {
 	flex-wrap: wrap;
 	.stat-text {
 		font-size: 24rpx;
-		color: #854058;
+		color: rgba(255, 255, 255, 0.5);
 		.pos { color: #22c55e; font-weight: 600; }
 		.neg { color: #ef4444; font-weight: 600; }
 	}
@@ -263,7 +263,7 @@ export default {
 .loading, .empty {
 	text-align: center;
 	padding: 80rpx 0;
-	color: #854058;
+	color: rgba(255, 255, 255, 0.5);
 	font-size: 28rpx;
 }
 .record-list { display: flex; flex-direction: column; gap: 16rpx; }
@@ -271,7 +271,7 @@ export default {
 	display: flex;
 	justify-content: space-between;
 	align-items: flex-start;
-	background: #f0c4d8;
+	background: #141414;
 	border-radius: 14rpx;
 	padding: 24rpx;
 	gap: 16rpx;
@@ -289,19 +289,19 @@ export default {
 		border-radius: 20rpx;
 		font-weight: 500;
 		&.type-in { background: rgba(34, 197, 94, 0.15); color: #22c55e; }
-		&.type-out { background: rgba(233, 30, 99, 0.12); color: #e91e63; }
-		&.type-default { background: rgba(201, 162, 39, 0.15); color: #c9a227; }
+		&.type-out { background: rgba(76, 175, 80, 0.12); color: #81c784; }
+		&.type-default { background: rgba(76, 175, 80, 0.15); color: #81c784; }
 	}
 	.record-desc {
 		font-size: 28rpx;
-		color: #2a1218;
+		color: #ffffff;
 		font-weight: 500;
 	}
 	.record-meta {
 		display: flex;
 		flex-direction: column;
 		gap: 4rpx;
-		.record-store { font-size: 22rpx; color: #854058; }
+		.record-store { font-size: 22rpx; color: rgba(255, 255, 255, 0.5); }
 		.record-time { font-size: 22rpx; color: #b06080; }
 	}
 }
@@ -314,7 +314,7 @@ export default {
 		display: flex;
 		align-items: center;
 		gap: 8rpx;
-		.change-label { font-size: 22rpx; color: #854058; }
+		.change-label { font-size: 22rpx; color: rgba(255, 255, 255, 0.5); }
 		.change-val {
 			font-size: 30rpx;
 			font-weight: 600;
@@ -328,7 +328,7 @@ export default {
 		gap: 6rpx;
 		margin-top: 4rpx;
 		.after-label { font-size: 20rpx; color: #b06080; }
-		.after-val { font-size: 22rpx; color: #c9a227; }
+		.after-val { font-size: 22rpx; color: #81c784; }
 	}
 }
 
@@ -336,7 +336,7 @@ export default {
 .load-more {
 	text-align: center;
 	padding: 32rpx;
-	color: #e91e63;
+	color: #81c784;
 	font-size: 28rpx;
 }
 .no-more {

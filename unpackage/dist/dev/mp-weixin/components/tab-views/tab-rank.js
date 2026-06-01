@@ -137,9 +137,9 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
     c: common_vendor.t($options.myRankValue ?? "--"),
     d: common_vendor.t($options.currentRankingTypeName),
     e: common_vendor.t($options.currentSeasonName),
-    f: common_vendor.o((...args) => $options.openSeasonPopup && $options.openSeasonPopup(...args)),
+    f: common_vendor.o((...args) => $options.openSeasonPopup && $options.openSeasonPopup(...args), "e1"),
     g: common_vendor.t($options.currentRankingTypeName),
-    h: common_vendor.o((...args) => $options.openRankingTypePopup && $options.openRankingTypePopup(...args)),
+    h: common_vendor.o((...args) => $options.openRankingTypePopup && $options.openRankingTypePopup(...args), "13"),
     i: $data.listLoading
   }, $data.listLoading ? {} : !$data.rankingInfo.userListRanking.length ? {} : {
     k: common_vendor.f($data.rankingInfo.userListRanking, (item, index, i0) => {
@@ -179,13 +179,13 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
         e: common_vendor.o(($event) => $data.pendingSeasonId = opt.value, opt.value)
       });
     }),
-    m: common_vendor.o((...args) => $options.closeSeasonPopup && $options.closeSeasonPopup(...args)),
-    n: common_vendor.o((...args) => $options.confirmSeason && $options.confirmSeason(...args)),
+    m: common_vendor.o((...args) => $options.closeSeasonPopup && $options.closeSeasonPopup(...args), "a4"),
+    n: common_vendor.o((...args) => $options.confirmSeason && $options.confirmSeason(...args), "18"),
     o: common_vendor.sr("seasonPopup", "cbc110b8-0"),
     p: common_vendor.p({
       type: "bottom",
       borderRadius: "24rpx 24rpx 0 0",
-      ["background-color"]: "#f0c4d8"
+      ["background-color"]: "#1a1a1a"
     }),
     q: common_vendor.f($options.rankingTypeLocaldata, (opt, idx, i0) => {
       return common_vendor.e({
@@ -197,13 +197,13 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
         e: common_vendor.o(($event) => $data.pendingRankingTypeId = opt.value, opt.value)
       });
     }),
-    r: common_vendor.o((...args) => $options.closeRankingTypePopup && $options.closeRankingTypePopup(...args)),
-    s: common_vendor.o((...args) => $options.confirmRankingType && $options.confirmRankingType(...args)),
+    r: common_vendor.o((...args) => $options.closeRankingTypePopup && $options.closeRankingTypePopup(...args), "c9"),
+    s: common_vendor.o((...args) => $options.confirmRankingType && $options.confirmRankingType(...args), "5f"),
     t: common_vendor.sr("rankingTypePopup", "cbc110b8-1"),
     v: common_vendor.p({
       type: "bottom",
       borderRadius: "24rpx 24rpx 0 0",
-      ["background-color"]: "#f0c4d8"
+      ["background-color"]: "#1a1a1a"
     }),
     w: $props.active
   });

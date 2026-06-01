@@ -1,8 +1,8 @@
 {
   "navigationBarTitleText": "对局回顾",
-  "navigationBarBackgroundColor": "#e91e63",
+  "navigationBarBackgroundColor": "#1b5e20",
   "navigationBarTextStyle": "white",
   "disableScroll": false,
-  "backgroundColor": "#ffd6e8",
+  "backgroundColor": "#0a0a0a",
   "usingComponents": {}
 }

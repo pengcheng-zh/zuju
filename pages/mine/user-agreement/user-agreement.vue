@@ -131,27 +131,27 @@ export default {
 <style lang="scss" scoped>
 .page {
 	min-height: 100vh;
-	background: #ffd6e8;
-	color: #2a1218;
+	background: #0a0a0a;
+	color: #ffffff;
 	padding: 24rpx;
 }
 
 .content {
-	background: #f0c4d8;
+	background: #141414;
 	border-radius: 16rpx;
 	padding: 32rpx;
 
 	.title {
 		font-size: 36rpx;
 		font-weight: 600;
-		color: #2a1218;
+		color: #ffffff;
 		text-align: center;
 		margin-bottom: 16rpx;
 	}
 
 	.update-time {
 		font-size: 24rpx;
-		color: #854058;
+		color: rgba(255, 255, 255, 0.5);
 		text-align: center;
 		margin-bottom: 40rpx;
 	}
@@ -163,13 +163,13 @@ export default {
 		.section-title {
 			font-size: 30rpx;
 			font-weight: 600;
-			color: #2a1218;
+			color: #ffffff;
 			margin-bottom: 20rpx;
 		}
 
 		.section-text {
 			font-size: 26rpx;
-			color: #854560;
+			color: rgba(255, 255, 255, 0.5);
 			line-height: 1.8;
 			margin-bottom: 12rpx;
 			&:last-child { margin-bottom: 0; }

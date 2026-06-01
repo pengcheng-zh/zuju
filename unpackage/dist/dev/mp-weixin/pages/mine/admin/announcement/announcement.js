@@ -100,7 +100,7 @@ if (!Math) {
 }
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
   return common_vendor.e({
-    a: common_vendor.o((...args) => $options.openPublishPopup && $options.openPublishPopup(...args)),
+    a: common_vendor.o((...args) => $options.openPublishPopup && $options.openPublishPopup(...args), "c7"),
     b: $data.loading
   }, $data.loading ? {} : !$data.list.length ? {} : {
     d: common_vendor.f($data.list, (item, k0, i0) => {
@@ -122,17 +122,17 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
     c: !$data.list.length,
     e: common_vendor.t($data.editingItem.id ? "编辑公告" : "发布公告"),
     f: $data.editingItem.title,
-    g: common_vendor.o(($event) => $data.editingItem.title = $event.detail.value),
+    g: common_vendor.o(($event) => $data.editingItem.title = $event.detail.value, "99"),
     h: $data.editingItem.content,
-    i: common_vendor.o(($event) => $data.editingItem.content = $event.detail.value),
+    i: common_vendor.o(($event) => $data.editingItem.content = $event.detail.value, "20"),
     j: common_vendor.t(($data.editingItem.content || "").length),
-    k: common_vendor.o((...args) => $options.closePopup && $options.closePopup(...args)),
+    k: common_vendor.o((...args) => $options.closePopup && $options.closePopup(...args), "82"),
     l: common_vendor.t($data.editingItem.id ? "保存" : "发布"),
-    m: common_vendor.o((...args) => $options.saveItem && $options.saveItem(...args)),
+    m: common_vendor.o((...args) => $options.saveItem && $options.saveItem(...args), "ae"),
     n: common_vendor.sr("popup", "5b2e15ac-0"),
     o: common_vendor.p({
       type: "center",
-      ["background-color"]: "#f0c4d8",
+      ["background-color"]: "#141414",
       ["border-radius"]: "16rpx"
     })
   });

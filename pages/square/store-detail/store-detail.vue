@@ -113,19 +113,19 @@ export default {
 <style lang="scss" scoped>
 .page {
 	min-height: 100vh;
-	background: #ffd6e8;
-	color: #2a1218;
+	background: #0a0a0a;
+	color: #ffffff;
 	padding: 32rpx;
 }
 .loading, .empty {
 	text-align: center;
 	padding: 48rpx;
-	color: #854058;
+	color: rgba(255, 255, 255, 0.5);
 }
 
 .store-block {
-	background: #e91e63;
-	border: 2rpx solid #e91e63;
+	background: #2e7d32;
+	border: 2rpx solid #81c784;
 	border-radius: 16rpx;
 	padding: 40rpx 32rpx;
 	margin-bottom: 32rpx;
@@ -140,7 +140,7 @@ export default {
 	
 	.store-address {
 		font-size: 28rpx;
-		color: #2a1218;
+		color: #ffffff;
 		opacity: 0.95;
 		line-height: 1.5;
 	}
@@ -149,7 +149,7 @@ export default {
 .section-title {
 	font-size: 30rpx;
 	font-weight: 600;
-	color: #2a1218;
+	color: #ffffff;
 	margin-bottom: 20rpx;
 }
 
@@ -169,14 +169,14 @@ export default {
 .load-more {
 	text-align: center;
 	font-size: 26rpx;
-	color: #683040;
+	color: rgba(255, 255, 255, 0.35);
 	padding: 24rpx 0;
 	&.end { color: #555; }
 }
 
 .player-loading, .player-empty {
 	font-size: 28rpx;
-	color: #683040;
+	color: rgba(255, 255, 255, 0.35);
 	padding: 32rpx 0;
 	text-align: center;
 }
@@ -196,9 +196,9 @@ export default {
 	text-align: center;
 	padding: 24rpx;
 	font-size: 26rpx;
-	color: #683040;
+	color: rgba(255, 255, 255, 0.35);
 	&.end {
-		color: #854058;
+		color: rgba(255, 255, 255, 0.5);
 	}
 }
 
@@ -209,7 +209,7 @@ export default {
 	background: rgba(255, 255, 255, 0.04);
 	border-radius: 12rpx;
 	padding: 24rpx 28rpx;
-	border: 1rpx solid rgba(233, 30, 99, 0.10);
+	border: 1rpx solid rgba(76, 175, 80, 0.15);
 	
 	.player-avatar {
 		width: 96rpx;
@@ -217,7 +217,7 @@ export default {
 		border-radius: 50%;
 		flex-shrink: 0;
 		&.placeholder {
-			background: rgba(233, 30, 99, 0.15);
+			background: rgba(76, 175, 80, 0.15);
 		}
 	}
 	
@@ -229,7 +229,7 @@ export default {
 	.player-name {
 		font-size: 32rpx;
 		font-weight: 500;
-		color: #2a1218;
+		color: #ffffff;
 		display: block;
 		margin-bottom: 8rpx;
 	}
@@ -239,7 +239,7 @@ export default {
 		flex-wrap: wrap;
 		gap: 16rpx;
 		font-size: 26rpx;
-		color: #854058;
+		color: rgba(255, 255, 255, 0.5);
 		
 		.player-no, .player-count {
 			display: inline;

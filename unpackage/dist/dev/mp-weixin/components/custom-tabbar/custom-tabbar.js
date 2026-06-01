@@ -15,8 +15,9 @@ const _sfc_main = {
   data() {
     return {
       list: [
-        { text: "广场", path: "/pages/tab-index/tab-index" },
+        { text: "组局大厅", path: "/pages/tab-index/tab-index" },
         { text: "排行榜", path: "/pages/tab-index/tab-index" },
+        { text: "去组局", path: "/pages/tab-index/tab-index" },
         { text: "对局记录", path: "/pages/tab-index/tab-index" },
         { text: "我的", path: "/pages/tab-index/tab-index" }
       ]

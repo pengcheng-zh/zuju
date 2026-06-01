@@ -8,157 +8,91 @@ const _sfc_main = {
       detail: null,
       loading: true,
       joinLoading: false,
-      reviveLoading: false,
-      matchUserList: [],
-      // 复活相关：仅选支付方式（个人命/蘑菇由系统自动优先）；5～6 级可选单命/双命
-      revivePayType: "",
-      // 'balance' | 'ticket'
-      reviveCountMode: "single"
-      // 'single' | 'double'，仅 5～6 级有效
+      leaveLoading: false,
+      kickLoading: false,
+      selectedKickIds: [],
+      matchUserList: []
     };
   },
   computed: {
     playerList() {
-      var _a, _b;
-      if (this.matchUserList.length)
-        return this.matchUserList;
-      const list = ((_a = this.detail) == null ? void 0 : _a.playerList) ?? ((_b = this.detail) == null ? void 0 : _b.players) ?? [];
-      return Array.isArray(list) ? list : [];
+      return this.matchUserList;
     },
-    statusClass() {
+    roomCover() {
+      const d = this.detail || {};
+      return d.roomImage || "/static/logo.png";
+    },
+    roomName() {
       var _a;
-      const s = (((_a = this.detail) == null ? void 0 : _a.status) || "").toLowerCase();
-      if (s.includes("结束") || s === "ended")
-        return "status-end";
-      if (s.includes("进行") || s === "ongoing" || s === "p")
-        return "status-ongoing";
-      return "";
+      return ((_a = this.detail) == null ? void 0 : _a.name) || "未命名房间";
     },
-    // 我的状态文本
-    myStatusText() {
+    matchStatusText() {
       var _a;
-      if (!((_a = this.detail) == null ? void 0 : _a.joined))
-        return "未加入";
-      const myStatus = this.detail.joinedStatus;
-      if (myStatus === "A")
-        return "存活中";
-      if (myStatus === "D")
-        return "已出局";
-      if (myStatus === "K")
-        return "已淘汰";
-      if (myStatus === "L")
-        return "已复活";
-      return this.detail.joinedStatus || "已加入";
+      const s = (_a = this.detail) == null ? void 0 : _a.status;
+      if (s === "P")
+        return "进行中";
+      if (s === "A")
+        return "组局中";
+      if (s === "E" || s === "F")
+        return "已结束";
+      return "进行中";
     },
-    // 我的状态样式
-    myStatusClass() {
+    statusTagClass() {
       var _a;
-      if (!((_a = this.detail) == null ? void 0 : _a.joined))
-        return "status-not-joined";
-      const myStatus = this.detail.joinedStatus;
-      if (myStatus === "A" || myStatus === "L")
-        return "status-alive";
-      if (myStatus === "D" || myStatus === "K")
-        return "status-out";
-      return "status-joined";
+      const s = (_a = this.detail) == null ? void 0 : _a.status;
+      if (s === "P")
+        return "tag--ongoing";
+      if (s === "A")
+        return "tag--waiting";
+      return "tag--ended";
     },
-    // 当前比赛级别
-    currentLevel() {
+    levelLabel() {
+      var _a, _b, _c;
+      const map = { 1: "A级别", 2: "B级别", 3: "C级别" };
+      const lv = Number((_a = this.detail) == null ? void 0 : _a.currentLevel);
+      if (map[lv])
+        return map[lv];
+      if (((_b = this.detail) == null ? void 0 : _b.currentLevel) != null && ((_c = this.detail) == null ? void 0 : _c.currentLevel) !== "") {
+        return `级别 ${this.detail.currentLevel}`;
+      }
+      return "--";
+    },
+    levelStarCount() {
       var _a;
-      return ((_a = this.detail) == null ? void 0 : _a.currentLevel) ?? 0;
+      const lv = Number((_a = this.detail) == null ? void 0 : _a.currentLevel) || 0;
+      return Math.min(5, Math.max(0, lv));
     },
-    // 5～6 级可出现「单命 / 双命」选择
-    showReviveModeChoice() {
-      return this.currentLevel >= 5 && this.currentLevel <= 6;
-    },
-    // 当前为双命（仅 5～6 且选双命）
-    isDoubleReviveSelected() {
-      return this.showReviveModeChoice && this.reviveCountMode === "double";
-    },
-    // 1～6 级：1～4 与 5～6 选单命为 1 次；5～6 选双命为 2 次
-    requiredReviveCount() {
-      const lv = this.currentLevel;
-      if (lv >= 1 && lv <= 4)
-        return 1;
-      if (lv >= 5 && lv <= 6)
-        return this.reviveCountMode === "double" ? 2 : 1;
-      return 1;
-    },
-    reviveCostLabel() {
-      return `×${this.requiredReviveCount}`;
-    },
-    // 个人命是否够本次消耗
-    canReviveByLife() {
+    matchRuleList() {
       var _a;
-      return (((_a = this.detail) == null ? void 0 : _a.userRemainReliveCount) ?? 0) >= this.requiredReviveCount && this.currentLevel >= 1 && this.currentLevel <= 6;
+      const rules = (_a = this.detail) == null ? void 0 : _a.matchRules;
+      if (!Array.isArray(rules))
+        return [];
+      return rules.filter((r) => r && (r.name || r.ruleName)).map((r) => ({
+        id: r.id,
+        name: String(r.name || r.ruleName).trim()
+      }));
     },
-    // 系统自动选择的复活次数来源：优先 life，否则 mush
-    autoReviveReliveType() {
+    inGameCount() {
       var _a;
-      if (this.currentLevel < 1 || this.currentLevel > 6)
-        return "";
-      if (this.canReviveByLife)
-        return "life";
-      if ((((_a = this.detail) == null ? void 0 : _a.remainReliveCount) ?? 0) >= this.requiredReviveCount)
-        return "mush";
-      return "";
+      return (_a = this.detail) == null ? void 0 : _a.currentPlayerCount;
     },
-    // 复活次数是否满足（个人命或蘑菇其一足够）
-    hasReviveCount() {
-      return !!this.autoReviveReliveType;
-    },
-    // 支付方式：余额或门票至少有一项足够
-    hasPayMethod() {
-      return this.canReviveByBalance || this.canReviveByTicket;
-    },
-    // 复活费用：按本次所需命数（单命 ×1、双命 ×2）
-    reviveCost() {
-      var _a, _b;
-      const joinAmount = ((_a = this.detail) == null ? void 0 : _a.joinAmount) || 0;
-      const joinTicket = ((_b = this.detail) == null ? void 0 : _b.joinTicket) || 1;
-      const multiplier = this.requiredReviveCount;
-      return {
-        balance: joinAmount * multiplier,
-        ticket: joinTicket * multiplier,
-        multiplier
-      };
-    },
-    // 是否可以用余额支付
-    canReviveByBalance() {
+    showJoinBtn() {
       var _a;
-      return this.reviveCost.balance > 0 && ((_a = this.detail) == null ? void 0 : _a.userBalance) >= this.reviveCost.balance;
-    },
-    // 是否可以用门票支付
-    canReviveByTicket() {
-      var _a;
-      return this.reviveCost.ticket > 0 && ((_a = this.detail) == null ? void 0 : _a.userTicket) >= this.reviveCost.ticket;
-    },
-    // 是否可以复活：复活次数 AND 支付方式 两个条件都满足
-    canRevive() {
-      var _a;
-      if (((_a = this.detail) == null ? void 0 : _a.joinValid) !== true)
+      if ((_a = this.detail) == null ? void 0 : _a.joined)
         return false;
-      return this.hasReviveCount;
+      return true;
     },
-    // 无法复活时的提示
-    cannotReviveTip() {
-      const level = this.currentLevel;
-      if (level < 1 || level > 6)
-        return `当前为第 ${level} 级，不可复活`;
-      if (!this.hasReviveCount && !this.hasPayMethod)
-        return "复活次数已用完，余额和门票均不足";
-      if (!this.hasReviveCount)
-        return "个人命和蘑菇均不足";
-      if (!this.hasPayMethod)
-        return "余额和门票均不足";
-      return "";
+    showLeaveBtn() {
+      var _a, _b, _c;
+      return !!((_a = this.detail) == null ? void 0 : _a.joined) && (((_b = this.detail) == null ? void 0 : _b.status) === "P" || ((_c = this.detail) == null ? void 0 : _c.status) === "A");
     },
-    // 确认按钮：次数来源可用 + 已选支付方式且余额/门票足够
-    canConfirmRevive() {
-      if (!this.autoReviveReliveType || !this.revivePayType)
-        return false;
-      const payOk = this.revivePayType === "balance" && this.canReviveByBalance || this.revivePayType === "ticket" && this.canReviveByTicket;
-      return payOk;
+    isMatchOwner() {
+      var _a;
+      return ((_a = this.detail) == null ? void 0 : _a.owner) === true;
+    },
+    canKickPlayers() {
+      var _a;
+      return ((_a = this.detail) == null ? void 0 : _a.status) === "A" && this.isMatchOwner;
     }
   },
   onLoad(options) {
@@ -169,11 +103,15 @@ const _sfc_main = {
       this.loading = false;
   },
   methods: {
-    async fetch() {
+    async fetch(showLoading = true) {
+      if (showLoading)
+        this.loading = true;
       const res = await utils_api.getMatchDetail(this.id);
-      this.loading = false;
+      if (showLoading)
+        this.loading = false;
       if ((res == null ? void 0 : res.result) && res.object) {
         this.detail = res.object;
+        this.selectedKickIds = [];
         this.loadMatchUserList();
       }
     },
@@ -182,217 +120,120 @@ const _sfc_main = {
         return;
       const res = await utils_api.getMatchUserList(this.id);
       if ((res == null ? void 0 : res.result) && res.object) {
-        const list = res.object.list ?? res.object.players ?? res.object ?? [];
+        const list = res.object ?? [];
         this.matchUserList = Array.isArray(list) ? list : [];
       }
     },
-    goRegister() {
-      if (!this.id)
-        return;
-      common_vendor.index.navigateTo({ url: `/pages/square/match-register/match-register?id=${this.id}` });
+    playerUserId(p) {
+      return p.userId;
     },
-    async onJoin() {
+    isPlayerAlive(p) {
+      return p.status === "A";
+    },
+    isKickSelected(p) {
+      const uid = this.playerUserId(p);
+      return uid != null && this.selectedKickIds.includes(String(uid));
+    },
+    onPlayerRowTap(p) {
+      if (!this.canKickPlayers)
+        return;
+      const uid = String(this.playerUserId(p));
+      const idx = this.selectedKickIds.indexOf(uid);
+      if (idx >= 0) {
+        this.selectedKickIds.splice(idx, 1);
+      } else {
+        this.selectedKickIds.push(uid);
+      }
+    },
+    playerNo(p) {
+      return p.userNo || "--";
+    },
+    playerStatusText(p) {
+      if (p.status === "A")
+        return "在局";
+      if (p.status === "C")
+        return "已离开";
+      if (p.status === "K")
+        return "已踢出";
+      return "离局";
+    },
+    playerTagClass(p) {
+      if (p.status === "K")
+        return "tag--kicked";
+      if (this.isPlayerAlive(p))
+        return "tag--alive";
+      return "tag--out";
+    },
+    async onJoinRoom() {
       if (this.joinLoading || !this.id)
         return;
       this.joinLoading = true;
       try {
-        const res = await utils_api.joinMatch(this.id);
+        const res = await utils_api.joinMatch(this.id, {});
         if (res == null ? void 0 : res.result) {
-          this.detail = { ...this.detail, joined: true };
           common_vendor.index.showToast({ title: "加入成功", icon: "success" });
+          await this.fetch(false);
         } else {
           common_vendor.index.showToast({ title: (res == null ? void 0 : res.message) || "加入失败", icon: "none" });
         }
+      } catch (e) {
+        common_vendor.index.showToast({ title: "加入失败", icon: "none" });
       } finally {
         this.joinLoading = false;
       }
     },
-    copyCastLink() {
-      if (!this.id)
+    onKickSelected() {
+      if (this.kickLoading || !this.id || !this.selectedKickIds.length)
         return;
-      const token = common_vendor.index.getStorageSync("authToken") || "";
-      const base = "https://silentstack.cn";
-      const url = `${base}/cast.html?matchId=${this.id}&token=${encodeURIComponent(token)}`;
-      common_vendor.index.setClipboardData({
-        data: url,
-        success: () => common_vendor.index.showToast({ title: "投屏链接已复制", icon: "success" })
-      });
-    },
-    async onRevive() {
-      var _a;
-      if (this.reviveLoading || !this.id)
-        return;
-      this.reviveCountMode = "single";
-      this.revivePayType = "";
-      if (this.canReviveByBalance)
-        this.revivePayType = "balance";
-      else if (this.canReviveByTicket)
-        this.revivePayType = "ticket";
-      (_a = this.$refs.revivePopup) == null ? void 0 : _a.open();
-    },
-    selectReviveCountMode(mode) {
-      if (!this.showReviveModeChoice)
-        return;
-      if (mode !== "single" && mode !== "double")
-        return;
-      this.reviveCountMode = mode;
-      this.revivePayType = "";
-      if (this.canReviveByBalance)
-        this.revivePayType = "balance";
-      else if (this.canReviveByTicket)
-        this.revivePayType = "ticket";
-    },
-    selectRevivePayType(type) {
-      if (type === "balance" && !this.canReviveByBalance)
-        return;
-      if (type === "ticket" && !this.canReviveByTicket)
-        return;
-      this.revivePayType = type;
-    },
-    closeRevivePopup() {
-      var _a;
-      (_a = this.$refs.revivePopup) == null ? void 0 : _a.close();
-    },
-    goRecharge() {
-      var _a;
-      this.closeRevivePopup();
-      const storeId = (_a = this.detail) == null ? void 0 : _a.storeId;
-      if (storeId) {
-        common_vendor.index.navigateTo({ url: `/pages/mine/recharge/recharge?storeId=${storeId}` });
-      } else {
-        common_vendor.index.showToast({ title: "无法获取店铺信息", icon: "none" });
-      }
-    },
-    async confirmRevive() {
-      if (!this.canConfirmRevive || this.reviveLoading)
-        return;
-      if (!this.autoReviveReliveType) {
-        common_vendor.index.showToast({ title: "复活次数不足", icon: "none" });
-        return;
-      }
-      this.reviveLoading = true;
-      this.closeRevivePopup();
-      try {
-        const result = await utils_api.reviveInMatch(this.id, {
-          reliveType: this.autoReviveReliveType,
-          payType: this.revivePayType,
-          reviveCount: this.requiredReviveCount
-        });
-        if (result == null ? void 0 : result.result) {
-          common_vendor.index.showToast({ title: "复活成功", icon: "success" });
-          this.fetch();
-        } else {
-          common_vendor.index.showToast({ title: (result == null ? void 0 : result.message) || "复活失败", icon: "none" });
-        }
-      } finally {
-        this.reviveLoading = false;
-      }
-    },
-    recallPlayer(player) {
-      if (!this.id || !player)
-        return;
-      common_vendor.index.showModal({
-        title: "拉回玩家",
-        content: `确定将 ${player.username || "该玩家"} 拉回比赛？该玩家将以当前筹码重新加入。`,
-        success: async (res) => {
-          if (!res.confirm)
-            return;
-          common_vendor.index.showLoading({ title: "处理中...", mask: true });
-          try {
-            const result = await utils_api.recallPlayerToMatch(this.id, player.userId);
-            common_vendor.index.hideLoading();
-            if (result == null ? void 0 : result.result) {
-              common_vendor.index.showToast({ title: "已拉回", icon: "success" });
-              this.fetch();
-              this.loadMatchUserList();
-            } else {
-              common_vendor.index.showToast({ title: (result == null ? void 0 : result.message) || "操作失败", icon: "none" });
-            }
-          } catch (e) {
-            common_vendor.index.hideLoading();
-            common_vendor.index.showToast({ title: "操作失败", icon: "none" });
-          }
-        }
-      });
-    },
-    kickPlayer(player) {
-      if (!this.id || !player)
-        return;
+      const count = this.selectedKickIds.length;
       common_vendor.index.showModal({
         title: "踢出玩家",
-        content: `确定要将 ${player.username || "该玩家"} 踢出比赛吗？`,
+        content: `确定踢出选中的 ${count} 名玩家？被踢出的玩家将无法再次加入本组局。`,
+        confirmColor: "#ef4444",
         success: async (res) => {
           if (!res.confirm)
             return;
+          this.kickLoading = true;
           common_vendor.index.showLoading({ title: "处理中...", mask: true });
           try {
-            const result = await utils_api.kickPlayerFromMatch(this.id, player.userId);
+            const result = await utils_api.kickPlayerFromMatch(this.id, this.selectedKickIds);
             common_vendor.index.hideLoading();
             if (result == null ? void 0 : result.result) {
               common_vendor.index.showToast({ title: "已踢出", icon: "success" });
-              this.fetch();
-              this.loadMatchUserList();
+              this.selectedKickIds = [];
+              await this.fetch(false);
             } else {
-              common_vendor.index.showToast({ title: (result == null ? void 0 : result.message) || "操作失败", icon: "none" });
+              common_vendor.index.showToast({ title: (result == null ? void 0 : result.message) || "踢出失败", icon: "none" });
             }
           } catch (e) {
             common_vendor.index.hideLoading();
-            common_vendor.index.showToast({ title: "操作失败", icon: "none" });
+            common_vendor.index.showToast({ title: "踢出失败", icon: "none" });
+          } finally {
+            this.kickLoading = false;
           }
         }
       });
     },
-    leaveDeskPlayer(player) {
-      if (!this.id || !player)
+    async onLeaveRoom() {
+      if (this.leaveLoading || !this.id)
         return;
       common_vendor.index.showModal({
-        title: "玩家出桌",
-        content: `出桌后不可复活，确定让 ${player.username || "该玩家"} 出桌吗？`,
+        title: "退出房间",
+        content: "确定退出当前房间吗？",
         success: async (res) => {
           if (!res.confirm)
             return;
-          common_vendor.index.showLoading({ title: "处理中...", mask: true });
+          this.leaveLoading = true;
           try {
-            const result = await utils_api.leaveDeskFromMatch(this.id, player.userId);
-            common_vendor.index.hideLoading();
+            const result = await utils_api.leaveMatch(this.id);
             if (result == null ? void 0 : result.result) {
-              common_vendor.index.showToast({ title: "已出桌", icon: "success" });
+              common_vendor.index.showToast({ title: "已退出", icon: "success" });
               this.fetch();
-              this.loadMatchUserList();
             } else {
-              common_vendor.index.showToast({ title: (result == null ? void 0 : result.message) || "操作失败", icon: "none" });
+              common_vendor.index.showToast({ title: (result == null ? void 0 : result.message) || "退出失败", icon: "none" });
             }
-          } catch (e) {
-            common_vendor.index.hideLoading();
-            common_vendor.index.showToast({ title: "操作失败", icon: "none" });
-          }
-        }
-      });
-    },
-    onResetMatch() {
-      if (!this.id)
-        return;
-      common_vendor.index.showModal({
-        title: "重新开始",
-        content: "确定要重新开始当前比赛吗？",
-        confirmColor: "#e91e63",
-        success: async (res) => {
-          if (!res.confirm)
-            return;
-          common_vendor.index.showLoading({ title: "处理中...", mask: true });
-          try {
-            const result = await utils_api.resetMatch(this.id);
-            common_vendor.index.hideLoading();
-            if (result == null ? void 0 : result.result) {
-              common_vendor.index.showToast({ title: "已重新开始", icon: "success" });
-              this.fetch();
-              this.loadMatchUserList();
-            } else {
-              common_vendor.index.showToast({ title: (result == null ? void 0 : result.message) || "操作失败", icon: "none" });
-            }
-          } catch (e) {
-            common_vendor.index.hideLoading();
-            common_vendor.index.showToast({ title: "操作失败", icon: "none" });
+          } finally {
+            this.leaveLoading = false;
           }
         }
       });
@@ -402,7 +243,7 @@ const _sfc_main = {
         return;
       common_vendor.index.showModal({
         title: "结束比赛",
-        content: "确定要结束当前比赛吗？结束后无法恢复",
+        content: "确定要结束当前比赛吗？",
         success: async (res) => {
           if (!res.confirm)
             return;
@@ -425,148 +266,82 @@ const _sfc_main = {
     }
   }
 };
-if (!Array) {
-  const _easycom_uni_popup2 = common_vendor.resolveComponent("uni-popup");
-  _easycom_uni_popup2();
-}
-const _easycom_uni_popup = () => "../../../uni_modules/uni-popup/components/uni-popup/uni-popup.js";
-if (!Math) {
-  _easycom_uni_popup();
-}
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
-  var _a, _b, _c, _d, _e, _f, _g;
   return common_vendor.e({
     a: $data.loading
   }, $data.loading ? {} : !$data.detail ? {} : common_vendor.e({
-    c: $data.detail.storeName
+    c: $options.roomCover,
+    d: common_vendor.t($options.roomName),
+    e: common_vendor.t($options.matchStatusText),
+    f: common_vendor.n($options.statusTagClass),
+    g: $data.detail.storeName
   }, $data.detail.storeName ? {
-    d: common_vendor.t($data.detail.storeName)
+    h: common_vendor.t($data.detail.storeName)
   } : {}, {
-    e: common_vendor.t($data.detail.status === "P" ? "进行中" : "已结束"),
-    f: common_vendor.n($options.statusClass),
-    g: common_vendor.t($data.detail.name || "未命名比赛"),
-    h: common_vendor.t($data.detail.typeName || "-"),
-    i: common_vendor.t($data.detail.originChips ?? "-"),
-    j: common_vendor.t($data.detail.totalPlayerCount ?? 0),
-    k: common_vendor.t($data.detail.currentPlayerCount ?? 0),
-    l: common_vendor.t($options.myStatusText),
-    m: common_vendor.n($options.myStatusClass),
-    n: $data.detail.joinValid === true && !$data.detail.joined
-  }, $data.detail.joinValid === true && !$data.detail.joined ? {
-    o: common_vendor.o((...args) => $options.goRegister && $options.goRegister(...args))
-  } : $options.canRevive && $data.detail.joined ? {
-    q: common_vendor.t($data.reviveLoading ? "复活中..." : "复活"),
-    r: common_vendor.o((...args) => $options.onRevive && $options.onRevive(...args)),
-    s: $data.reviveLoading
+    i: common_vendor.t($options.levelLabel),
+    j: !$options.matchRuleList.length
+  }, !$options.matchRuleList.length ? {} : {
+    k: common_vendor.f($options.matchRuleList, (rule, idx, i0) => {
+      return {
+        a: common_vendor.t(rule.name),
+        b: rule.id ?? idx
+      };
+    })
+  }, {
+    l: common_vendor.t($options.inGameCount),
+    m: common_vendor.f(5, (n, k0, i0) => {
+      return {
+        a: n,
+        b: n <= $options.levelStarCount ? 1 : ""
+      };
+    }),
+    n: common_vendor.t($data.detail.costTime),
+    o: common_vendor.t($data.detail.startTime),
+    p: $options.showJoinBtn
+  }, $options.showJoinBtn ? {
+    q: common_vendor.t($data.joinLoading ? "加入中..." : "加入房间"),
+    r: $data.joinLoading,
+    s: common_vendor.o((...args) => $options.onJoinRoom && $options.onJoinRoom(...args), "5e")
   } : {}, {
-    p: $options.canRevive && $data.detail.joined,
-    t: ($data.detail.userRole == "admin" || $data.detail.userRole == "owner") && $data.detail.status === "P"
-  }, ($data.detail.userRole == "admin" || $data.detail.userRole == "owner") && $data.detail.status === "P" ? {
-    v: common_vendor.o((...args) => $options.copyCastLink && $options.copyCastLink(...args)),
-    w: common_vendor.o((...args) => $options.onResetMatch && $options.onResetMatch(...args)),
-    x: common_vendor.o((...args) => $options.onEndMatch && $options.onEndMatch(...args))
+    t: $options.showLeaveBtn
+  }, $options.showLeaveBtn ? {
+    v: common_vendor.t($data.leaveLoading ? "退出中..." : "退出房间"),
+    w: $data.leaveLoading,
+    x: common_vendor.o((...args) => $options.onLeaveRoom && $options.onLeaveRoom(...args), "1c")
   } : {}, {
-    y: common_vendor.t($data.detail.currentLevel ?? "-"),
-    z: common_vendor.t($data.detail.minChips ?? "-"),
-    A: common_vendor.t($data.detail.maxChips ?? "-"),
-    B: common_vendor.t($data.detail.preChips ?? "-"),
-    C: common_vendor.t($data.detail.avgChips ?? "-"),
-    D: common_vendor.t($data.detail.totalChips ?? "-"),
-    E: common_vendor.t($data.detail.currentPlayerCount ?? 0),
-    F: common_vendor.t($data.detail.totalPlayerCount ?? 0),
-    G: !$data.matchUserList.length
-  }, !$data.matchUserList.length ? {} : {
-    H: common_vendor.f($options.playerList, (p, index, i0) => {
-      return common_vendor.e({
-        a: p.userBackgroundUrl
-      }, p.userBackgroundUrl ? {
-        b: p.userBackgroundUrl
+    y: $options.isMatchOwner && $data.detail.status === "P"
+  }, $options.isMatchOwner && $data.detail.status === "P" ? {
+    z: common_vendor.o((...args) => $options.onEndMatch && $options.onEndMatch(...args), "67")
+  } : {}, {
+    A: common_vendor.t($options.playerList.length),
+    B: $options.canKickPlayers
+  }, $options.canKickPlayers ? {} : {}, {
+    C: !$options.playerList.length
+  }, !$options.playerList.length ? {} : {
+    D: common_vendor.f($options.playerList, (p, index, i0) => {
+      return common_vendor.e($options.canKickPlayers ? {
+        a: $options.isKickSelected(p) ? 1 : ""
       } : {}, {
-        c: p.userBackgroundUrl
-      }, p.userBackgroundUrl ? {} : {}, {
-        d: p.avatar
-      }, p.avatar ? {
-        e: p.avatar
-      } : {}, {
-        f: common_vendor.t(p.username || "未知"),
-        g: common_vendor.t(p.currentChips || "0"),
-        h: common_vendor.t(p.position || "1"),
-        i: p.status === "A" || p.status === "L"
-      }, p.status === "A" || p.status === "L" ? {} : {
-        j: common_vendor.t(p.status == "D" ? "已离桌" : "已淘汰")
-      }, ($data.detail.userRole == "admin" || $data.detail.userRole == "owner") && $data.detail.status === "P" ? common_vendor.e({
-        k: p.status === "A" || p.status === "L"
-      }, p.status === "A" || p.status === "L" ? {
-        l: common_vendor.o(($event) => $options.kickPlayer(p), p.id || index)
-      } : {}, {
-        m: p.status === "A" || p.status === "L" || p.status === "K"
-      }, p.status === "A" || p.status === "L" || p.status === "K" ? {
-        n: common_vendor.o(($event) => $options.leaveDeskPlayer(p), p.id || index)
-      } : {}, {
-        o: p.status == "K"
-      }, p.status == "K" ? {
-        p: common_vendor.o(($event) => $options.recallPlayer(p), p.id || index)
-      } : {}) : {}, {
-        q: p.id || index,
-        r: p.status !== "A" && p.status !== "L" ? 1 : "",
-        s: !!p.userBackgroundUrl ? 1 : ""
+        b: p.avatar || "/static/logo.png",
+        c: common_vendor.t($options.playerNo(p)),
+        d: common_vendor.t($options.playerStatusText(p)),
+        e: common_vendor.n($options.playerTagClass(p)),
+        f: $options.playerUserId(p) || index,
+        g: !$options.isPlayerAlive(p) ? 1 : "",
+        h: $options.isKickSelected(p) ? 1 : "",
+        i: p.userId !== $data.detail.creatorId ? 1 : "",
+        j: common_vendor.o(($event) => $options.onPlayerRowTap(p), $options.playerUserId(p) || index)
       });
     }),
-    I: ($data.detail.userRole == "admin" || $data.detail.userRole == "owner") && $data.detail.status === "P"
-  }), {
-    b: !$data.detail,
-    J: $options.isDoubleReviveSelected
-  }, $options.isDoubleReviveSelected ? {} : {}, {
-    K: common_vendor.t($options.currentLevel),
-    L: $options.showReviveModeChoice
-  }, $options.showReviveModeChoice ? {
-    M: $data.reviveCountMode === "single" ? 1 : "",
-    N: common_vendor.o(($event) => $options.selectReviveCountMode("single")),
-    O: $data.reviveCountMode === "double" ? 1 : "",
-    P: common_vendor.o(($event) => $options.selectReviveCountMode("double"))
-  } : {}, {
-    Q: common_vendor.t($options.requiredReviveCount),
-    R: common_vendor.t(((_a = $data.detail) == null ? void 0 : _a.userRemainReliveCount) ?? 0),
-    S: $options.currentLevel >= 1 && $options.currentLevel <= 6 && (((_b = $data.detail) == null ? void 0 : _b.userRemainReliveCount) ?? 0) < $options.requiredReviveCount ? 1 : "",
-    T: common_vendor.t(((_c = $data.detail) == null ? void 0 : _c.remainReliveCount) ?? 0),
-    U: $options.currentLevel >= 1 && $options.currentLevel <= 6 && (((_d = $data.detail) == null ? void 0 : _d.remainReliveCount) ?? 0) < $options.requiredReviveCount && (((_e = $data.detail) == null ? void 0 : _e.userRemainReliveCount) ?? 0) < $options.requiredReviveCount ? 1 : "",
-    V: $options.autoReviveReliveType === "life"
-  }, $options.autoReviveReliveType === "life" ? {} : $options.autoReviveReliveType === "mush" ? {} : $options.currentLevel >= 1 && $options.currentLevel <= 6 ? {} : {}, {
-    W: $options.autoReviveReliveType === "mush",
-    X: $options.currentLevel >= 1 && $options.currentLevel <= 6,
-    Y: common_vendor.t($options.reviveCostLabel),
-    Z: $data.revivePayType === "balance" ? 1 : "",
-    aa: common_vendor.t($options.reviveCost.balance),
-    ab: common_vendor.t(((_f = $data.detail) == null ? void 0 : _f.userBalance) ?? 0),
-    ac: !$options.canReviveByBalance ? 1 : "",
-    ad: !$options.canReviveByBalance
-  }, !$options.canReviveByBalance ? {} : {}, {
-    ae: $data.revivePayType === "balance" ? 1 : "",
-    af: !$options.canReviveByBalance ? 1 : "",
-    ag: common_vendor.o(($event) => $options.selectRevivePayType("balance")),
-    ah: $data.revivePayType === "ticket" ? 1 : "",
-    ai: common_vendor.t($options.reviveCost.ticket),
-    aj: common_vendor.t(((_g = $data.detail) == null ? void 0 : _g.userTicket) ?? 0),
-    ak: !$options.canReviveByTicket ? 1 : "",
-    al: !$options.canReviveByTicket
-  }, !$options.canReviveByTicket ? {} : {}, {
-    am: $data.revivePayType === "ticket" ? 1 : "",
-    an: !$options.canReviveByTicket ? 1 : "",
-    ao: common_vendor.o(($event) => $options.selectRevivePayType("ticket")),
-    ap: common_vendor.t($options.cannotReviveTip),
-    aq: !$options.hasPayMethod
-  }, !$options.hasPayMethod ? {
-    ar: common_vendor.o((...args) => $options.goRecharge && $options.goRecharge(...args))
-  } : {}, {
-    as: common_vendor.o((...args) => $options.closeRevivePopup && $options.closeRevivePopup(...args)),
-    at: !$options.canConfirmRevive ? 1 : "",
-    av: common_vendor.o((...args) => $options.confirmRevive && $options.confirmRevive(...args)),
-    aw: common_vendor.sr("revivePopup", "c2148284-0"),
-    ax: common_vendor.p({
-      type: "center",
-      ["background-color"]: "#f0c4d8",
-      ["border-radius"]: "16rpx"
-    })
+    E: $options.canKickPlayers
+  }, {
+    F: $options.canKickPlayers && $data.selectedKickIds.length
+  }, $options.canKickPlayers && $data.selectedKickIds.length ? {
+    G: common_vendor.t($data.kickLoading ? "踢出中..." : `踢出选中（${$data.selectedKickIds.length}）`),
+    H: $data.kickLoading,
+    I: common_vendor.o((...args) => $options.onKickSelected && $options.onKickSelected(...args), "b0")
+  } : {}), {
+    b: !$data.detail
   });
 }
 const MiniProgramPage = /* @__PURE__ */ common_vendor._export_sfc(_sfc_main, [["render", _sfc_render], ["__scopeId", "data-v-c2148284"]]);

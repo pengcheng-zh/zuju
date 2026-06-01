@@ -175,13 +175,13 @@ export default {
 <style lang="scss" scoped>
 .page {
 	min-height: 100vh;
-	background: #ffd6e8;
-	color: #2a1218;
+	background: #0a0a0a;
+	color: #ffffff;
 	padding: 24rpx;
 }
 
 .user-section {
-	background: #f0c4d8;
+	background: #141414;
 	border-radius: 16rpx;
 	padding: 8rpx 0;
 	margin-bottom: 24rpx;
@@ -191,13 +191,13 @@ export default {
 		justify-content: space-between;
 		align-items: center;
 		padding: 24rpx 28rpx;
-		border-bottom: 1rpx solid #e098b0;
+		border-bottom: 1rpx solid #333333;
 		&:last-child { border-bottom: none; }
 	}
 
 	.label {
 		font-size: 28rpx;
-		color: #2a1218;
+		color: #ffffff;
 	}
 
 	.avatar-btn {
@@ -227,14 +227,14 @@ export default {
 	.nickname-input-inline {
 		text-align: right;
 		font-size: 28rpx;
-		color: #2a1218;
+		color: #ffffff;
 		background: transparent;
 		border: none;
 		width: 300rpx;
 	}
 
 	.nickname-placeholder {
-		color: #683040;
+		color: rgba(255, 255, 255, 0.35);
 	}
 
 	.bg-card {
@@ -245,15 +245,15 @@ export default {
 
 	.value {
 		font-size: 28rpx;
-		color: #854058;
+		color: rgba(255, 255, 255, 0.5);
 		&.highlight {
-			color: #e91e63;
+			color: #81c784;
 			font-weight: 600;
 		}
 	}
 
 	.arrow {
-		color: #683040;
+		color: rgba(255, 255, 255, 0.35);
 		font-size: 24rpx;
 	}
 }
@@ -262,12 +262,12 @@ export default {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	background: #f0c4d8;
+	background: #141414;
 	border-radius: 12rpx;
 	padding: 28rpx;
 	margin-bottom: 16rpx;
 	font-size: 28rpx;
-	.arrow { color: #854058; }
+	.arrow { color: rgba(255, 255, 255, 0.5); }
 	&.logout {
 		justify-content: center;
 		color: #ef4444;

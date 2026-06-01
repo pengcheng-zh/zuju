@@ -190,15 +190,15 @@ export default {
 /* 不用 scroll-view：小程序里 flex+height:0 易导致可视高度为 0，整页用系统滚动 */
 .page {
 	min-height: 100vh;
-	background: #ffd6e8;
-	color: #2a1218;
+	background: #0a0a0a;
+	color: #ffffff;
 	box-sizing: border-box;
 }
 .loading,
 .empty {
 	text-align: center;
 	padding: 48rpx;
-	color: #683040;
+	color: rgba(255, 255, 255, 0.35);
 	font-size: 28rpx;
 }
 .detail-body {
@@ -212,11 +212,16 @@ export default {
 	margin-bottom: 24rpx;
 }
 .intro .match-name {
+	display: block;
+	width: 100%;
+	box-sizing: border-box;
 	font-size: 34rpx;
 	font-weight: 700;
-	color: #2a1218;
+	color: #ffffff;
 	text-align: center;
-	margin-bottom: 24rpx;
+	line-height: 1.45;
+	margin: 0 0 28rpx;
+	padding: 10rpx 0 12rpx;
 }
 .info-block {
 	background: rgba(252, 228, 236, 0.5);
@@ -229,20 +234,20 @@ export default {
 	justify-content: space-between;
 	gap: 24rpx;
 	padding: 18rpx 0;
-	border-bottom: 1rpx solid rgba(233, 30, 99, 0.1);
+	border-bottom: 1rpx solid rgba(76, 175, 80, 0.1);
 	&:last-child {
 		border-bottom: none;
 	}
 	.label {
 		flex-shrink: 0;
 		font-size: 26rpx;
-		color: #854058;
+		color: rgba(255, 255, 255, 0.5);
 		width: 200rpx;
 	}
 	.value {
 		flex: 1;
 		font-size: 28rpx;
-		color: #2a1218;
+		color: #ffffff;
 		text-align: right;
 		word-break: break-all;
 	}
@@ -250,7 +255,7 @@ export default {
 .block-title {
 	font-size: 28rpx;
 	font-weight: 600;
-	color: #c9a227;
+	color: #81c784;
 	margin-bottom: 20rpx;
 	letter-spacing: 1rpx;
 }
@@ -264,15 +269,15 @@ export default {
 	align-items: center;
 	justify-content: space-between;
 	padding: 16rpx 20rpx;
-	background: #f0c4d8;
+	background: #141414;
 	border-radius: 12rpx;
 	.time-label {
 		font-size: 26rpx;
-		color: #854058;
+		color: rgba(255, 255, 255, 0.5);
 	}
 	.time-value {
 		font-size: 28rpx;
-		color: #2a1218;
+		color: #ffffff;
 		font-weight: 500;
 	}
 }
@@ -282,12 +287,12 @@ export default {
 	align-items: center;
 	gap: 12rpx;
 	padding: 32rpx;
-	background: linear-gradient(135deg, rgba(201, 162, 39, 0.2) 0%, rgba(233, 30, 99, 0.08) 100%);
+	background: linear-gradient(135deg, rgba(201, 162, 39, 0.2) 0%, rgba(76, 175, 80, 0.08) 100%);
 	border-radius: 16rpx;
 	border: 1rpx solid rgba(201, 162, 39, 0.35);
 	.my-rank-label {
 		font-size: 26rpx;
-		color: #854058;
+		color: rgba(255, 255, 255, 0.5);
 	}
 	.my-rank-value {
 		font-size: 40rpx;
@@ -298,7 +303,7 @@ export default {
 .players-empty {
 	text-align: center;
 	padding: 32rpx;
-	color: #854058;
+	color: rgba(255, 255, 255, 0.5);
 	font-size: 26rpx;
 }
 .rank-list {
@@ -313,24 +318,24 @@ export default {
 	align-items: center;
 	gap: 16rpx;
 	padding: 20rpx;
-	background: #f0c4d8;
+	background: #141414;
 	border-radius: 14rpx;
-	border-left: 6rpx solid #e098b0;
+	border-left: 6rpx solid #333333;
 	&.rank-row--gold {
 		border-left-color: #ffd700;
-		background: linear-gradient(90deg, rgba(255, 215, 0, 0.18), #f0c4d8);
+		background: linear-gradient(90deg, rgba(255, 215, 0, 0.18), #141414);
 	}
 	&.rank-row--silver {
 		border-left-color: #c0c0c0;
-		background: linear-gradient(90deg, rgba(192, 192, 192, 0.2), #f0c4d8);
+		background: linear-gradient(90deg, rgba(192, 192, 192, 0.2), #141414);
 	}
 	&.rank-row--bronze {
 		border-left-color: #cd7f32;
-		background: linear-gradient(90deg, rgba(205, 127, 50, 0.18), #f0c4d8);
+		background: linear-gradient(90deg, rgba(205, 127, 50, 0.18), #141414);
 	}
 	&.has-row-bg {
 		background: transparent;
-		border: 1rpx solid rgba(233, 30, 99, 0.12);
+		border: 1rpx solid rgba(76, 175, 80, 0.12);
 		border-left-width: 6rpx;
 		&.rank-row--gold {
 			background: transparent;
@@ -391,7 +396,7 @@ export default {
 		font-size: 22rpx;
 		font-weight: 800;
 		border-radius: 50%;
-		color: #2a1218;
+		color: #ffffff;
 		&.rank-top-badge--1 {
 			background: linear-gradient(145deg, #ffe566, #ffc107);
 			box-shadow: 0 2rpx 8rpx rgba(255, 193, 7, 0.45);
@@ -408,7 +413,7 @@ export default {
 	.rank-num {
 		font-size: 28rpx;
 		font-weight: 600;
-		color: #854058;
+		color: rgba(255, 255, 255, 0.5);
 	}
 }
 .rank-avatar {
@@ -416,7 +421,7 @@ export default {
 	height: 72rpx;
 	border-radius: 50%;
 	flex-shrink: 0;
-	background: #e8a4bc;
+	background: #1e1e1e;
 	box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
 }
 .rank-main {
@@ -428,14 +433,14 @@ export default {
 	.rank-name {
 		font-size: 28rpx;
 		font-weight: 500;
-		color: #2a1218;
+		color: #ffffff;
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
 	}
 	.rank-no {
 		font-size: 22rpx;
-		color: #854058;
+		color: rgba(255, 255, 255, 0.5);
 	}
 }
 .rank-scores {
@@ -446,16 +451,16 @@ export default {
 	gap: 6rpx;
 	.rank-score {
 		font-size: 26rpx;
-		color: #2a1218;
+		color: #ffffff;
 		font-weight: 600;
 	}
 	.rank-ticket {
 		font-size: 22rpx;
-		color: #c9a227;
+		color: #81c784;
 	}
 	.rank-reward-none {
 		font-size: 26rpx;
-		color: #854058;
+		color: rgba(255, 255, 255, 0.5);
 		font-weight: 600;
 	}
 }

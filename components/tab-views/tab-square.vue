@@ -1,16 +1,5 @@
 <template>
-	<view class="square-page tab-view-root" v-show="active">
-		<view class="map-wrap">
-			<map
-				class="map"
-				:latitude="mapCenter.latitude"
-				:longitude="mapCenter.longitude"
-				:markers="markers"
-				:scale="10"
-				@markertap="onMarkerTap"
-			/>
-			<view class="map-tip">正在进行的比赛店铺</view>
-		</view>
+	<view class="hall-page tab-view-root" v-show="active">
 		<view class="tabs-header">
 			<view
 				v-for="(t, i) in subTabs"
@@ -22,80 +11,68 @@
 				{{ t }}
 			</view>
 		</view>
-		<scroll-view
-			v-show="subTabIndex === 0"
-			class="list-scroll"
-			scroll-y
-			@scrolltolower="loadMoreOngoing"
-		>
-			<view class="list-inner">
-				<view v-if="ongoingLoading" class="loading-wrap"><text>加载中...</text></view>
-				<view v-else-if="!ongoingList.length" class="empty">暂无进行中的对局</view>
-				<view v-else v-for="(item, index) in ongoingList" :key="item.id" class="match-card" @tap="goMatchDetail(item.id)">
-					<view class="match-card-head">
-						<text class="match-name">{{ item.name || '未命名比赛' }}</text>
-						<view v-if="item.status" class="match-status">{{ item.status === 'P' ? '进行中' : '已结束' }}</view>
-					</view>
-					<view class="match-info">
-						<view class="info-row">
-							<view class="info-icon info-icon--people" />
-							<text class="info-item">参赛 {{ item.playerCount }}人</text>
-						</view>
-						<view class="info-row">
-							<view class="info-icon info-icon--chip" />
-							<text class="info-item">均筹 {{ item.avgChips || '0' }}</text>
-						</view>
-						<view class="info-row">
-							<view class="info-icon info-icon--level" />
-							<text class="info-item">级别 {{ item.currentLevel || '1' }}： {{ item.minChips || '0' }}/{{ item.maxChips || '0' }}</text>
-						</view>
-					</view>
-					<view v-if="item.storeName" class="match-store">
-						<image class="store-icon" src="/static/icons/icon-location.png" mode="aspectFit" />
-						<text class="match-store-name" :class="'match-store-name--' + (item.storeId % 5)">{{ item.storeName }}</text>
-					</view>
-					<view class="match-footer">
-						<text class="link-text">查看详情</text>
+		<view class="hall-panel">
+			<scroll-view class="level-tabs" scroll-x :show-scrollbar="false">
+				<view class="level-tabs-inner">
+					<view
+						v-for="(t, i) in hallLevelTabs"
+						:key="i"
+						class="level-tab"
+						:class="{ active: hallLevelIndex === i }"
+						@tap="onHallLevelChange(i)"
+					>
+						{{ t }}
 					</view>
 				</view>
-			</view>
-		</scroll-view>
-		<scroll-view v-show="subTabIndex === 1" class="list-scroll" scroll-y @scrolltolower="loadMoreStores">
-			<view class="list-inner">
-				<view v-if="storesLoading" class="loading-wrap"><text>加载中...</text></view>
-				<view v-else-if="!storeList.length" class="empty">暂无店铺</view>
-				<view v-else v-for="item in storeList" :key="item.id" class="store-card" @tap="goStoreDetail(item.id)">
-				<view class="store-name">{{ item.name }}</view>
-				<view class="store-info">
-					<view class="store-info-row">
-						<view class="store-info-item">
-							<text class="store-info-value">{{ item.currentMatchCount || 0 }}场</text>
-							<text class="store-info-label">进行中对局</text>
+			</scroll-view>
+			<scroll-view class="list-scroll" scroll-y @scrolltolower="loadMoreCurrent">
+				<view class="list-inner">
+					<view v-if="currentLoading && !currentList.length" class="loading-wrap"><text>加载中...</text></view>
+					<view v-if="!currentLoading && !currentList.length" class="empty">{{ hallEmptyText }}</view>
+					<view
+						v-for="item in currentList"
+						:key="item.id"
+						class="match-card"
+						@tap="goMatchDetail(item.id)"
+					>
+						<view class="match-card-head">
+							<text class="match-name">{{ displayRoomName(item) }}</text>
+							<view class="match-status tag" :class="itemStatusTagClass(item)">{{ itemStatusText(item) }}</view>
 						</view>
-						<view class="store-info-item">
-							<text class="store-info-value">{{ item.currentPlayerCount || 0 }}人</text>
-							<text class="store-info-label">当前参赛人数</text>
+						<view class="match-rows">
+							<view class="row">
+								<view class="row-label">
+									<image class="row-icon" src="/static/icons/paihang.png" mode="aspectFit" />
+									<text class="k">级别</text>
+								</view>
+								<text class="v accent">{{ formatLevel(item) }}</text>
+							</view>
+							<view class="row">
+								<view class="row-label">
+									<image class="row-icon" src="/static/icons/youxiji.png" mode="aspectFit" />
+									<text class="k">开始时间</text>
+								</view>
+								<text class="v">{{ item.startTime }}</text>
+							</view>
+							<view class="row">
+								<view class="row-label">
+									<image class="row-icon" src="/static/icons/shijian.png" mode="aspectFit" />
+									<text class="k">对局时长</text>
+								</view>
+								<text class="v accent">{{ formatDuration(item) }}</text>
+							</view>
+						</view>
+						<view class="match-footer">
+							<text class="link-text">查看详情</text>
 						</view>
 					</view>
-					<view class="store-info-row">
-						<view class="store-info-item">
-							<text class="store-info-value">{{ item.totalMatchCount || 0 }}场</text>
-							<text class="store-info-label">历史对局</text>
-						</view>
-						<view class="store-info-item">
-							<text class="store-info-value">{{ item.totalPlayerCount || 0 }}人</text>
-							<text class="store-info-label">历史参赛人数</text>
-						</view>
-					</view>
+					<view v-if="currentLoading && currentList.length" class="list-footer">加载中...</view>
+					<view v-else-if="currentList.length && !currentHasMore" class="list-footer muted">— 已加载全部 —</view>
 				</view>
-				<view class="store-footer">
-					<text class="store-link-text">查看详情</text>
-				</view>
-			</view>
-			</view>
-		</scroll-view>
+			</scroll-view>
+		</view>
 
-		<uni-popup ref="announcementPopup" type="center" background-color="#f0c4d8" border-radius="20rpx">
+		<uni-popup ref="announcementPopup" type="center" background-color="#1a1a1a" border-radius="20rpx">
 			<view class="announcement-popup">
 				<view class="announcement-title">{{ announcement.title || '最新公告' }}</view>
 				<scroll-view scroll-y class="announcement-content-wrap">
@@ -108,33 +85,52 @@
 </template>
 
 <script>
-import { getStoresWithMatches, getOngoingMatches, getStoreAllianceList, getLatestAnnouncement } from '@/utils/api.js'
+import { getOngoingMatches, getLatestAnnouncement, getPreparingMatches } from '@/utils/api.js'
 
 export default {
 	name: 'TabSquare',
 	props: { active: { type: Boolean, default: false } },
 	data() {
 		return {
-			subTabs: ['进行中的对局', '店铺联盟'],
+			subTabs: ['进行中的对局', '组局中的房间'],
 			subTabIndex: 0,
-			mapCenter: { latitude: 31.335688, longitude: 120.617585 },
-			markers: [],
-			storesForMap: [],
-			ongoingList: [
-
-			],
-			storeDataPage: 1,
-			storeDataPageSize: 10,
-			matchDataPage: 1,
-			matchDataPageSize: 10,
+			hallLevelTabs: ['全部对局', 'A级别', 'B级别', 'C级别'],
+			hallLevelIndex: 0,
+			ongoingList: [],
 			ongoingLoading: false,
-			storeList: [],
-			storesLoading: false,
+			ongoingPage: 1,
+			ongoingPageSize: 20,
+			ongoingHasMore: true,
+			lobbyList: [],
+			lobbyLoading: false,
+			lobbyPage: 1,
+			lobbyPageSize: 20,
+			lobbyHasMore: true,
 			announcement: {
 				id: '',
 				title: '',
 				content: ''
 			}
+		}
+	},
+	computed: {
+		currentList() {
+			return this.subTabIndex === 0 ? this.ongoingList : this.lobbyList
+		},
+		currentLoading() {
+			return this.subTabIndex === 0 ? this.ongoingLoading : this.lobbyLoading
+		},
+		currentHasMore() {
+			return this.subTabIndex === 0 ? this.ongoingHasMore : this.lobbyHasMore
+		},
+		hallEmptyText() {
+			const label = this.getHallLevelLabel()
+			if (this.subTabIndex === 0) {
+				if (!label) return '暂无进行中的对局'
+				return `暂无${label}级别进行中的对局`
+			}
+			if (!label) return '暂无组局中的房间'
+			return `暂无${label}级别组局中的房间`
 		}
 	},
 	watch: {
@@ -145,80 +141,168 @@ export default {
 	mounted() {
 		if (this.active) {
 			this.refresh()
-			this.checkAnnouncement()
 		}
 	},
 	methods: {
-		/** 地图、进行中列表、店铺联盟列表（不含公告弹窗） */
 		refresh() {
-			this.loadMapStores()
-			this.loadOngoing()
-			this.storeDataPage = 1
-			this.storeList = []
-			this.loadStores()
+			this.loadOngoing(true)
+			this.loadPreparing(true)
 		},
-		async loadMapStores() {
-			const res = await getStoresWithMatches()
-			if (!res?.result || !res.object?.list) return
-			const list = res.object.list || []
-			this.storesForMap = list
-			this.markers = list.map((s, i) => {
-				const n = Number(s.currentPlayerCount) || 0
-				const m = {
-					id: i,
-					latitude: s.latitude,
-					longitude: s.longitude,
-					title: s.name,
-					width: 36,
-					height: 36
-				}
-				// 有人时显示人数气泡；0 人仅保留打点，不展示 callout 内容
-				if (n > 0) {
-					m.callout = {
-						content: `${n}人`,
-						display: 'ALWAYS',
-						padding: 8,
-						borderRadius: 8,
-						fontSize: 13,
-						color: '#ffffff',
-						bgColor: '#ad1457',
-						borderColor: '#ffffff'
+		onHallLevelChange(index) {
+			if (this.hallLevelIndex === index) return
+			this.hallLevelIndex = index
+			this.loadOngoing(true)
+			this.loadPreparing(true)
+		},
+		/** A/B/C 级别对应 currentLevel 1/2/3，index 0 为全部 */
+		getHallCurrentLevel() {
+			if (this.hallLevelIndex <= 0) return null
+			return this.hallLevelIndex
+		},
+		getHallLevelLabel() {
+			const labels = [null, 'A', 'B', 'C']
+			return labels[this.hallLevelIndex] || null
+		},
+		filterByLevel(list) {
+			const level = this.getHallCurrentLevel()
+			if (level == null) return list
+			return list.filter(item => Number(item.currentLevel) === level)
+		},
+		async loadOngoing(reset = false) {
+			if (this.ongoingLoading) return
+			if (!reset && !this.ongoingHasMore) return
+			if (reset) {
+				this.ongoingPage = 1
+				this.ongoingList = []
+				this.ongoingHasMore = true
+			}
+			this.ongoingLoading = true
+			const params = {
+				page: this.ongoingPage,
+				limit: this.ongoingPageSize
+			}
+			const level = this.getHallCurrentLevel()
+			if (level != null) params.level = level
+			const res = await getOngoingMatches(params)
+			this.ongoingLoading = false
+			if (res?.result && res.object?.list) {
+				const list = res.object.list
+				this.ongoingList = reset ? list : [...this.ongoingList, ...list]
+				const rawLen = res.object.list.length
+				if (this.hallLevelIndex > 0) {
+					this.ongoingHasMore = rawLen >= this.ongoingPageSize
+				} else {
+					const total = res.object.total
+					if (total != null) {
+						this.ongoingHasMore = this.ongoingList.length < total
+					} else {
+						this.ongoingHasMore = rawLen >= this.ongoingPageSize
 					}
 				}
-				return m
-			})
-		},
-		async loadOngoing() {
-			this.ongoingLoading = true
-			const res = await getOngoingMatches()
-			this.ongoingLoading = false
-			if (res?.result && res.object?.list) this.ongoingList = res.object.list
-		},
-		async loadStores() {
-			this.storesLoading = true
-			const res = await getStoreAllianceList({ page: this.storeDataPage, limit: this.storeDataPageSize })
-			this.storesLoading = false
-			if (res?.result && res.object?.list) {
-				this.storeList = [...this.storeList, ...res.object.list]
-				this.storeDataPage += 1
-			}else{
-				this.storeDataPage = 1
-				this.storeList = []
+			} else if (reset) {
+				this.ongoingList = []
+				this.ongoingHasMore = false
 			}
 		},
-		loadMoreOngoing() {},
-		loadMoreStores() {
-			this.loadStores()
+		async loadPreparing(reset = false) {
+			if (this.lobbyLoading) return
+			if (!reset && !this.lobbyHasMore) return
+			if (reset) {
+				this.lobbyPage = 1
+				this.lobbyList = []
+				this.lobbyHasMore = true
+			}
+			this.lobbyLoading = true
+			const params = {
+				page: this.lobbyPage,
+				limit: this.lobbyPageSize
+			}
+			const level = this.getHallCurrentLevel()
+			if (level != null) params.level = level
+			const res = await getPreparingMatches(params)
+			this.lobbyLoading = false
+			let list = []
+			if (res?.result && res.object?.list?.length) {
+				list = res.object.list
+			}
+			if (list.length) {
+				this.lobbyList = reset ? list : [...this.lobbyList, ...list]
+				const rawLen = res?.object?.list?.length ?? list.length
+				if (this.hallLevelIndex > 0) {
+					this.lobbyHasMore = rawLen >= this.lobbyPageSize
+				} else {
+					const total = res?.object?.total
+					if (total != null) {
+						this.lobbyHasMore = this.lobbyList.length < total
+					} else {
+						this.lobbyHasMore = rawLen >= this.lobbyPageSize
+					}
+				}
+			} else if (reset && !this.lobbyList.length) {
+				this.lobbyHasMore = false
+			}
 		},
-		onMarkerTap(e) {
-			const store = this.storesForMap[e.detail.markerId]
-			if (store?.id) this.goStoreDetail(store.id)
+		loadMoreCurrent() {
+			if (this.subTabIndex === 0) {
+				if (!this.ongoingHasMore || this.ongoingLoading) return
+				this.ongoingPage++
+				this.loadOngoing(false)
+			} else {
+				if (!this.lobbyHasMore || this.lobbyLoading) return
+				this.lobbyPage++
+				this.loadPreparing(false)
+			}
+		},
+		displayRoomName(item) {
+			return item.roomName || item.name || item.matchName || '未命名房间'
+		},
+		formatLevel(item) {
+			if (item.levelLabel) return item.levelLabel
+			const levelMap = { 1: 'A级别', 2: 'B级别', 3: 'C级别' }
+			const lv = Number(item.currentLevel)
+			if (levelMap[lv]) return levelMap[lv]
+			if (item.currentLevel != null && item.currentLevel !== '') return `级别 ${item.currentLevel}`
+			return '--'
+		},
+		formatDuration(item) {
+			if (item.status === 'A') {
+				const raw = item.matchTime || item.startTime || item.createTime
+				if (!raw) return '待开始'
+				const start = new Date(String(raw).replace(' ', 'T'))
+				if (isNaN(start.getTime())) return '待开始'
+				if (Date.now() < start.getTime()) return '待开始'
+			}
+			if (item.status && item.status !== 'P') {
+				return item.durationText || '--'
+			}
+			const raw = item.matchTime || item.startTime || item.createTime
+			if (!raw) return '--'
+			const start = new Date(String(raw).replace(' ', 'T'))
+			if (isNaN(start.getTime())) return '--'
+			const diff = Date.now() - start.getTime()
+			if (diff < 0) return '待开始'
+			const h = Math.floor(diff / 3600000)
+			const m = Math.floor((diff % 3600000) / 60000)
+			if (h > 0) return `${h}小时${m}分`
+			return `${Math.max(1, m)}分钟`
+		},
+		itemStatusText(item) {
+			const s = item.status
+			if (s === 'P') return '进行中'
+			if (s === 'F') return '已结束'
+			if (s === 'A') return '等待中'
+			return item.statusText || '组局中'
+		},
+		itemStatusTagClass(item) {
+			const s = item.status
+			if (s === 'P') return 'tag--ongoing'
+			if (s === 'F') return 'tag--ended'
+			if (s === 'A') return 'tag--waiting'
+			return 'tag--waiting'
 		},
 		goMatchDetail(id) {
+			if (!id) return
 			uni.navigateTo({ url: `/pages/square/match-detail/match-detail?id=${id}` })
-		},
-		goStoreDetail(id) {
-			uni.navigateTo({ url: `/pages/square/store-detail/store-detail?id=${id}` })
 		},
 		async checkAnnouncement() {
 			const res = await getLatestAnnouncement()
@@ -239,41 +323,64 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.square-page {
+.hall-page {
 	height: 100%;
 	min-height: 100vh;
 	display: flex;
 	flex-direction: column;
-	background: #ffd6e8;
-	color: #2a1218;
+	background: #0a0a0a;
+	color: rgba(255, 255, 255, 0.92);
 }
-.map-wrap {
+.hall-panel {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+}
+.level-tabs {
 	flex-shrink: 0;
-	height: 400rpx;
-	min-height: 400rpx;
-	position: relative;
 	width: 100%;
-	.map {
-		width: 100%;
-		height: 100%;
-		min-height: 200px;
+	background: #0a0a0a;
+}
+.level-tabs-inner {
+	display: inline-flex;
+	padding: 4rpx 24rpx 12rpx;
+	gap: 32rpx;
+	white-space: nowrap;
+}
+.level-tab {
+	padding: 12rpx 0;
+	font-size: 30rpx;
+	font-weight: 400;
+	color: rgba(255, 255, 255, 0.45);
+	background: transparent;
+	flex-shrink: 0;
+	&.active {
+		color: #81c784;
+		font-weight: 600;
 	}
-	.map-tip { position: absolute; left: 24rpx; bottom: 16rpx; font-size: 28rpx; color: rgba(255,255,255,0.9); }
 }
 .tabs-header {
 	flex-shrink: 0;
 	display: flex;
-	background: #f0c4d8;
+	background: #0a0a0a;
+	padding: 8rpx 24rpx 0;
+	gap: 40rpx;
 	.tab-item {
-		flex: 1;
+		flex: none;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		padding: 26rpx;
-		font-size: 32rpx;
-		font-weight: 500;
-		color: #854058;
-		&.active { color: #c9a227; font-weight: 600; border-bottom: 4rpx solid #c9a227; }
+		padding: 20rpx 0;
+		font-size: 30rpx;
+		font-weight: 400;
+		color: rgba(255, 255, 255, 0.45);
+		background: transparent;
+		border: none;
+		&.active {
+			color: #81c784;
+			font-weight: 600;
+		}
 	}
 }
 .list-scroll {
@@ -281,119 +388,96 @@ export default {
 }
 .list-inner {
 	padding: 24rpx;
-	// 底部 tab bar 区域高度
 	padding-bottom: 360rpx;
 	box-sizing: border-box;
 }
-.loading-wrap, .empty { text-align: center; padding: 48rpx; color: #854058; font-size: 32rpx; }
+.loading-wrap,
+.empty,
+.list-footer {
+	text-align: center;
+	padding: 48rpx;
+	color: rgba(255, 255, 255, 0.45);
+	font-size: 28rpx;
+}
+.list-footer {
+	padding: 24rpx 0 8rpx;
+	&.muted {
+		color: rgba(255, 255, 255, 0.3);
+		font-size: 24rpx;
+	}
+}
 .match-card {
-	background: #f0c4d8;
+	background: #141414;
 	border-radius: 16rpx;
-	padding: 32rpx;
+	padding: 28rpx;
 	margin-bottom: 24rpx;
 	box-sizing: border-box;
-	.match-card-head {
+	border: 1rpx solid rgba(76, 175, 80, 0.2);
+}
+.match-card-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16rpx;
+	margin-bottom: 20rpx;
+	.match-name {
+		font-size: 34rpx;
+		color: #fff;
+		font-weight: 600;
+		flex: 1;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.tag {
+		font-size: 24rpx;
+		padding: 8rpx 16rpx;
+		border-radius: 8rpx;
+		flex-shrink: 0;
+	}
+}
+.match-rows {
+	display: flex;
+	flex-direction: column;
+	gap: 14rpx;
+	.row {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: 16rpx;
-		margin-bottom: 16rpx;
-		.match-name { font-size: 40rpx; color: #2a1218; font-weight: 600; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-		.match-status { font-size: 26rpx; color: #c9a227; padding: 8rpx 16rpx; background: rgba(201,162,39,0.2); border-radius: 8rpx; flex-shrink: 0; }
-	}
-	.match-store {
-		display: flex;
-		align-items: center;
-		gap: 8rpx;
-		font-size: 24rpx;
-		margin-top: 16rpx;
-		margin-bottom: 12rpx;
-		.store-icon {
-			width: 28rpx;
-			height: 28rpx;
-			flex-shrink: 0;
-		}
-		/* 与 #f0c4d8 卡片对比清晰，且与玫粉/金主题协调的 5 色循环 */
-		.match-store-name { font-weight: 600; }
-		.match-store-name--0 { color: #c2185b; } /* 玫红，呼应 #e91e63 */
-		.match-store-name--1 { color: #ea580c; } /* 亮橙，与玫红/紫区分开，浅底上更醒目 */
-		.match-store-name--2 { color: #1e40af; } /* 深蓝，与暖粉、橙、玫红形成强对比 */
-		.match-store-name--3 { color: #0f766e; } /* 青绿，与暖粉形成冷暖对比 */
-		.match-store-name--4 { color: #5b21b6; } /* 紫，与粉金搭配常见 */
-	}
-	.match-info {
-		display: flex;
-		flex-direction: column;
-		gap: 14rpx;
-		font-size: 32rpx;
-		color: #8a4060;
-		margin-bottom: 20rpx;
-		.info-row {
+		font-size: 28rpx;
+		.row-label {
 			display: flex;
 			align-items: center;
-			gap: 14rpx;
-			.info-icon {
-				width: 32rpx;
-				height: 32rpx;
-				flex-shrink: 0;
-				background: rgba(201,162,39,0.35);
-				border-radius: 6rpx;
-			}
-			.info-icon--people { border-radius: 50%; background: url('@/static/icons/icon-player.png') no-repeat center center; background-size: 100% 100%; }
-			.info-icon--chip { border-radius: 50%; background: url('@/static/icons/icon-chips.png') no-repeat center center; background-size: 100% 100%; }
-			.info-icon--level { border-radius: 50%; background: url('@/static/icons/icon-level.png') no-repeat center center; background-size: 100% 100%; }
-			.info-item { line-height: 1.45; flex: 1; min-width: 0; }
+			gap: 10rpx;
 		}
-	}
-	.match-footer {
-		display: flex;
-		justify-content: flex-end;
-		padding-top: 16rpx;
-		border-top: 1rpx solid rgba(233, 30, 99, 0.08);
-		.link-text { font-size: 26rpx; color: #8f4a62; font-weight: 400; }
+		.row-icon {
+			width: 32rpx;
+			height: 32rpx;
+			flex-shrink: 0;
+		}
+		.k {
+			color: rgba(255, 255, 255, 0.5);
+		}
+		.v {
+			color: rgba(255, 255, 255, 0.9);
+			&.accent {
+				color: #81c784;
+				font-weight: 500;
+			}
+		}
 	}
 }
-.store-card {
-	background: #f0c4d8;
-	border-radius: 16rpx;
-	padding: 32rpx;
-	margin-bottom: 24rpx;
-	.store-name { font-size: 38rpx; color: #2a1218; font-weight: 500; margin-bottom: 20rpx; }
-	.store-info {
-		display: flex;
-		flex-direction: column;
-		gap: 20rpx;
-		.store-info-row {
-			display: flex;
-			gap: 24rpx;
-		}
-		.store-info-item {
-			flex: 1;
-			display: flex;
-			flex-direction: column;
-			align-items: flex-start;
-			gap: 6rpx;
-			.store-info-value {
-				font-size: 40rpx;
-				font-weight: 600;
-				color: #c9a227;
-			}
-			.store-info-label {
-				font-size: 26rpx;
-				color: #854058;
-			}
-		}
-	}
-	.store-footer {
-		display: flex;
-		justify-content: flex-end;
-		margin-top: 16rpx;
-		padding-top: 16rpx;
-		border-top: 1rpx solid rgba(233, 30, 99, 0.08);
-		.store-link-text { font-size: 26rpx; color: #8f4a62; font-weight: 400; }
+.match-footer {
+	display: flex;
+	justify-content: flex-end;
+	padding-top: 16rpx;
+	margin-top: 12rpx;
+	border-top: 1rpx solid rgba(255, 255, 255, 0.06);
+	.link-text {
+		font-size: 26rpx;
+		color: #66bb6a;
 	}
 }
-
 .announcement-popup {
 	width: 640rpx;
 	max-height: 72vh;
@@ -402,13 +486,13 @@ export default {
 	.announcement-title {
 		font-size: 36rpx;
 		font-weight: 600;
-		color: #2a1218;
+		color: #fff;
 		text-align: center;
 		margin-bottom: 20rpx;
 	}
 	.announcement-content-wrap {
 		max-height: 42vh;
-		background: #e8a4bc;
+		background: #1e1e1e;
 		border-radius: 12rpx;
 		padding: 20rpx;
 		box-sizing: border-box;
@@ -416,7 +500,7 @@ export default {
 	}
 	.announcement-content {
 		font-size: 28rpx;
-		color: #5a2040;
+		color: rgba(255, 255, 255, 0.75);
 		line-height: 1.7;
 		white-space: pre-wrap;
 		word-break: break-all;
@@ -426,7 +510,7 @@ export default {
 		line-height: 84rpx;
 		text-align: center;
 		border-radius: 12rpx;
-		background: #e91e63;
+		background: #2e7d32;
 		color: #fff;
 		font-size: 30rpx;
 		font-weight: 500;

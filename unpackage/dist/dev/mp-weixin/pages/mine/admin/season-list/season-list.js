@@ -99,7 +99,7 @@ const _sfc_main = {
       common_vendor.index.showModal({
         title: "确认删除",
         content: `确定删除「${name}」吗？`,
-        confirmColor: "#e91e63",
+        confirmColor: "#43a047",
         success: async (res) => {
           if (!res.confirm)
             return;
@@ -127,7 +127,7 @@ if (!Math) {
 }
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
   return common_vendor.e({
-    a: common_vendor.o((...args) => $options.openCreatePopup && $options.openCreatePopup(...args)),
+    a: common_vendor.o((...args) => $options.openCreatePopup && $options.openCreatePopup(...args), "9b"),
     b: $data.loading
   }, $data.loading ? {} : !$data.list.length ? {} : {
     d: common_vendor.f($data.list, (item, k0, i0) => {
@@ -144,25 +144,25 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
     c: !$data.list.length,
     e: common_vendor.t($data.editingSeason.id ? "编辑赛季" : "新建赛季"),
     f: $data.editingSeason.name,
-    g: common_vendor.o(($event) => $data.editingSeason.name = $event.detail.value),
+    g: common_vendor.o(($event) => $data.editingSeason.name = $event.detail.value, "cd"),
     h: $data.editingSeason.startTime
   }, $data.editingSeason.startTime ? {
     i: common_vendor.t($data.editingSeason.startTime)
   } : {}, {
     j: $data.editingSeason.startTime,
-    k: common_vendor.o((...args) => $options.onStartTimeChange && $options.onStartTimeChange(...args)),
+    k: common_vendor.o((...args) => $options.onStartTimeChange && $options.onStartTimeChange(...args), "70"),
     l: $data.editingSeason.endTime
   }, $data.editingSeason.endTime ? {
     m: common_vendor.t($data.editingSeason.endTime)
   } : {}, {
     n: $data.editingSeason.endTime,
-    o: common_vendor.o((...args) => $options.onEndTimeChange && $options.onEndTimeChange(...args)),
-    p: common_vendor.o((...args) => $options.closePopup && $options.closePopup(...args)),
-    q: common_vendor.o((...args) => $options.saveSeason && $options.saveSeason(...args)),
+    o: common_vendor.o((...args) => $options.onEndTimeChange && $options.onEndTimeChange(...args), "28"),
+    p: common_vendor.o((...args) => $options.closePopup && $options.closePopup(...args), "b2"),
+    q: common_vendor.o((...args) => $options.saveSeason && $options.saveSeason(...args), "e6"),
     r: common_vendor.sr("seasonPopup", "15546df9-0"),
     s: common_vendor.p({
       type: "center",
-      ["background-color"]: "#f0c4d8",
+      ["background-color"]: "#141414",
       ["border-radius"]: "16rpx"
     })
   });

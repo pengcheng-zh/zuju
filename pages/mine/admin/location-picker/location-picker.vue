@@ -121,15 +121,15 @@ export default {
 	height: 100vh;
 	display: flex;
 	flex-direction: column;
-	background: #ffd6e8;
+	background: #0a0a0a;
 	position: relative;
 }
 .tip-bar {
 	padding: 20rpx 24rpx;
-	background: #f0c4d8;
+	background: #141414;
 	text-align: center;
 	font-size: 28rpx;
-	color: #854058;
+	color: rgba(255, 255, 255, 0.5);
 }
 .location-map {
 	flex: 1;
@@ -145,7 +145,7 @@ export default {
 	z-index: 10;
 }
 .result-card {
-	background: #f0c4d8;
+	background: #141414;
 	padding: 28rpx 24rpx;
 	.result-row {
 		display: flex;
@@ -153,16 +153,16 @@ export default {
 	}
 	.result-label {
 		font-size: 28rpx;
-		color: #854058;
+		color: rgba(255, 255, 255, 0.5);
 		margin-right: 16rpx;
 	}
 	.result-value {
 		font-size: 28rpx;
-		color: #e91e63;
+		color: #81c784;
 	}
 	.result-tip {
 		font-size: 28rpx;
-		color: #683040;
+		color: rgba(255, 255, 255, 0.35);
 	}
 }
 .footer {
@@ -170,7 +170,7 @@ export default {
 	gap: 24rpx;
 	padding: 24rpx;
 	padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
-	background: #f0c4d8;
+	background: #141414;
 	.btn-cancel, .btn-confirm {
 		flex: 1;
 		height: 88rpx;
@@ -179,8 +179,8 @@ export default {
 		font-size: 32rpx;
 		border-radius: 12rpx;
 	}
-	.btn-cancel { background: #e098b0; color: #8f4a62; }
-	.btn-confirm { background: #e91e63; color: #fff; font-weight: 600; }
-	.btn-confirm.disabled { background: #eba3b8; color: #683040; pointer-events: none; }
+	.btn-cancel { background: #333333; color: rgba(255, 255, 255, 0.45); }
+	.btn-confirm { background: #2e7d32; color: #fff; font-weight: 600; }
+	.btn-confirm.disabled { background: #eba3b8; color: rgba(255, 255, 255, 0.35); pointer-events: none; }
 }
 </style>

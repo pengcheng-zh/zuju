@@ -1,11 +1,16 @@
 <template>
-	<view class="loading-container">
-		<view class="logo-wrapper">
-			<!-- 外层旋转环 -->
-			<view class="circle-ring">
+	<view class="splash">
+		<view class="splash-main">
+			<view class="logo-block">
+				<view class="circle-ring" />
+				<image class="logo" src="/static/logo.png" mode="aspectFit" />
 			</view>
-			<image class="logo" src="/static/logo.png"
-				mode="aspectFit"></image>
+			<text class="title">组局</text>
+			<text class="subtitle">棋牌组局 · 预约订房 · 排行榜</text>
+		</view>
+		<view class="splash-footer">
+			<text class="slogan">棋牌组局新风尚</text>
+			<text class="copyright">本小程序版权归乐森桌球俱乐部所有</text>
 		</view>
 	</view>
 </template>
@@ -51,10 +56,15 @@
 			goAfterLogin() {
 				const targetPath = uni.getStorageSync('targetPath')
 				uni.removeStorageSync('targetPath')
-				const tabBarPaths = ['/pages/square/square', '/pages/rank/rank', '/pages/record/record', '/pages/mine/mine']
+				const pathToTab = {
+					'/pages/square/square': 0,
+					'/pages/rank/rank': 1,
+					'/pages/record/record': 3,
+					'/pages/mine/mine': 4
+				}
 				const pathOnly = targetPath ? targetPath.split('?')[0] : ''
-				if (targetPath && tabBarPaths.indexOf(pathOnly) !== -1) {
-					const tabIndex = tabBarPaths.indexOf(pathOnly)
+				if (targetPath && pathToTab[pathOnly] !== undefined) {
+					const tabIndex = pathToTab[pathOnly]
 					uni.reLaunch({ url: `/pages/tab-index/tab-index?tab=${tabIndex}` })
 				} else if (targetPath && pathOnly === '/pages/tab-index/tab-index') {
 					uni.reLaunch({ url: targetPath })
@@ -68,61 +78,109 @@
 	}
 </script>
 
-<style lang="less">
-	.loading-container {
+<style lang="scss" scoped>
+	.splash {
 		display: flex;
 		flex-direction: column;
-		justify-content: center;
 		align-items: center;
-		height: 100vh;
-		background-color: #ffd6e8;
+		justify-content: space-between;
+		min-height: 100vh;
+		padding: 0 48rpx;
+		box-sizing: border-box;
+		background: #0a0a0a;
 	}
 
-	/* 包裹 logo 的容器，用于定位圆环与 logo 居中 */
-	.logo-wrapper {
+	.splash-main {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+		animation: fade-in 0.5s ease-out;
+	}
+
+	.logo-block {
 		position: relative;
-		width: 120rpx;
-		height: 120rpx;
+		width: 160rpx;
+		height: 160rpx;
+		margin-bottom: 48rpx;
 	}
 
-	/* 外圈旋转圆环 */
 	.circle-ring {
 		position: absolute;
-		top: -6rpx;
-		left: -6rpx;
-		width: 120rpx;
-		height: 120rpx;
+		inset: 0;
 		border-radius: 50%;
-		border: 6rpx solid #e0e0e0;
-		/* 灰色底 */
-		border-top-color: #876012;
-		/* 只有顶部颜色有深色形成旋转效果 */
-		animation: rotate 1.2s linear infinite;
-
-		display: flex;
-		justify-content: center;
-		align-items: center;
+		border: 4rpx solid rgba(129, 199, 132, 0.2);
+		border-top-color: #81c784;
+		animation: spin 1s linear infinite;
 	}
 
-	/* 中间 logo */
 	.logo {
-		width: 120rpx;
-		height: 120rpx;
-		border-radius: 50%;
 		position: absolute;
 		top: 50%;
 		left: 50%;
+		width: 128rpx;
+		height: 128rpx;
+		border-radius: 50%;
 		transform: translate(-50%, -50%);
+		box-shadow: 0 8rpx 32rpx rgba(27, 94, 32, 0.35);
 	}
 
-	/* 旋转动画 */
-	@keyframes rotate {
-		0% {
-			transform: rotate(0deg);
+	.title {
+		font-size: 56rpx;
+		font-weight: 600;
+		color: #ffffff;
+		letter-spacing: 8rpx;
+		margin-bottom: 16rpx;
+	}
+
+	.subtitle {
+		font-size: 26rpx;
+		color: rgba(255, 255, 255, 0.55);
+		letter-spacing: 2rpx;
+		text-align: center;
+		line-height: 1.6;
+	}
+
+	.splash-footer {
+		width: 100%;
+		padding-bottom: calc(48rpx + env(safe-area-inset-bottom));
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 12rpx;
+		animation: fade-in 0.6s ease-out 0.15s both;
+	}
+
+	.slogan {
+		font-size: 28rpx;
+		color: #81c784;
+		letter-spacing: 4rpx;
+	}
+
+	.copyright {
+		font-size: 22rpx;
+		color: rgba(255, 255, 255, 0.35);
+		text-align: center;
+		line-height: 1.5;
+	}
+
+	@keyframes spin {
+		to {
+			transform: rotate(360deg);
+		}
+	}
+
+	@keyframes fade-in {
+		from {
+			opacity: 0;
+			transform: translateY(16rpx);
 		}
 
-		100% {
-			transform: rotate(360deg);
+		to {
+			opacity: 1;
+			transform: translateY(0);
 		}
 	}
 </style>

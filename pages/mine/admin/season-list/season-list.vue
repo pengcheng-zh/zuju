@@ -31,7 +31,7 @@
 		</view>
 
 		<!-- 创建/编辑赛季弹窗 -->
-		<uni-popup ref="seasonPopup" type="center" background-color="#f0c4d8" border-radius="16rpx">
+		<uni-popup ref="seasonPopup" type="center" background-color="#141414" border-radius="16rpx">
 			<view class="season-popup">
 				<view class="popup-title">{{ editingSeason.id ? '编辑赛季' : '新建赛季' }}</view>
 				<view class="popup-form">
@@ -161,7 +161,7 @@ export default {
 			uni.showModal({
 				title: '确认删除',
 				content: `确定删除「${name}」吗？`,
-				confirmColor: '#e91e63',
+				confirmColor: '#43a047',
 				success: async (res) => {
 					if (!res.confirm) return
 					uni.showLoading({ title: '删除中...', mask: true })
@@ -183,8 +183,8 @@ export default {
 <style lang="scss" scoped>
 .page {
 	min-height: 100vh;
-	background: #ffd6e8;
-	color: #2a1218;
+	background: #0a0a0a;
+	color: #ffffff;
 	padding: 24rpx;
 }
 
@@ -194,7 +194,7 @@ export default {
 	margin-bottom: 24rpx;
 	.btn-add {
 		padding: 16rpx 32rpx;
-		background: #e91e63;
+		background: #2e7d32;
 		color: #fff;
 		font-size: 28rpx;
 		font-weight: 500;
@@ -202,12 +202,12 @@ export default {
 	}
 }
 
-.loading, .empty { text-align: center; padding: 48rpx; color: #683040; }
+.loading, .empty { text-align: center; padding: 48rpx; color: rgba(255, 255, 255, 0.35); }
 
 .season-list .season-item {
 	display: flex;
 	flex-direction: column;
-	background: #f0c4d8;
+	background: #141414;
 	border-radius: 12rpx;
 	padding: 24rpx;
 	margin-bottom: 16rpx;
@@ -220,12 +220,12 @@ export default {
 			&:last-child { margin-bottom: 0; }
 			.label {
 				font-size: 26rpx;
-				color: #854058;
+				color: rgba(255, 255, 255, 0.5);
 				width: 160rpx;
 			}
 			.value {
 				font-size: 26rpx;
-				color: #2a1218;
+				color: #ffffff;
 			}
 		}
 	}
@@ -237,7 +237,7 @@ export default {
 		gap: 24rpx;
 		margin-top: 20rpx;
 		padding-top: 20rpx;
-		border-top: 1rpx solid rgba(233, 30, 99, 0.15);
+		border-top: 1rpx solid rgba(76, 175, 80, 0.15);
 		.action-btn {
 			flex: 1;
 			text-align: center;
@@ -246,8 +246,8 @@ export default {
 			font-weight: 500;
 			border-radius: 12rpx;
 			&.edit {
-				background: rgba(233, 30, 99, 0.12);
-				color: #e91e63;
+				background: rgba(76, 175, 80, 0.12);
+				color: #81c784;
 			}
 			&.delete {
 				background: rgba(239, 68, 68, 0.12);
@@ -264,7 +264,7 @@ export default {
 	.popup-title {
 		font-size: 34rpx;
 		font-weight: 600;
-		color: #2a1218;
+		color: #ffffff;
 		text-align: center;
 		margin-bottom: 32rpx;
 	}
@@ -275,7 +275,7 @@ export default {
 		}
 		.form-label {
 			font-size: 26rpx;
-			color: #854058;
+			color: rgba(255, 255, 255, 0.5);
 			margin-bottom: 12rpx;
 			display: block;
 		}
@@ -283,9 +283,9 @@ export default {
 			width: 100%;
 			height: 80rpx;
 			padding: 0 24rpx;
-			background: #e8a4bc;
+			background: #1e1e1e;
 			border-radius: 12rpx;
-			color: #2a1218;
+			color: #ffffff;
 			font-size: 28rpx;
 			box-sizing: border-box;
 		}
@@ -295,12 +295,12 @@ export default {
 			justify-content: space-between;
 			height: 80rpx;
 			padding: 0 24rpx;
-			background: #e8a4bc;
+			background: #1e1e1e;
 			border-radius: 12rpx;
-			color: #2a1218;
+			color: #ffffff;
 			font-size: 28rpx;
-			.placeholder { color: #683040; }
-			.arrow { color: #854058; font-size: 24rpx; }
+			.placeholder { color: rgba(255, 255, 255, 0.35); }
+			.arrow { color: rgba(255, 255, 255, 0.5); font-size: 24rpx; }
 		}
 	}
 
@@ -315,8 +315,8 @@ export default {
 			text-align: center;
 			font-size: 30rpx;
 			border-radius: 12rpx;
-			&.cancel { background: #e098b0; color: #8f4a62; }
-			&.confirm { background: #e91e63; color: #fff; font-weight: 600; }
+			&.cancel { background: #333333; color: rgba(255, 255, 255, 0.45); }
+			&.confirm { background: #2e7d32; color: #fff; font-weight: 600; }
 		}
 	}
 }

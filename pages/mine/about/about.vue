@@ -69,8 +69,8 @@ export default {
 <style lang="scss" scoped>
 .page {
 	min-height: 100vh;
-	background: #ffd6e8;
-	color: #2a1218;
+	background: #0a0a0a;
+	color: #ffffff;
 	padding: 40rpx 24rpx;
 }
 
@@ -90,18 +90,18 @@ export default {
 	.app-name {
 		font-size: 40rpx;
 		font-weight: 600;
-		color: #2a1218;
+		color: #ffffff;
 		margin-bottom: 12rpx;
 	}
 
 	.version {
 		font-size: 26rpx;
-		color: #854058;
+		color: rgba(255, 255, 255, 0.5);
 	}
 }
 
 .content-section {
-	background: #f0c4d8;
+	background: #141414;
 	border-radius: 16rpx;
 	padding: 28rpx;
 	margin-bottom: 24rpx;
@@ -109,13 +109,13 @@ export default {
 	.section-title {
 		font-size: 30rpx;
 		font-weight: 600;
-		color: #2a1218;
+		color: #ffffff;
 		margin-bottom: 20rpx;
 	}
 
 	.section-text {
 		font-size: 26rpx;
-		color: #854560;
+		color: rgba(255, 255, 255, 0.5);
 		line-height: 1.8;
 		margin-bottom: 16rpx;
 		&:last-child { margin-bottom: 0; }
@@ -132,7 +132,7 @@ export default {
 			}
 			.feature-text {
 				font-size: 26rpx;
-				color: #854560;
+				color: rgba(255, 255, 255, 0.5);
 			}
 		}
 	}
@@ -142,15 +142,15 @@ export default {
 			display: flex;
 			justify-content: space-between;
 			padding: 16rpx 0;
-			border-bottom: 1rpx solid #e098b0;
+			border-bottom: 1rpx solid #333333;
 			&:last-child { border-bottom: none; }
 			.contact-label {
 				font-size: 26rpx;
-				color: #854058;
+				color: rgba(255, 255, 255, 0.5);
 			}
 			.contact-value {
 				font-size: 26rpx;
-				color: #e91e63;
+				color: #81c784;
 			}
 		}
 	}
@@ -160,6 +160,6 @@ export default {
 	text-align: center;
 	padding: 40rpx 0;
 	font-size: 24rpx;
-	color: #683040;
+	color: rgba(255, 255, 255, 0.35);
 }
 </style>

@@ -27,15 +27,15 @@
   height: 100vh;
   display: flex;
   flex-direction: column;
-  background: #ffd6e8;
+  background: #0a0a0a;
   position: relative;
 }
 .tip-bar.data-v-3b07d168 {
   padding: 20rpx 24rpx;
-  background: #f0c4d8;
+  background: #141414;
   text-align: center;
   font-size: 28rpx;
-  color: #854058;
+  color: rgba(255, 255, 255, 0.5);
 }
 .location-map.data-v-3b07d168 {
   flex: 1;
@@ -51,7 +51,7 @@
   z-index: 10;
 }
 .result-card.data-v-3b07d168 {
-  background: #f0c4d8;
+  background: #141414;
   padding: 28rpx 24rpx;
 }
 .result-card .result-row.data-v-3b07d168 {
@@ -60,23 +60,23 @@
 }
 .result-card .result-label.data-v-3b07d168 {
   font-size: 28rpx;
-  color: #854058;
+  color: rgba(255, 255, 255, 0.5);
   margin-right: 16rpx;
 }
 .result-card .result-value.data-v-3b07d168 {
   font-size: 28rpx;
-  color: #e91e63;
+  color: #81c784;
 }
 .result-card .result-tip.data-v-3b07d168 {
   font-size: 28rpx;
-  color: #683040;
+  color: rgba(255, 255, 255, 0.35);
 }
 .footer.data-v-3b07d168 {
   display: flex;
   gap: 24rpx;
   padding: 24rpx;
   padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
-  background: #f0c4d8;
+  background: #141414;
 }
 .footer .btn-cancel.data-v-3b07d168, .footer .btn-confirm.data-v-3b07d168 {
   flex: 1;
@@ -87,16 +87,16 @@
   border-radius: 12rpx;
 }
 .footer .btn-cancel.data-v-3b07d168 {
-  background: #e098b0;
-  color: #8f4a62;
+  background: #333333;
+  color: rgba(255, 255, 255, 0.45);
 }
 .footer .btn-confirm.data-v-3b07d168 {
-  background: #e91e63;
+  background: #2e7d32;
   color: #fff;
   font-weight: 600;
 }
 .footer .btn-confirm.disabled.data-v-3b07d168 {
   background: #eba3b8;
-  color: #683040;
+  color: rgba(255, 255, 255, 0.35);
   pointer-events: none;
 }

@@ -142,7 +142,7 @@
 			font-family: PingFangSC, PingFang SC;
 			font-weight: 400;
 			font-size: 28rpx;
-			color: #683040;
+			color: rgba(255, 255, 255, 0.35);
 			line-height: 48rpx;
 			
 			.item {
@@ -160,7 +160,7 @@
 			font-family: PingFangSC, PingFang SC;
 			font-weight: 400;
 			font-size: 24rpx;
-			color: #8f4a62;
+			color: rgba(255, 255, 255, 0.45);
 		}
 	}
 </style>

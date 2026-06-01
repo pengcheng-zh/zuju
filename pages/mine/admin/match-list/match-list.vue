@@ -38,7 +38,7 @@
 		</view>
 
 		<!-- 创建/编辑比赛弹窗 -->
-		<uni-popup ref="matchPopup" type="center" background-color="#f0c4d8" border-radius="16rpx">
+		<uni-popup ref="matchPopup" type="center" background-color="#141414" border-radius="16rpx">
 			<view class="match-popup">
 				<view class="popup-title">{{ editingMatch.id ? '编辑比赛' : '创建比赛' }}</view>
 				<scroll-view class="popup-form" scroll-y>
@@ -165,7 +165,7 @@
 		</uni-popup>
 
 		<!-- 比赛类型选择弹窗 -->
-		<uni-popup ref="typePickerPopup" type="bottom" background-color="#f0c4d8" border-radius="24rpx 24rpx 0 0">
+		<uni-popup ref="typePickerPopup" type="bottom" background-color="#141414" border-radius="24rpx 24rpx 0 0">
 			<view class="picker-popup">
 				<view class="picker-header">
 					<text class="picker-title">选择比赛类型</text>
@@ -185,7 +185,7 @@
 		</uni-popup>
 
 		<!-- 比赛级别选择弹窗 -->
-		<uni-popup ref="levelPickerPopup" type="bottom" background-color="#f0c4d8" border-radius="24rpx 24rpx 0 0">
+		<uni-popup ref="levelPickerPopup" type="bottom" background-color="#141414" border-radius="24rpx 24rpx 0 0">
 			<view class="picker-popup">
 				<view class="picker-header">
 					<text class="picker-title">选择比赛级别</text>
@@ -206,7 +206,7 @@
 		</uni-popup>
 
 		<!-- 店铺选择：仅点击「搜索」后请求 /store/manage-list?keyword= -->
-		<uni-popup ref="storePickerPopup" type="bottom" background-color="#f0c4d8" border-radius="24rpx 24rpx 0 0">
+		<uni-popup ref="storePickerPopup" type="bottom" background-color="#141414" border-radius="24rpx 24rpx 0 0">
 			<view class="picker-popup">
 				<view class="picker-header">
 					<text class="picker-title">选择店铺</text>
@@ -635,8 +635,8 @@ export default {
 <style lang="scss" scoped>
 .page {
 	min-height: 100vh;
-	background: #ffd6e8;
-	color: #2a1218;
+	background: #0a0a0a;
+	color: #ffffff;
 	padding: 24rpx;
 }
 .header-bar {
@@ -645,18 +645,18 @@ export default {
 	margin-bottom: 24rpx;
 	.btn-add {
 		padding: 16rpx 32rpx;
-		background: #e91e63;
+		background: #2e7d32;
 		color: #fff;
 		font-size: 28rpx;
 		font-weight: 500;
 		border-radius: 12rpx;
 	}
 }
-.loading, .empty { text-align: center; padding: 48rpx; color: #683040; }
+.loading, .empty { text-align: center; padding: 48rpx; color: rgba(255, 255, 255, 0.35); }
 .match-list .match-item {
 	display: flex;
 	flex-direction: column;
-	background: #f0c4d8;
+	background: #141414;
 	border-radius: 12rpx;
 	padding: 24rpx;
 	margin-bottom: 16rpx;
@@ -669,17 +669,17 @@ export default {
 			margin-bottom: 12rpx;
 			&:last-child { margin-bottom: 0; }
 		}
-		.name { font-size: 32rpx; color: #2a1218; font-weight: 500; flex: 1; }
-		.label { font-size: 26rpx; color: #854058; }
-		.value { font-size: 26rpx; color: #2a1218; }
+		.name { font-size: 32rpx; color: #ffffff; font-weight: 500; flex: 1; }
+		.label { font-size: 26rpx; color: rgba(255, 255, 255, 0.5); }
+		.value { font-size: 26rpx; color: #ffffff; }
 		.status {
 			font-size: 24rpx;
 			padding: 6rpx 20rpx;
 			border-radius: 8rpx;
-			&.ongoing { background: rgba(233, 30, 99, 0.15); color: #e91e63; }
+			&.ongoing { background: rgba(76, 175, 80, 0.15); color: #81c784; }
 			&.ended { background: rgba(156, 163, 175, 0.2); color: #9ca3af; }
 			&.cancelled { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
-			&.waiting { background: rgba(234, 179, 8, 0.2); color: #eab308; }
+			&.waiting { background: rgba(255, 193, 7, 0.15); color: #ffc107; border: 1rpx solid rgba(255, 193, 7, 0.35); }
 		}
 	}
 	.match-actions {
@@ -692,9 +692,9 @@ export default {
 			font-size: 28rpx;
 			border-radius: 10rpx;
 			text-align: center;
-			&.edit { background: #e098b0; color: #2a1218; }
+			&.edit { background: #333333; color: #ffffff; }
 			&.end { background: #ef4444; color: #fff; }
-			&.disabled { background: #e8a4bc; color: #683040; }
+			&.disabled { background: #1e1e1e; color: rgba(255, 255, 255, 0.35); }
 		}
 	}
 }
@@ -703,24 +703,24 @@ export default {
 	padding: 40rpx 32rpx;
 	width: 600rpx;
 	max-height: 70vh;
-	.popup-title { font-size: 34rpx; font-weight: 600; color: #2a1218; margin-bottom: 32rpx; text-align: center; }
+	.popup-title { font-size: 34rpx; font-weight: 600; color: #ffffff; margin-bottom: 32rpx; text-align: center; }
 	.popup-form {
 		max-height: 50vh;
 		.form-item { margin-bottom: 24rpx; }
-		.form-label { font-size: 26rpx; color: #854058; margin-bottom: 12rpx; display: block; }
+		.form-label { font-size: 26rpx; color: rgba(255, 255, 255, 0.5); margin-bottom: 12rpx; display: block; }
 		.form-input {
 			width: 100%;
 			height: 80rpx;
 			padding: 0 24rpx;
-			background: #e8a4bc;
+			background: #1e1e1e;
 			border-radius: 12rpx;
-			color: #2a1218;
+			color: #ffffff;
 			font-size: 28rpx;
 			box-sizing: border-box;
 			&.is-readonly {
 				opacity: 0.75;
 				background: #e8c4cf;
-				color: #683040;
+				color: rgba(255, 255, 255, 0.35);
 			}
 		}
 
@@ -734,7 +734,7 @@ export default {
 				.reward-sub-label {
 					display: block;
 					font-size: 22rpx;
-					color: #683040;
+					color: rgba(255, 255, 255, 0.35);
 					margin-bottom: 8rpx;
 					padding-left: 4rpx;
 				}
@@ -746,13 +746,13 @@ export default {
 			justify-content: space-between;
 			height: 80rpx;
 			padding: 0 24rpx;
-			background: #e8a4bc;
+			background: #1e1e1e;
 			border-radius: 12rpx;
-			color: #2a1218;
+			color: #ffffff;
 			font-size: 28rpx;
 			box-sizing: border-box;
-			.placeholder { color: #683040; }
-			.arrow { color: #854058; font-size: 24rpx; }
+			.placeholder { color: rgba(255, 255, 255, 0.35); }
+			.arrow { color: rgba(255, 255, 255, 0.5); font-size: 24rpx; }
 		}
 	}
 	.popup-btns {
@@ -766,8 +766,8 @@ export default {
 			text-align: center;
 			font-size: 30rpx;
 			border-radius: 12rpx;
-			&.cancel { background: #e098b0; color: #8f4a62; }
-			&.confirm { background: #e91e63; color: #fff; font-weight: 600; }
+			&.cancel { background: #333333; color: rgba(255, 255, 255, 0.45); }
+			&.confirm { background: #2e7d32; color: #fff; font-weight: 600; }
 		}
 	}
 }
@@ -779,7 +779,7 @@ export default {
 		.picker-title {
 			font-size: 32rpx;
 			font-weight: 600;
-			color: #2a1218;
+			color: #ffffff;
 		}
 	}
 	.picker-search-row {
@@ -792,11 +792,11 @@ export default {
 		flex: 1;
 		height: 72rpx;
 		padding: 0 24rpx;
-		background: #fff;
+		background: #1e1e1e;
 		border-radius: 12rpx;
-		border: 1rpx solid #e098b0;
+		border: 1rpx solid #333333;
 		font-size: 28rpx;
-		color: #2a1218;
+		color: #ffffff;
 		box-sizing: border-box;
 	}
 	.picker-search-btn {
@@ -804,7 +804,7 @@ export default {
 		padding: 0 28rpx;
 		height: 72rpx;
 		line-height: 72rpx;
-		background: #e91e63;
+		background: #2e7d32;
 		color: #fff;
 		font-size: 28rpx;
 		border-radius: 12rpx;
@@ -812,7 +812,7 @@ export default {
 	.picker-loading {
 		text-align: center;
 		padding: 48rpx;
-		color: #683040;
+		color: rgba(255, 255, 255, 0.35);
 		font-size: 28rpx;
 	}
 	.picker-list {
@@ -824,22 +824,22 @@ export default {
 			text-align: center;
 			padding: 48rpx 24rpx;
 			font-size: 28rpx;
-			color: #854058;
+			color: rgba(255, 255, 255, 0.5);
 		}
 		.picker-item {
 			display: flex;
 			align-items: center;
 			justify-content: space-between;
 			padding: 28rpx 24rpx;
-			background: #e8a4bc;
+			background: #1e1e1e;
 			border-radius: 12rpx;
 			margin-bottom: 16rpx;
 			&.active {
-				background: rgba(233, 30, 99, 0.15);
-				border: 2rpx solid #e91e63;
+				background: rgba(76, 175, 80, 0.15);
+				border: 2rpx solid #81c784;
 			}
-			.picker-text { font-size: 28rpx; color: #2a1218; }
-			.picker-check { color: #e91e63; font-size: 28rpx; font-weight: 600; flex-shrink: 0; margin-left: 16rpx; }
+			.picker-text { font-size: 28rpx; color: #ffffff; }
+			.picker-check { color: #81c784; font-size: 28rpx; font-weight: 600; flex-shrink: 0; margin-left: 16rpx; }
 		}
 		.picker-item--store {
 			align-items: flex-start;
@@ -852,7 +852,7 @@ export default {
 			}
 			.picker-sub {
 				font-size: 24rpx;
-				color: #854058;
+				color: rgba(255, 255, 255, 0.5);
 				line-height: 1.35;
 				word-break: break-all;
 			}
@@ -869,8 +869,8 @@ export default {
 			text-align: center;
 			font-size: 30rpx;
 			border-radius: 12rpx;
-			&.cancel { background: #e098b0; color: #8f4a62; }
-			&.confirm { background: #e91e63; color: #fff; font-weight: 600; }
+			&.cancel { background: #333333; color: rgba(255, 255, 255, 0.45); }
+			&.confirm { background: #2e7d32; color: #fff; font-weight: 600; }
 		}
 	}
 }

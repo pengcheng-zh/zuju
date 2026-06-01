@@ -33,7 +33,7 @@
 		</view>
 
 		<!-- 发布 / 编辑弹窗 -->
-		<uni-popup ref="popup" type="center" background-color="#f0c4d8" border-radius="16rpx">
+		<uni-popup ref="popup" type="center" background-color="#141414" border-radius="16rpx">
 			<view class="popup-wrap">
 				<view class="popup-title">{{ editingItem.id ? '编辑公告' : '发布公告' }}</view>
 				<view class="form-item">
@@ -157,8 +157,8 @@ export default {
 <style lang="scss" scoped>
 .page {
 	min-height: 100vh;
-	background: #ffd6e8;
-	color: #2a1218;
+	background: #0a0a0a;
+	color: #ffffff;
 	padding: 24rpx;
 }
 
@@ -168,7 +168,7 @@ export default {
 	margin-bottom: 24rpx;
 	.btn-add {
 		padding: 16rpx 32rpx;
-		background: #e91e63;
+		background: #2e7d32;
 		color: #fff;
 		font-size: 28rpx;
 		font-weight: 500;
@@ -179,7 +179,7 @@ export default {
 .tip {
 	text-align: center;
 	padding: 80rpx 0;
-	color: #854058;
+	color: rgba(255, 255, 255, 0.5);
 	font-size: 28rpx;
 }
 
@@ -190,7 +190,7 @@ export default {
 }
 
 .announce-item {
-	background: #f0c4d8;
+	background: #141414;
 	border-radius: 16rpx;
 	padding: 28rpx 28rpx 20rpx;
 
@@ -205,7 +205,7 @@ export default {
 	.item-title {
 		font-size: 32rpx;
 		font-weight: 600;
-		color: #2a1218;
+		color: #ffffff;
 		flex: 1;
 	}
 
@@ -245,7 +245,7 @@ export default {
 	.item-actions {
 		display: flex;
 		gap: 16rpx;
-		border-top: 1rpx solid rgba(233, 30, 99, 0.1);
+		border-top: 1rpx solid rgba(76, 175, 80, 0.1);
 		padding-top: 20rpx;
 	}
 
@@ -257,15 +257,15 @@ export default {
 		font-size: 26rpx;
 		font-weight: 500;
 		&.edit-btn {
-			background: #e098b0;
-			color: #2a1218;
+			background: #333333;
+			color: #ffffff;
 		}
 		&.stop-btn {
 			background: #ef4444;
 			color: #fff;
 		}
 		&.disabled-btn {
-			background: #e8a4bc;
+			background: #1e1e1e;
 			color: #b06080;
 		}
 	}
@@ -279,7 +279,7 @@ export default {
 	.popup-title {
 		font-size: 34rpx;
 		font-weight: 600;
-		color: #2a1218;
+		color: #ffffff;
 		text-align: center;
 		margin-bottom: 32rpx;
 	}
@@ -291,7 +291,7 @@ export default {
 
 	.form-label {
 		font-size: 26rpx;
-		color: #854058;
+		color: rgba(255, 255, 255, 0.5);
 		display: block;
 		margin-bottom: 10rpx;
 	}
@@ -300,9 +300,9 @@ export default {
 		width: 100%;
 		height: 80rpx;
 		padding: 0 24rpx;
-		background: #e8a4bc;
+		background: #1e1e1e;
 		border-radius: 12rpx;
-		color: #2a1218;
+		color: #ffffff;
 		font-size: 28rpx;
 		box-sizing: border-box;
 	}
@@ -311,9 +311,9 @@ export default {
 		width: 100%;
 		height: 220rpx;
 		padding: 20rpx 24rpx;
-		background: #e8a4bc;
+		background: #1e1e1e;
 		border-radius: 12rpx;
-		color: #2a1218;
+		color: #ffffff;
 		font-size: 28rpx;
 		box-sizing: border-box;
 		line-height: 1.6;
@@ -340,8 +340,8 @@ export default {
 			text-align: center;
 			font-size: 30rpx;
 			border-radius: 12rpx;
-			&.cancel  { background: #e098b0; color: #683040; }
-			&.confirm { background: #e91e63; color: #fff; font-weight: 600; }
+			&.cancel  { background: #333333; color: rgba(255, 255, 255, 0.35); }
+			&.confirm { background: #2e7d32; color: #fff; font-weight: 600; }
 		}
 	}
 }

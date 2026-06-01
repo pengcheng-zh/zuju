@@ -45,7 +45,7 @@
 			</view>
 		</view>
 
-		<uni-popup ref="rechargePopup" type="bottom" borderRadius="24rpx 24rpx 0 0" background-color="#f0c4d8">
+		<uni-popup ref="rechargePopup" type="bottom" borderRadius="24rpx 24rpx 0 0" background-color="#1a1a1a">
 			<view class="recharge-popup">
 				<view class="recharge-popup-title">选择店铺</view>
 				<scroll-view scroll-y class="recharge-popup-list">
@@ -167,16 +167,38 @@ export default {
 	height: 100%;
 	min-height: 0;
 	box-sizing: border-box;
-	background: #ffd6e8;
-	color: #2a1218;
+	background: #0a0a0a;
+	color: rgba(255, 255, 255, 0.92);
 	padding: 24rpx 24rpx calc(360rpx + env(safe-area-inset-bottom));
 }
 .stats-card {
-	display: flex; justify-content: space-between; background: #f0c4d8; border-radius: 16rpx; padding: 32rpx; margin-bottom: 32rpx;
-	.stat { text-align: center; .num { display: block; font-size: 36rpx; color: #c9a227; } .label { font-size: 24rpx; color: #854058; } }
+	display: flex;
+	justify-content: space-between;
+	background: #141414;
+	border: 1rpx solid rgba(76, 175, 80, 0.25);
+	border-radius: 16rpx;
+	padding: 32rpx;
+	margin-bottom: 32rpx;
+	.stat {
+		text-align: center;
+		.num {
+			display: block;
+			font-size: 36rpx;
+			color: #81c784;
+		}
+		.label {
+			font-size: 24rpx;
+			color: rgba(255, 255, 255, 0.5);
+		}
+	}
 }
 .user-info-card {
-	background: #f0c4d8; border-radius: 16rpx; padding: 32rpx; margin-bottom: 24rpx; text-align: center;
+	background: #141414;
+	border: 1rpx solid rgba(76, 175, 80, 0.25);
+	border-radius: 16rpx;
+	padding: 32rpx;
+	margin-bottom: 24rpx;
+	text-align: center;
 	.user-top-icons {
 		display: flex; justify-content: center; align-items: center; gap: 48rpx; margin-bottom: 24rpx;
 		.icon-btn {
@@ -198,26 +220,26 @@ export default {
 		}
 	}
 	.user-avatar {
-		width: 120rpx; height: 120rpx; margin: 0 auto 16rpx; border-radius: 50%; overflow: hidden; background: #e8a4bc;
+		width: 120rpx; height: 120rpx; margin: 0 auto 16rpx; border-radius: 50%; overflow: hidden; background: #2e2e2e;
 		image { width: 100%; height: 100%; }
 	}
-	.user-name { font-size: 38rpx; font-weight: bold; color: #2a1218; margin-bottom: 8rpx; }
-	.user-level { font-size: 24rpx; color: #854058; }
+	.user-name { font-size: 38rpx; font-weight: bold; color: #fff; margin-bottom: 8rpx; }
+	.user-level { font-size: 24rpx; color: rgba(255, 255, 255, 0.5); }
 }
 .asset-section {
 	margin-bottom: 32rpx;
 	.asset-section-title {
 		font-size: 32rpx;
 		font-weight: 600;
-		color: #2a1218;
+		color: #fff;
 		margin-bottom: 16rpx;
 		padding-left: 4rpx;
 	}
 	.asset-section-border {
-		border: 2rpx solid rgba(201, 162, 39, 0.4);
+		border: 2rpx solid rgba(76, 175, 80, 0.35);
 		border-radius: 16rpx;
 		padding: 24rpx;
-		background: rgba(233, 30, 99, 0.08);
+		background: rgba(76, 175, 80, 0.06);
 	}
 	.asset-recharge-row {
 		display: flex;
@@ -226,8 +248,8 @@ export default {
 		.asset-recharge-btn {
 			padding: 16rpx 48rpx;
 			font-size: 28rpx;
-			color: #c9a227;
-			border: 2rpx solid #c9a227;
+			color: #81c784;
+			border: 2rpx solid #43a047;
 			border-radius: 12rpx;
 		}
 	}
@@ -235,10 +257,11 @@ export default {
 		display: flex;
 		flex-direction: column;
 		padding: 20rpx 28rpx;
-		background: #f0c4d8;
+		background: #141414;
 		border-radius: 12rpx;
 		margin-bottom: 12rpx;
-		.store-name { font-size: 28rpx; color: #2a1218; margin-bottom: 12rpx; }
+		border: 1rpx solid rgba(255, 255, 255, 0.06);
+		.store-name { font-size: 28rpx; color: #fff; margin-bottom: 12rpx; }
 		.asset-rows {
 			display: flex;
 			flex-direction: row;
@@ -249,8 +272,8 @@ export default {
 				display: flex;
 				flex-direction: column;
 				gap: 6rpx;
-				.asset-label { font-size: 24rpx; color: #854058; }
-				.asset-value { font-size: 32rpx; font-weight: 500; color: #c9a227; }
+				.asset-label { font-size: 24rpx; color: rgba(255, 255, 255, 0.45); }
+				.asset-value { font-size: 32rpx; font-weight: 500; color: #81c784; }
 			}
 		}
 		&:last-child { margin-bottom: 0; }
@@ -262,9 +285,9 @@ export default {
 	.recharge-popup-title {
 		padding: 32rpx;
 		font-size: 36rpx;
-		color: #2a1218;
+		color: #fff;
 		text-align: center;
-		border-bottom: 1rpx solid #e098b0;
+		border-bottom: 1rpx solid rgba(255, 255, 255, 0.08);
 	}
 	.recharge-popup-list { max-height: 50vh; padding: 16rpx 0; }
 	.recharge-popup-item {
@@ -272,26 +295,26 @@ export default {
 		align-items: center;
 		justify-content: space-between;
 		padding: 28rpx 32rpx;
-		color: #2a1218;
+		color: rgba(255, 255, 255, 0.85);
 		.recharge-store-info {
 			display: flex;
 			flex-direction: column;
 			gap: 6rpx;
 		}
-		.recharge-store-title { font-size: 30rpx; color: #2a1218; }
-		.recharge-store-address { font-size: 24rpx; color: #854058; }
-		&.active { color: #c9a227; }
-		.recharge-popup-check { color: #c9a227; font-size: 32rpx; }
+		.recharge-store-title { font-size: 30rpx; color: #fff; }
+		.recharge-store-address { font-size: 24rpx; color: rgba(255, 255, 255, 0.45); }
+		&.active { color: #81c784; }
+		.recharge-popup-check { color: #66bb6a; font-size: 32rpx; }
 	}
 	.recharge-popup-empty, .recharge-popup-loading {
 		text-align: center;
 		padding: 32rpx;
 		font-size: 28rpx;
-		color: #854058;
+		color: rgba(255, 255, 255, 0.45);
 	}
 	.recharge-popup-actions {
 		display: flex;
-		border-top: 1rpx solid #e098b0;
+		border-top: 1rpx solid rgba(255, 255, 255, 0.08);
 		padding-bottom: calc(100rpx + env(safe-area-inset-bottom));
 		box-sizing: border-box;
 		.recharge-popup-btn {
@@ -299,8 +322,8 @@ export default {
 			padding: 28rpx;
 			font-size: 30rpx;
 			text-align: center;
-			&.cancel { color: #854058; }
-			&.confirm { color: #c9a227; font-weight: 500; }
+			&.cancel { color: rgba(255, 255, 255, 0.45); }
+			&.confirm { color: #81c784; font-weight: 500; }
 		}
 	}
 }

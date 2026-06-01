@@ -2,7 +2,7 @@
 const common_vendor = require("../../common/vendor.js");
 const _sfc_main = {
   onLoad() {
-    common_vendor.index.reLaunch({ url: "/pages/tab-index/tab-index?tab=2" });
+    common_vendor.index.reLaunch({ url: "/pages/tab-index/tab-index?tab=3" });
   }
 };
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {

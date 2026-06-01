@@ -72,7 +72,7 @@
 		</scroll-view>
 
 	<!-- 赠送弹窗 -->
-	<uni-popup ref="giftPopup" type="center" background-color="#f0c4d8" border-radius="16rpx">
+	<uni-popup ref="giftPopup" type="center" background-color="#141414" border-radius="16rpx">
 		<view class="gift-popup">
 			<view class="popup-title" :class="popupMode === 'deduct' ? 'deduct-title' : ''">
 				{{ popupMode === 'deduct' ? '扣除' : '赠送' }}
@@ -125,7 +125,7 @@
 	</uni-popup>
 
 	<!-- 用户基础分 -->
-	<uni-popup ref="scorePopup" type="center" background-color="#f0c4d8" border-radius="16rpx">
+	<uni-popup ref="scorePopup" type="center" background-color="#141414" border-radius="16rpx">
 		<view class="gift-popup score-popup">
 			<view class="popup-title">用户基础分</view>
 			<view class="popup-user-info">
@@ -153,7 +153,7 @@
 	</uni-popup>
 
 	<!-- 选择店铺底部弹窗（与 store-manage / match-list picker 一致） -->
-	<uni-popup ref="storePickerPopup" type="bottom" background-color="#f0c4d8" border-radius="24rpx 24rpx 0 0">
+	<uni-popup ref="storePickerPopup" type="bottom" background-color="#141414" border-radius="24rpx 24rpx 0 0">
 		<view class="store-picker-popup">
 			<view class="picker-header">
 				<text class="picker-title">选择店铺</text>
@@ -460,15 +460,15 @@ export default {
 .page {
 	height: 100vh;
 	min-height: 100vh;
-	background: #ffd6e8;
-	color: #2a1218;
+	background: #0a0a0a;
+	color: #ffffff;
 	padding: 24rpx;
 	box-sizing: border-box;
 	display: flex;
 	flex-direction: column;
 	overflow: hidden;
 }
-.loading, .empty { text-align: center; padding: 48rpx; color: #683040; }
+.loading, .empty { text-align: center; padding: 48rpx; color: rgba(255, 255, 255, 0.35); }
 
 .user-list-scroll {
 	flex-shrink: 0;
@@ -479,7 +479,7 @@ export default {
 	text-align: center;
 	padding: 24rpx 0 48rpx;
 	font-size: 24rpx;
-	color: #854058;
+	color: rgba(255, 255, 255, 0.5);
 	&.muted {
 		color: #9a7a8a;
 	}
@@ -495,9 +495,9 @@ export default {
 		flex: 1;
 		height: 72rpx;
 		padding: 0 24rpx;
-		background: #f0c4d8;
+		background: #141414;
 		border-radius: 12rpx;
-		color: #2a1218;
+		color: #ffffff;
 		font-size: 28rpx;
 	}
 
@@ -505,7 +505,7 @@ export default {
 		padding: 0 32rpx;
 		height: 72rpx;
 		line-height: 72rpx;
-		background: #e91e63;
+		background: #2e7d32;
 		color: #fff;
 		font-size: 28rpx;
 		border-radius: 12rpx;
@@ -513,7 +513,7 @@ export default {
 }
 
 .user-list .user-item {
-	background: #f0c4d8;
+	background: #141414;
 	border-radius: 12rpx;
 	padding: 24rpx;
 	margin-bottom: 20rpx;
@@ -522,7 +522,7 @@ export default {
 		display: flex;
 		align-items: center;
 		padding-bottom: 20rpx;
-		border-bottom: 1rpx solid #e098b0;
+		border-bottom: 1rpx solid #333333;
 		margin-bottom: 16rpx;
 
 		.avatar {
@@ -536,7 +536,7 @@ export default {
 			.name {
 				font-size: 32rpx;
 				font-weight: 500;
-				color: #2a1218;
+				color: #ffffff;
 				margin-bottom: 6rpx;
 			}
 			.user-meta-row {
@@ -549,7 +549,7 @@ export default {
 			}
 			.user-id {
 				font-size: 24rpx;
-				color: #854058;
+				color: rgba(255, 255, 255, 0.5);
 			}
 			.user-origin-score {
 				font-size: 24rpx;
@@ -562,7 +562,7 @@ export default {
 		display: flex;
 		gap: 0;
 		margin-top: 16rpx;
-		border-top: 1rpx solid #e098b0;
+		border-top: 1rpx solid #333333;
 		padding-top: 16rpx;
 
 		.action-item {
@@ -585,7 +585,7 @@ export default {
 			}
 
 			&.gift {
-				.action-icon, .action-label { color: #e91e63; }
+				.action-icon, .action-label { color: #81c784; }
 				background: rgba(34, 197, 94, 0.08);
 			}
 			&.deduct {
@@ -608,13 +608,13 @@ export default {
 	.store-list {
 		.store-row {
 			padding: 16rpx 0;
-			border-bottom: 1rpx solid #e098b0;
+			border-bottom: 1rpx solid #333333;
 			&:last-child { border-bottom: none; }
 
 			.store-info {
 				.store-name {
 					font-size: 28rpx;
-					color: #2a1218;
+					color: #ffffff;
 					margin-bottom: 8rpx;
 					display: block;
 				}
@@ -623,7 +623,7 @@ export default {
 					gap: 24rpx;
 					.balance {
 						font-size: 24rpx;
-						color: #e91e63;
+						color: #81c784;
 					}
 					.ticket {
 						font-size: 24rpx;
@@ -642,7 +642,7 @@ export default {
 	.popup-title {
 		font-size: 34rpx;
 		font-weight: 600;
-		color: #2a1218;
+		color: #ffffff;
 		text-align: center;
 		margin-bottom: 20rpx;
 	}
@@ -651,17 +651,17 @@ export default {
 		display: flex;
 		align-items: center;
 		padding: 16rpx 20rpx;
-		background: #e8a4bc;
+		background: #1e1e1e;
 		border-radius: 10rpx;
 		margin-bottom: 24rpx;
 
 		.popup-user-label {
 			font-size: 26rpx;
-			color: #854058;
+			color: rgba(255, 255, 255, 0.5);
 		}
 		.popup-user-name {
 			font-size: 28rpx;
-			color: #2a1218;
+			color: #ffffff;
 			font-weight: 500;
 		}
 	}
@@ -671,7 +671,7 @@ export default {
 
 		.field-label {
 			font-size: 26rpx;
-			color: #854058;
+			color: rgba(255, 255, 255, 0.5);
 			margin-bottom: 12rpx;
 			display: block;
 		}
@@ -682,9 +682,9 @@ export default {
 			justify-content: space-between;
 			height: 80rpx;
 			padding: 0 24rpx;
-			background: #e8a4bc;
+			background: #1e1e1e;
 			border-radius: 12rpx;
-			border: 1rpx solid #e098b0;
+			border: 1rpx solid #333333;
 
 			.select-value {
 				font-size: 28rpx;
@@ -692,7 +692,7 @@ export default {
 			}
 			.select-arrow {
 				font-size: 22rpx;
-				color: #683040;
+				color: rgba(255, 255, 255, 0.35);
 			}
 		}
 
@@ -707,13 +707,13 @@ export default {
 				text-align: center;
 				font-size: 28rpx;
 				border-radius: 10rpx;
-				background: #e8a4bc;
-				color: #854560;
-				border: 1rpx solid #e098b0;
+				background: #1e1e1e;
+				color: rgba(255, 255, 255, 0.5);
+				border: 1rpx solid #333333;
 				&.active {
-					background: rgba(233, 30, 99, 0.15);
-					color: #e91e63;
-					border-color: #e91e63;
+					background: rgba(76, 175, 80, 0.15);
+					color: #81c784;
+					border-color: #81c784;
 				}
 				&.ticket-type.active {
 					background: rgba(234, 179, 8, 0.15);
@@ -727,9 +727,9 @@ export default {
 			width: 100%;
 			height: 80rpx;
 			padding: 0 24rpx;
-			background: #e8a4bc;
+			background: #1e1e1e;
 			border-radius: 12rpx;
-			color: #2a1218;
+			color: #ffffff;
 			font-size: 28rpx;
 			box-sizing: border-box;
 		}
@@ -748,11 +748,11 @@ export default {
 			font-size: 30rpx;
 			border-radius: 12rpx;
 			&.cancel {
-				background: #e098b0;
-				color: #8f4a62;
+				background: #333333;
+				color: rgba(255, 255, 255, 0.45);
 			}
 			&.confirm {
-				background: #e91e63;
+				background: #2e7d32;
 				color: #fff;
 				font-weight: 600;
 			}
@@ -784,7 +784,7 @@ export default {
 		.picker-title {
 			font-size: 32rpx;
 			font-weight: 600;
-			color: #2a1218;
+			color: #ffffff;
 			text-align: center;
 		}
 	}
@@ -797,11 +797,11 @@ export default {
 	.picker-search-input {
 		height: 72rpx;
 		padding: 0 24rpx;
-		background: #fff;
+		background: #1e1e1e;
 		border-radius: 12rpx;
-		border: 1rpx solid #e098b0;
+		border: 1rpx solid #333333;
 		font-size: 28rpx;
-		color: #2a1218;
+		color: #ffffff;
 		box-sizing: border-box;
 		&.picker-search-input--full {
 			width: 100%;
@@ -814,26 +814,26 @@ export default {
 			text-align: center;
 			padding: 48rpx 24rpx;
 			font-size: 28rpx;
-			color: #854058;
+			color: rgba(255, 255, 255, 0.5);
 		}
 		.picker-item {
 			display: flex;
 			align-items: flex-start;
 			justify-content: space-between;
 			padding: 28rpx 24rpx;
-			background: #e8a4bc;
+			background: #1e1e1e;
 			border-radius: 12rpx;
 			margin-bottom: 16rpx;
 			&.active {
-				background: rgba(233, 30, 99, 0.15);
-				border: 2rpx solid #e91e63;
+				background: rgba(76, 175, 80, 0.15);
+				border: 2rpx solid #81c784;
 			}
 			.picker-text {
 				font-size: 28rpx;
-				color: #2a1218;
+				color: #ffffff;
 			}
 			.picker-check {
-				color: #e91e63;
+				color: #81c784;
 				font-size: 28rpx;
 				font-weight: 600;
 				flex-shrink: 0;
@@ -849,7 +849,7 @@ export default {
 		}
 		.picker-sub {
 			font-size: 24rpx;
-			color: #854058;
+			color: rgba(255, 255, 255, 0.5);
 			line-height: 1.35;
 			word-break: break-all;
 		}
@@ -867,11 +867,11 @@ export default {
 			font-size: 30rpx;
 			border-radius: 12rpx;
 			&.cancel {
-				background: #e098b0;
-				color: #8f4a62;
+				background: #333333;
+				color: rgba(255, 255, 255, 0.45);
 			}
 			&.confirm {
-				background: #e91e63;
+				background: #2e7d32;
 				color: #fff;
 				font-weight: 600;
 			}

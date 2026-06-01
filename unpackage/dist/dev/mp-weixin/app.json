@@ -32,9 +32,9 @@
   ],
   "window": {
     "navigationBarTextStyle": "white",
-    "navigationBarTitleText": "沉默的筹码",
-    "navigationBarBackgroundColor": "#e91e63",
-    "backgroundColor": "#ffd6e8"
+    "navigationBarTitleText": "麻将组局",
+    "navigationBarBackgroundColor": "#1b5e20",
+    "backgroundColor": "#0a0a0a"
   },
   "lazyCodeLoading": "requiredComponents",
   "requiredPrivateInfos": [

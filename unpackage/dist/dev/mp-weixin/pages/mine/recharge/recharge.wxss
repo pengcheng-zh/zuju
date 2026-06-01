@@ -25,19 +25,19 @@
 /* 文章场景相关 */
 .page.data-v-bcfcef8c {
   min-height: 100vh;
-  background: #ffd6e8;
-  color: #2a1218;
+  background: #0a0a0a;
+  color: #ffffff;
   padding: 24rpx;
   padding-bottom: calc(120rpx + env(safe-area-inset-bottom));
 }
 .loading.data-v-bcfcef8c {
   text-align: center;
   padding: 80rpx;
-  color: #683040;
+  color: rgba(255, 255, 255, 0.35);
   font-size: 28rpx;
 }
 .store-header.data-v-bcfcef8c {
-  background: #f0c4d8;
+  background: #141414;
   border-radius: 16rpx;
   padding: 32rpx;
   margin-bottom: 24rpx;
@@ -45,12 +45,12 @@
 .store-header .store-name.data-v-bcfcef8c {
   font-size: 40rpx;
   font-weight: bold;
-  color: #2a1218;
+  color: #ffffff;
   margin-bottom: 8rpx;
 }
 .store-header .store-id.data-v-bcfcef8c {
   font-size: 26rpx;
-  color: #854058;
+  color: rgba(255, 255, 255, 0.5);
 }
 .balance-block.data-v-bcfcef8c {
   display: flex;
@@ -59,7 +59,7 @@
 }
 .balance-block .balance-row.data-v-bcfcef8c {
   flex: 1;
-  background: #f0c4d8;
+  background: #141414;
   border-radius: 12rpx;
   padding: 24rpx;
   display: flex;
@@ -68,12 +68,12 @@
 }
 .balance-block .balance-row .balance-label.data-v-bcfcef8c {
   font-size: 26rpx;
-  color: #854058;
+  color: rgba(255, 255, 255, 0.5);
 }
 .balance-block .balance-row .balance-value.data-v-bcfcef8c {
   font-size: 32rpx;
   font-weight: 600;
-  color: #c9a227;
+  color: #81c784;
 }
 .balance-block .balance-row-ticket.data-v-bcfcef8c {
   flex-direction: row;
@@ -87,7 +87,7 @@
 }
 .balance-block .balance-row-ticket .btn-buy-ticket.data-v-bcfcef8c {
   padding: 12rpx 28rpx;
-  background: #e91e63;
+  background: #2e7d32;
   color: #fff;
   font-size: 28rpx;
   font-weight: 600;
@@ -100,7 +100,7 @@
 .buy-ticket-popup .popup-title.data-v-bcfcef8c {
   font-size: 34rpx;
   font-weight: 600;
-  color: #2a1218;
+  color: #ffffff;
   margin-bottom: 28rpx;
   text-align: center;
 }
@@ -112,12 +112,12 @@
 }
 .buy-ticket-popup .popup-row .popup-label.data-v-bcfcef8c {
   font-size: 28rpx;
-  color: #854058;
+  color: rgba(255, 255, 255, 0.5);
 }
 .buy-ticket-popup .popup-row .popup-value.data-v-bcfcef8c {
   font-size: 32rpx;
   font-weight: 600;
-  color: #c9a227;
+  color: #81c784;
 }
 .buy-ticket-popup .stepper.data-v-bcfcef8c {
   display: flex;
@@ -129,30 +129,30 @@
   height: 56rpx;
   line-height: 56rpx;
   text-align: center;
-  background: #e098b0;
-  color: #2a1218;
+  background: #333333;
+  color: #ffffff;
   font-size: 36rpx;
   border-radius: 8rpx;
 }
 .buy-ticket-popup .stepper .stepper-num.data-v-bcfcef8c {
   font-size: 32rpx;
   font-weight: 600;
-  color: #2a1218;
+  color: #ffffff;
   min-width: 48rpx;
   text-align: center;
 }
 .buy-ticket-popup .popup-tip.data-v-bcfcef8c {
   font-size: 26rpx;
-  color: #854058;
+  color: rgba(255, 255, 255, 0.5);
   margin-bottom: 28rpx;
 }
 .buy-ticket-popup .popup-tip .tip-money.data-v-bcfcef8c {
-  color: #e91e63;
+  color: #81c784;
   font-weight: 600;
   font-size: 28rpx;
 }
 .buy-ticket-popup .popup-tip-ok.data-v-bcfcef8c {
-  color: #e91e63;
+  color: #81c784;
 }
 .buy-ticket-popup .popup-btns.data-v-bcfcef8c {
   display: flex;
@@ -168,11 +168,11 @@
   border-radius: 12rpx;
 }
 .buy-ticket-popup .popup-btns .popup-btn.cancel.data-v-bcfcef8c {
-  background: #e098b0;
-  color: #8f4a62;
+  background: #333333;
+  color: rgba(255, 255, 255, 0.45);
 }
 .buy-ticket-popup .popup-btns .popup-btn.confirm.data-v-bcfcef8c {
-  background: #e91e63;
+  background: #2e7d32;
   color: #fff;
   font-weight: 600;
 }
@@ -181,22 +181,22 @@
 }
 .recharge-section .recharge-title.data-v-bcfcef8c {
   font-size: 30rpx;
-  color: #2a1218;
+  color: #ffffff;
   margin-bottom: 20rpx;
 }
 .recharge-section .recharge-item.data-v-bcfcef8c {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #f0c4d8;
+  background: #141414;
   border-radius: 12rpx;
   padding: 28rpx 32rpx;
   margin-bottom: 16rpx;
   border: 2rpx solid transparent;
 }
 .recharge-section .recharge-item.active.data-v-bcfcef8c {
-  border-color: #c9a227;
-  background: rgba(201, 162, 39, 0.08);
+  border-color: #81c784;
+  background: rgba(76, 175, 80, 0.08);
 }
 .recharge-section .recharge-item .recharge-left.data-v-bcfcef8c {
   display: flex;
@@ -205,25 +205,25 @@
 }
 .recharge-section .recharge-item .recharge-left .recharge-line.data-v-bcfcef8c {
   font-size: 26rpx;
-  color: #2a1218;
+  color: #ffffff;
 }
 .recharge-section .recharge-item .recharge-left .recharge-amount.data-v-bcfcef8c {
   font-size: 28rpx;
-  color: #2a1218;
+  color: #ffffff;
 }
 .recharge-section .recharge-item .recharge-left .recharge-gift.data-v-bcfcef8c {
   font-size: 26rpx;
-  color: #e91e63;
+  color: #81c784;
 }
 .recharge-section .recharge-item .recharge-left .recharge-actual.data-v-bcfcef8c {
   font-size: 30rpx;
   font-weight: 600;
-  color: #2a1218;
+  color: #ffffff;
 }
 .recharge-section .recharge-item .recharge-right .recharge-pay.data-v-bcfcef8c {
   font-size: 34rpx;
   font-weight: 700;
-  color: #e91e63;
+  color: #81c784;
 }
 .footer.data-v-bcfcef8c {
   position: fixed;
@@ -232,20 +232,20 @@
   bottom: 0;
   padding: 24rpx 32rpx;
   padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
-  background: #ffd6e8;
+  background: #0a0a0a;
 }
 .footer .btn-confirm.data-v-bcfcef8c {
   height: 88rpx;
   line-height: 88rpx;
   text-align: center;
-  background: #c9a227;
-  color: #2a1218;
+  background: #2e7d32;
+  color: #ffffff;
   font-size: 32rpx;
   font-weight: 600;
   border-radius: 12rpx;
 }
 .footer .btn-confirm.disabled.data-v-bcfcef8c {
   background: #eba3b8;
-  color: #854058;
+  color: rgba(255, 255, 255, 0.5);
   pointer-events: none;
 }

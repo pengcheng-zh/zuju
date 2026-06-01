@@ -5,7 +5,7 @@
 <script>
 export default {
 	onLoad() {
-		uni.reLaunch({ url: '/pages/tab-index/tab-index?tab=2' })
+		uni.reLaunch({ url: '/pages/tab-index/tab-index?tab=3' })
 	}
 }
 </script>
@@ -14,6 +14,6 @@ export default {
 .redirect-wrap {
 	width: 100%;
 	height: 100vh;
-	background: #ffd6e8;
+	background: #0a0a0a;
 }
 </style>

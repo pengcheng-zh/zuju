@@ -116,16 +116,14 @@
 	}
 </script>
 
-<style lang="less">
-	/* 全局粉色背景，避免 tab 切换时闪白屏 */
-	page {
-		background-color: #ffd6e8;
-	}
-	/*每个页面公共css */
+<style lang="scss">
+	@import '@/styles/global.scss';
+
+	/* 每个页面公共 css */
 	::-webkit-scrollbar {
-	  width: 0 !important;
-	  height: 0 !important;
-	  display: none;
-	  overflow: hidden;
+		width: 0 !important;
+		height: 0 !important;
+		display: none;
+		overflow: hidden;
 	}
 </style>

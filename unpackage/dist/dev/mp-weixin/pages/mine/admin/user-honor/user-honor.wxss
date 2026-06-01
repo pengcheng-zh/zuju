@@ -25,14 +25,14 @@
 /* 文章场景相关 */
 .page.data-v-cfc29d44 {
   min-height: 100vh;
-  background: #ffd6e8;
-  color: #2a1218;
+  background: #0a0a0a;
+  color: #ffffff;
   padding: 24rpx;
 }
 .user-header.data-v-cfc29d44 {
   display: flex;
   align-items: center;
-  background: #f0c4d8;
+  background: #141414;
   border-radius: 16rpx;
   padding: 24rpx;
   margin-bottom: 24rpx;
@@ -47,12 +47,12 @@
 .user-header .user-meta .username.data-v-cfc29d44 {
   font-size: 32rpx;
   font-weight: 600;
-  color: #2a1218;
+  color: #ffffff;
   margin-bottom: 6rpx;
 }
 .user-header .user-meta .user-id.data-v-cfc29d44 {
   font-size: 24rpx;
-  color: #854058;
+  color: rgba(255, 255, 255, 0.5);
 }
 .section-bar.data-v-cfc29d44 {
   display: flex;
@@ -62,12 +62,12 @@
 }
 .section-bar .section-title.data-v-cfc29d44 {
   font-size: 28rpx;
-  color: #854560;
+  color: rgba(255, 255, 255, 0.5);
   font-weight: 500;
 }
 .section-bar .add-btn.data-v-cfc29d44 {
   padding: 12rpx 28rpx;
-  background: #e91e63;
+  background: #2e7d32;
   color: #fff;
   font-size: 26rpx;
   border-radius: 10rpx;
@@ -76,7 +76,7 @@
 .loading.data-v-cfc29d44, .empty.data-v-cfc29d44 {
   text-align: center;
   padding: 60rpx;
-  color: #683040;
+  color: rgba(255, 255, 255, 0.35);
   font-size: 26rpx;
 }
 .honor-list.data-v-cfc29d44 {
@@ -85,16 +85,16 @@
   gap: 20rpx;
 }
 .honor-list .honor-item.data-v-cfc29d44 {
-  background: #f0c4d8;
+  background: #141414;
   border-radius: 16rpx;
   overflow: hidden;
-  border: 1rpx solid #e098b0;
+  border: 1rpx solid #333333;
 }
 .honor-list .honor-item .honor-image.data-v-cfc29d44 {
   width: 100%;
   height: 160rpx;
   display: block;
-  background: #fff0f5;
+  background: #1e1e1e;
 }
 .honor-list .honor-item .honor-footer.data-v-cfc29d44 {
   display: flex;
@@ -110,7 +110,7 @@
 .honor-list .honor-item .honor-footer .honor-meta .honor-name.data-v-cfc29d44 {
   font-size: 28rpx;
   font-weight: 600;
-  color: #2a1218;
+  color: #ffffff;
   margin-bottom: 6rpx;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -118,7 +118,7 @@
 }
 .honor-list .honor-item .honor-footer .honor-meta .honor-time.data-v-cfc29d44 {
   font-size: 22rpx;
-  color: #683040;
+  color: rgba(255, 255, 255, 0.35);
 }
 .honor-list .honor-item .honor-footer .honor-badges.data-v-cfc29d44 {
   display: flex;
@@ -138,7 +138,7 @@
   width: 100%;
   box-sizing: border-box;
   padding: 32rpx 32rpx calc(env(safe-area-inset-bottom) + 32rpx);
-  background: #f0c4d8;
+  background: #141414;
   border-radius: 24rpx 24rpx 0 0;
 }
 .assign-popup .popup-header.data-v-cfc29d44 {
@@ -150,17 +150,17 @@
 .assign-popup .popup-header .popup-title.data-v-cfc29d44 {
   font-size: 32rpx;
   font-weight: 600;
-  color: #2a1218;
+  color: #ffffff;
 }
 .assign-popup .popup-header .popup-close.data-v-cfc29d44 {
   font-size: 32rpx;
-  color: #683040;
+  color: rgba(255, 255, 255, 0.35);
   padding: 8rpx;
 }
 .assign-popup .honor-loading.data-v-cfc29d44, .assign-popup .honor-empty.data-v-cfc29d44 {
   text-align: center;
   padding: 40rpx;
-  color: #683040;
+  color: rgba(255, 255, 255, 0.35);
   font-size: 26rpx;
 }
 .assign-popup .honor-scroll.data-v-cfc29d44 {
@@ -172,21 +172,21 @@
   align-items: center;
   gap: 20rpx;
   padding: 16rpx 0;
-  border-bottom: 1rpx solid #e098b0;
+  border-bottom: 1rpx solid #333333;
 }
 .assign-popup .honor-scroll .honor-option.data-v-cfc29d44:last-child {
   border-bottom: none;
 }
 .assign-popup .honor-scroll .honor-option.active .option-name.data-v-cfc29d44 {
-  color: #e91e63;
+  color: #81c784;
 }
 .assign-popup .honor-scroll .honor-option .option-img.data-v-cfc29d44 {
   width: 120rpx;
   height: 56rpx;
   border-radius: 8rpx;
-  background: #fff0f5;
+  background: #1e1e1e;
   flex-shrink: 0;
-  border: 1rpx solid #e098b0;
+  border: 1rpx solid #333333;
 }
 .assign-popup .honor-scroll .honor-option .option-info.data-v-cfc29d44 {
   flex: 1;
@@ -198,7 +198,7 @@
 }
 .assign-popup .honor-scroll .honor-option .option-check.data-v-cfc29d44 {
   font-size: 32rpx;
-  color: #e91e63;
+  color: #81c784;
   font-weight: 700;
   flex-shrink: 0;
 }
@@ -215,11 +215,11 @@
   border-radius: 16rpx;
 }
 .assign-popup .popup-btns .popup-btn.cancel.data-v-cfc29d44 {
-  background: #e8a4bc;
-  color: #8f4a62;
+  background: #1e1e1e;
+  color: rgba(255, 255, 255, 0.45);
 }
 .assign-popup .popup-btns .popup-btn.confirm.data-v-cfc29d44 {
-  background: #e91e63;
+  background: #2e7d32;
   color: #fff;
   font-weight: 600;
 }

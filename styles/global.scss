@@ -1,0 +1,36 @@
+@import './theme.scss';
+
+page {
+	background-color: $theme-bg-body;
+	color: $theme-text;
+}
+
+/* 通用标签：进行中 / 等待中 */
+.tag {
+	font-size: 24rpx;
+	padding: 8rpx 16rpx;
+	border-radius: 8rpx;
+	flex-shrink: 0;
+}
+.tag--ongoing {
+	color: $theme-tag-ongoing;
+	background: $theme-tag-ongoing-bg;
+	border: 1rpx solid $theme-tag-ongoing-border;
+}
+.tag--waiting {
+	color: $theme-tag-waiting;
+	background: $theme-tag-waiting-bg;
+	border: 1rpx solid $theme-tag-waiting-border;
+}
+.tag--ended {
+	color: $theme-text-muted;
+	background: rgba(255, 255, 255, 0.08);
+	border: 1rpx solid $theme-border-light;
+}
+
+/* 通用页面容器 */
+.page-dark {
+	min-height: 100vh;
+	background: $theme-bg-body;
+	color: $theme-text;
+}

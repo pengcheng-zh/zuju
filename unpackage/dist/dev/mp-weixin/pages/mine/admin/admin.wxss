@@ -25,13 +25,13 @@
 /* 文章场景相关 */
 .page.data-v-6e99151e {
   min-height: 100vh;
-  background: #ffd6e8;
-  color: #2a1218;
+  background: #0a0a0a;
+  color: #ffffff;
   padding: 24rpx;
 }
 .role-tip.data-v-6e99151e {
   font-size: 28rpx;
-  color: #c9a227;
+  color: #81c784;
   margin-bottom: 32rpx;
 }
 .menu-list.data-v-6e99151e {
@@ -50,12 +50,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #f0c4d8;
+  background: #141414;
   border: 4rpx solid #2d5a27;
   border-radius: 16rpx;
 }
 .menu-list .menu-side .menu-item text.data-v-6e99151e {
   font-size: 32rpx;
-  color: #2a1218;
+  color: #ffffff;
   font-weight: 500;
 }

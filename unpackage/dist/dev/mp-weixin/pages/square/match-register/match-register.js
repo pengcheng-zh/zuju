@@ -209,7 +209,7 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
     C: common_vendor.t($data.detail.joinTicket ?? 1),
     D: $data.payType === "ticket" ? 1 : "",
     E: $options.ticketInsufficient ? 1 : "",
-    F: common_vendor.o(($event) => $data.payType = "ticket"),
+    F: common_vendor.o(($event) => $data.payType = "ticket", "41"),
     G: $options.balanceInsufficient
   }, $options.balanceInsufficient ? {
     H: common_vendor.t($data.detail.userBalance ?? 0)
@@ -217,13 +217,13 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
     I: common_vendor.t($data.detail.joinAmount ?? 0),
     J: $options.balanceInsufficient
   }, $options.balanceInsufficient ? {
-    K: common_vendor.o((...args) => $options.goRecharge && $options.goRecharge(...args))
+    K: common_vendor.o((...args) => $options.goRecharge && $options.goRecharge(...args), "46")
   } : {}, {
     L: $data.payType === "balance" ? 1 : "",
     M: $options.balanceInsufficient ? 1 : "",
-    N: common_vendor.o(($event) => $data.payType = "balance"),
+    N: common_vendor.o(($event) => $data.payType = "balance", "6e"),
     O: $data.submitLoading,
-    P: common_vendor.o((...args) => $options.onSubmit && $options.onSubmit(...args)),
+    P: common_vendor.o((...args) => $options.onSubmit && $options.onSubmit(...args), "59"),
     Q: $options.submitDisabled
   }), {
     b: !$data.detail

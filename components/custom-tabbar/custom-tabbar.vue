@@ -28,8 +28,9 @@ export default {
 	data() {
 		return {
 			list: [
-				{ text: '广场', path: '/pages/tab-index/tab-index' },
+				{ text: '组局大厅', path: '/pages/tab-index/tab-index' },
 				{ text: '排行榜', path: '/pages/tab-index/tab-index' },
+				{ text: '去组局', path: '/pages/tab-index/tab-index' },
 				{ text: '对局记录', path: '/pages/tab-index/tab-index' },
 				{ text: '我的', path: '/pages/tab-index/tab-index' }
 			]
@@ -54,13 +55,13 @@ export default {
 	left: 0;
 	right: 0;
 	bottom: 0;
-	height: 100rpx;
+	min-height: 100rpx;
 	padding-bottom: env(safe-area-inset-bottom);
-	background: #f0c4d8;
+	background: #0a0a0a;
 	display: flex;
-	align-items: center;
+	align-items: stretch;
 	justify-content: space-around;
-	border-top: 1rpx solid rgba(145, 120, 120, 0.06);
+	border-top: 1rpx solid rgba(76, 175, 80, 0.25);
 	z-index: 999;
 }
 
@@ -69,14 +70,17 @@ export default {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	height: 100%;
+	padding: 12rpx 4rpx;
+	box-sizing: border-box;
 	.tab-text {
-		font-size: 28rpx;
-		color: #854058;
+		font-size: 22rpx;
+		line-height: 1.25;
+		text-align: center;
+		color: rgba(255, 255, 255, 0.55);
 	}
 	&.active .tab-text {
-		color: #c9a227;
-		font-weight: 500;
+		color: #81c784;
+		font-weight: 600;
 	}
 }
 </style>

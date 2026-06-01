@@ -92,7 +92,7 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
     j: $data.playerListLoading
   }, $data.playerListLoading ? {} : !$data.playerHasMore && $data.playerList.length > 0 ? {} : {}, {
     k: !$data.playerHasMore && $data.playerList.length > 0,
-    l: common_vendor.o((...args) => $options.loadMorePlayer && $options.loadMorePlayer(...args))
+    l: common_vendor.o((...args) => $options.loadMorePlayer && $options.loadMorePlayer(...args), "c6")
   }), {
     h: !$data.playerList.length
   }), {

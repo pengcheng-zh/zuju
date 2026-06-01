@@ -25,8 +25,8 @@
 /* 文章场景相关 */
 .page.data-v-589d3e24 {
   min-height: 100vh;
-  background: #ffd6e8;
-  color: #2a1218;
+  background: #0a0a0a;
+  color: #ffffff;
   padding: 40rpx 24rpx;
 }
 .logo-section.data-v-589d3e24 {
@@ -44,15 +44,15 @@
 .logo-section .app-name.data-v-589d3e24 {
   font-size: 40rpx;
   font-weight: 600;
-  color: #2a1218;
+  color: #ffffff;
   margin-bottom: 12rpx;
 }
 .logo-section .version.data-v-589d3e24 {
   font-size: 26rpx;
-  color: #854058;
+  color: rgba(255, 255, 255, 0.5);
 }
 .content-section.data-v-589d3e24 {
-  background: #f0c4d8;
+  background: #141414;
   border-radius: 16rpx;
   padding: 28rpx;
   margin-bottom: 24rpx;
@@ -60,12 +60,12 @@
 .content-section .section-title.data-v-589d3e24 {
   font-size: 30rpx;
   font-weight: 600;
-  color: #2a1218;
+  color: #ffffff;
   margin-bottom: 20rpx;
 }
 .content-section .section-text.data-v-589d3e24 {
   font-size: 26rpx;
-  color: #854560;
+  color: rgba(255, 255, 255, 0.5);
   line-height: 1.8;
   margin-bottom: 16rpx;
 }
@@ -83,28 +83,28 @@
 }
 .content-section .feature-list .feature-item .feature-text.data-v-589d3e24 {
   font-size: 26rpx;
-  color: #854560;
+  color: rgba(255, 255, 255, 0.5);
 }
 .content-section .contact-list .contact-item.data-v-589d3e24 {
   display: flex;
   justify-content: space-between;
   padding: 16rpx 0;
-  border-bottom: 1rpx solid #e098b0;
+  border-bottom: 1rpx solid #333333;
 }
 .content-section .contact-list .contact-item.data-v-589d3e24:last-child {
   border-bottom: none;
 }
 .content-section .contact-list .contact-item .contact-label.data-v-589d3e24 {
   font-size: 26rpx;
-  color: #854058;
+  color: rgba(255, 255, 255, 0.5);
 }
 .content-section .contact-list .contact-item .contact-value.data-v-589d3e24 {
   font-size: 26rpx;
-  color: #e91e63;
+  color: #81c784;
 }
 .copyright.data-v-589d3e24 {
   text-align: center;
   padding: 40rpx 0;
   font-size: 24rpx;
-  color: #683040;
+  color: rgba(255, 255, 255, 0.35);
 }

@@ -84,18 +84,18 @@ export default {
 <style lang="scss" scoped>
 .page {
 	min-height: 100vh;
-	background: #ffd6e8;
-	color: #2a1218;
+	background: #0a0a0a;
+	color: #ffffff;
 	padding: 24rpx;
 }
 
-.loading, .empty { text-align: center; padding: 48rpx; color: #683040; }
+.loading, .empty { text-align: center; padding: 48rpx; color: rgba(255, 255, 255, 0.35); }
 
 .honor-list {
 	.honor-item {
 		display: flex;
 		align-items: center;
-		background: #f0c4d8;
+		background: #141414;
 		border-radius: 16rpx;
 		padding: 24rpx;
 		margin-bottom: 20rpx;
@@ -104,7 +104,7 @@ export default {
 		transition: all 0.2s;
 
 		&.active {
-			border-color: #e91e63;
+			border-color: #81c784;
 			background: rgba(34, 197, 94, 0.1);
 		}
 
@@ -112,7 +112,7 @@ export default {
 			position: absolute;
 			top: 0;
 			right: 0;
-			background: #e91e63;
+			background: #2e7d32;
 			color: #fff;
 			font-size: 20rpx;
 			padding: 6rpx 16rpx;
@@ -123,7 +123,7 @@ export default {
 			width: 120rpx;
 			height: 120rpx;
 			border-radius: 12rpx;
-			background: #e8a4bc;
+			background: #1e1e1e;
 			margin-right: 24rpx;
 			flex-shrink: 0;
 		}
@@ -133,12 +133,12 @@ export default {
 			.honor-name {
 				font-size: 30rpx;
 				font-weight: 500;
-				color: #2a1218;
+				color: #ffffff;
 				margin-bottom: 12rpx;
 			}
 			.honor-time {
 				font-size: 24rpx;
-				color: #854058;
+				color: rgba(255, 255, 255, 0.5);
 			}
 		}
 
@@ -146,15 +146,15 @@ export default {
 			margin-left: 20rpx;
 			.btn-use {
 				padding: 16rpx 32rpx;
-				background: #e91e63;
+				background: #2e7d32;
 				color: #fff;
 				font-size: 26rpx;
 				border-radius: 10rpx;
 			}
 			.btn-using {
 				padding: 16rpx 32rpx;
-				background: #e098b0;
-				color: #854058;
+				background: #333333;
+				color: rgba(255, 255, 255, 0.5);
 				font-size: 26rpx;
 				border-radius: 10rpx;
 			}

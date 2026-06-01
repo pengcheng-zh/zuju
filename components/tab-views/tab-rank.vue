@@ -67,7 +67,7 @@
 			</view>
 		</scroll-view>
 
-		<uni-popup ref="seasonPopup" type="bottom" borderRadius="24rpx 24rpx 0 0" background-color="#f0c4d8">
+		<uni-popup ref="seasonPopup" type="bottom" borderRadius="24rpx 24rpx 0 0" background-color="#1a1a1a">
 			<view class="rank-popup">
 				<view class="rank-popup-title">选择赛季</view>
 				<scroll-view scroll-y class="rank-popup-list">
@@ -88,7 +88,7 @@
 				</view>
 			</view>
 		</uni-popup>
-		<uni-popup ref="rankingTypePopup" type="bottom" borderRadius="24rpx 24rpx 0 0" background-color="#f0c4d8">
+		<uni-popup ref="rankingTypePopup" type="bottom" borderRadius="24rpx 24rpx 0 0" background-color="#1a1a1a">
 			<view class="rank-popup">
 				<view class="rank-popup-title">选择数据项目</view>
 				<scroll-view scroll-y class="rank-popup-list">
@@ -232,71 +232,74 @@ export default {
 <style lang="scss" scoped>
 .rank-page {
 	min-height: 100vh;
-	background: #ffd6e8;
-	color: #2a1218;
+	background: #0a0a0a;
+	color: rgba(255, 255, 255, 0.92);
 	padding: 24rpx;
-	// 底部 tab bar 区域高度
 	padding-bottom: 360rpx;
 }
 .my-rank-card {
-	background: #f0c4d8; border-radius: 16rpx; padding: 32rpx; margin-bottom: 32rpx;
+	background: #141414;
+	border: 1rpx solid rgba(76, 175, 80, 0.25);
+	border-radius: 16rpx;
+	padding: 32rpx;
+	margin-bottom: 32rpx;
 	.card-head {
 		display: flex; align-items: center; justify-content: space-between; margin-bottom: 24rpx;
-		.title { font-size: 32rpx; color: #c9a227; }
-		.update-time { font-size: 22rpx; color: #854058; }
+		.title { font-size: 32rpx; color: #81c784; }
+		.update-time { font-size: 22rpx; color: rgba(255, 255, 255, 0.45); }
 	}
 	.card-row { display: flex; justify-content: space-between; gap: 24rpx; }
 	.card-item {
 		flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8rpx;
-		.value { font-size: 36rpx; font-weight: bold; color: #2a1218; }
-		.label { font-size: 24rpx; color: #854058; }
+		.value { font-size: 36rpx; font-weight: bold; color: #fff; }
+		.label { font-size: 24rpx; color: rgba(255, 255, 255, 0.5); }
 	}
 }
 .filter-row {
 	display: flex; gap: 24rpx; margin-bottom: 24rpx;
 	.filter-item {
 		flex: 1; display: flex; align-items: center; justify-content: space-between;
-		padding: 20rpx 24rpx; background: #f0c4d8; border-radius: 12rpx;
-		.filter-label { font-size: 28rpx; color: #854058; }
+		padding: 20rpx 24rpx; background: #141414; border-radius: 12rpx;
+		border: 1rpx solid rgba(76, 175, 80, 0.2);
+		.filter-label { font-size: 28rpx; color: rgba(255, 255, 255, 0.5); }
 		.filter-value-wrap {
 			display: flex; align-items: center; gap: 8rpx;
-			.filter-value { font-size: 28rpx; color: #2a1218; }
-			.filter-arrow { font-size: 20rpx; color: #854058; }
+			.filter-value { font-size: 28rpx; color: #fff; }
+			.filter-arrow { font-size: 20rpx; color: rgba(255, 255, 255, 0.4); }
 		}
 	}
 }
 .rank-popup {
 	padding: 0;
 	.rank-popup-title {
-		padding: 32rpx; font-size: 32rpx; color: #2a1218; text-align: center; border-bottom: 1rpx solid #e098b0;
+		padding: 32rpx; font-size: 32rpx; color: #fff; text-align: center; border-bottom: 1rpx solid rgba(255, 255, 255, 0.08);
 	}
 	.rank-popup-list { max-height: 50vh; padding: 16rpx 0; }
 	.rank-popup-item {
 		display: flex; align-items: center; justify-content: space-between;
-		padding: 28rpx 32rpx; font-size: 30rpx; color: #2a1218;
-		&.active { color: #c9a227; }
-		.rank-popup-check { color: #c9a227; font-size: 32rpx; }
+		padding: 28rpx 32rpx; font-size: 30rpx; color: rgba(255, 255, 255, 0.85);
+		&.active { color: #81c784; }
+		.rank-popup-check { color: #66bb6a; font-size: 32rpx; }
 	}
-	/* 与 custom-tabbar 同高（100rpx + 底部安全区），避免 Android 上按钮与底栏重叠 */
 	.rank-popup-actions {
 		display: flex;
-		border-top: 1rpx solid #e098b0;
+		border-top: 1rpx solid rgba(255, 255, 255, 0.08);
 		padding-bottom: calc(100rpx + env(safe-area-inset-bottom));
 		box-sizing: border-box;
 		.rank-popup-btn {
 			flex: 1; padding: 28rpx; font-size: 30rpx; text-align: center;
-			&.cancel { color: #854058; }
-			&.confirm { color: #c9a227; font-weight: 500; }
+			&.cancel { color: rgba(255, 255, 255, 0.45); }
+			&.confirm { color: #81c784; font-weight: 500; }
 		}
 	}
 }
 .list-scroll { height: 60vh; box-sizing: border-box; padding-bottom: 40rpx; }
-.loading, .empty { text-align: center; padding: 48rpx; color: #683040; }
+.loading, .empty { text-align: center; padding: 48rpx; color: rgba(255, 255, 255, 0.45); }
 .rank-list .rank-item {
 	position: relative;
 	overflow: hidden;
-	display: flex; align-items: center; padding: 24rpx; background: #f0c4d8; border-radius: 12rpx; margin-bottom: 16rpx;
-	border: 2rpx solid #2d5a27;
+	display: flex; align-items: center; padding: 24rpx; background: #141414; border-radius: 12rpx; margin-bottom: 16rpx;
+	border: 2rpx solid rgba(76, 175, 80, 0.35);
 	&.rank-item--honor {
 		background: transparent;
 	}
@@ -335,46 +338,39 @@ export default {
 	}
 	&.rank-item--honor {
 		.rank-num {
-			color: #2a1218;
-			text-shadow: 0 0 6rpx rgba(255, 255, 255, 0.95), 0 1rpx 3rpx rgba(0, 0, 0, 0.28);
+			color: #fff;
+			text-shadow: 0 0 8rpx rgba(0, 0, 0, 0.6), 0 1rpx 3rpx rgba(0, 0, 0, 0.5);
 		}
 		.rank-name-row .name {
-			color: #1a0510;
-			text-shadow:
-				0 0 10rpx rgba(255, 255, 255, 0.98),
-				0 0 20rpx rgba(255, 255, 255, 0.65),
-				0 1rpx 4rpx rgba(0, 0, 0, 0.35);
+			color: #fff;
+			text-shadow: 0 0 12rpx rgba(0, 0, 0, 0.75), 0 1rpx 4rpx rgba(0, 0, 0, 0.6);
 		}
 		.rank-name-row .rank-extra {
-			color: #281820;
-			text-shadow:
-				0 0 8rpx rgba(255, 255, 255, 0.95),
-				0 1rpx 3rpx rgba(0, 0, 0, 0.3);
+			color: rgba(255, 255, 255, 0.92);
+			text-shadow: 0 0 8rpx rgba(0, 0, 0, 0.55);
 		}
 		.rank-tier {
-			color: #6b5508;
-			text-shadow:
-				0 0 8rpx rgba(255, 255, 255, 0.95),
-				0 1rpx 4rpx rgba(0, 0, 0, 0.32);
+			color: #a5d6a7;
+			text-shadow: 0 0 8rpx rgba(0, 0, 0, 0.55);
 		}
 	}
 	.rank-num {
-		width: 56rpx; flex-shrink: 0; text-align: center; font-size: 28rpx; color: #854058;
+		width: 56rpx; flex-shrink: 0; text-align: center; font-size: 28rpx; color: rgba(255, 255, 255, 0.55);
 		&.top3 .rank-icon { width: 48rpx; height: 48rpx; }
 	}
 	.rank-avatar {
 		width: 72rpx; height: 72rpx; flex-shrink: 0; margin-left: 16rpx; margin-right: 20rpx;
-		border-radius: 50%; overflow: hidden; background: #e8a4bc;
-		box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.12);
+		border-radius: 50%; overflow: hidden; background: #2e2e2e;
+		box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.35);
 		image { width: 100%; height: 100%; }
 	}
 	.rank-info { flex: 1; min-width: 0; }
 	.rank-name-row {
 		display: flex; flex-direction: column; gap: 6rpx;
-		.name { color: #2a1218; font-size: 28rpx; }
-		.rank-extra { color: #854058; font-size: 22rpx; }
+		.name { color: #fff; font-size: 28rpx; }
+		.rank-extra { color: rgba(255, 255, 255, 0.5); font-size: 22rpx; }
 	}
-	.rank-tier { flex-shrink: 0; margin-left: 16rpx; font-size: 34rpx; font-weight: bold; color: #c9a227; }
+	.rank-tier { flex-shrink: 0; margin-left: 16rpx; font-size: 34rpx; font-weight: bold; color: #81c784; }
 }
 </style>
 

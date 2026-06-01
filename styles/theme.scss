@@ -1,0 +1,50 @@
+/* 组局小程序 · 全局主题色 */
+
+/* 头部 */
+$theme-header: #1b5e20;
+$theme-header-light: #2e7d32;
+
+/* 背景 */
+$theme-bg-body: #0a0a0a;
+$theme-bg-elevated: #0f0f0f;
+$theme-bg-card: #141414;
+$theme-bg-popup: #1a1a1a;
+$theme-bg-input: #1e1e1e;
+$theme-bg-secondary: #2a2a2a;
+$theme-bg-muted: #333333;
+
+/* 文字 */
+$theme-text: #ffffff;
+$theme-text-secondary: rgba(255, 255, 255, 0.75);
+$theme-text-muted: rgba(255, 255, 255, 0.55);
+$theme-text-disabled: rgba(255, 255, 255, 0.35);
+
+/* 强调 / 激活 */
+$theme-color-active: #81c784;
+$theme-color-primary: #43a047;
+$theme-color-primary-dark: #2e7d32;
+$theme-color-link: #66bb6a;
+
+/* 标签 */
+$theme-tag-ongoing: #81c784;
+$theme-tag-ongoing-bg: rgba(76, 175, 80, 0.15);
+$theme-tag-ongoing-border: rgba(129, 199, 132, 0.35);
+
+$theme-tag-waiting: #ffc107;
+$theme-tag-waiting-bg: rgba(255, 193, 7, 0.15);
+$theme-tag-waiting-border: rgba(255, 193, 7, 0.35);
+
+/* 边框 */
+$theme-border: rgba(76, 175, 80, 0.2);
+$theme-border-light: rgba(255, 255, 255, 0.08);
+
+/* 覆盖 uni 变量 */
+$uni-color-primary: $theme-color-primary;
+$uni-color-success: $theme-color-primary;
+$uni-color-warning: $theme-tag-waiting;
+$uni-text-color: $theme-text;
+$uni-text-color-inverse: $theme-text;
+$uni-text-color-grey: $theme-text-muted;
+$uni-bg-color: $theme-bg-card;
+$uni-bg-color-grey: $theme-bg-elevated;
+$uni-border-color: $theme-border;

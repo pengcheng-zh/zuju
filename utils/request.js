@@ -1,5 +1,5 @@
-const apiHost = "https://api.silentstack.cn"
-// const apiHost = "http://localhost:8080"       // 仅模拟器可用
+// const apiHost = "https://api.silentstack.cn"
+const apiHost = "http://localhost:8080"       // 仅模拟器可用
 
 const getHeaderAuth = () => {
 	const authToken = uni.getStorageSync('authToken')

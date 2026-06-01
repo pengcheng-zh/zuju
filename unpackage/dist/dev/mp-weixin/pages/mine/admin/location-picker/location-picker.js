@@ -86,16 +86,16 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
     a: $data.center.latitude,
     b: $data.center.longitude,
     c: $data.markers,
-    d: common_vendor.o((...args) => $options.onMapTap && $options.onMapTap(...args)),
-    e: common_vendor.o((...args) => $options.onRegionChange && $options.onRegionChange(...args)),
+    d: common_vendor.o((...args) => $options.onMapTap && $options.onMapTap(...args), "e7"),
+    e: common_vendor.o((...args) => $options.onRegionChange && $options.onRegionChange(...args), "f9"),
     f: $data.selectedLat && $data.selectedLng
   }, $data.selectedLat && $data.selectedLng ? {
     g: common_vendor.t($data.selectedLng.toFixed(6)),
     h: common_vendor.t($data.selectedLat.toFixed(6))
   } : {}, {
-    i: common_vendor.o((...args) => $options.onCancel && $options.onCancel(...args)),
+    i: common_vendor.o((...args) => $options.onCancel && $options.onCancel(...args), "6d"),
     j: !$options.canConfirm ? 1 : "",
-    k: common_vendor.o((...args) => $options.onConfirm && $options.onConfirm(...args))
+    k: common_vendor.o((...args) => $options.onConfirm && $options.onConfirm(...args), "00")
   });
 }
 const MiniProgramPage = /* @__PURE__ */ common_vendor._export_sfc(_sfc_main, [["render", _sfc_render], ["__scopeId", "data-v-3b07d168"]]);

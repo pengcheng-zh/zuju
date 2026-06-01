@@ -24,7 +24,7 @@
 			</view>
 
 			<!-- 购买门票弹窗 -->
-			<uni-popup ref="buyTicketPopup" type="center" background-color="#f0c4d8" border-radius="16rpx">
+			<uni-popup ref="buyTicketPopup" type="center" background-color="#141414" border-radius="16rpx">
 				<view class="buy-ticket-popup">
 					<view class="popup-title">购买门票</view>
 					<view class="popup-row">
@@ -206,20 +206,20 @@ export default {
 <style lang="scss" scoped>
 .page {
 	min-height: 100vh;
-	background: #ffd6e8;
-	color: #2a1218;
+	background: #0a0a0a;
+	color: #ffffff;
 	padding: 24rpx;
 	padding-bottom: calc(120rpx + env(safe-area-inset-bottom));
 }
-.loading { text-align: center; padding: 80rpx; color: #683040; font-size: 28rpx; }
+.loading { text-align: center; padding: 80rpx; color: rgba(255, 255, 255, 0.35); font-size: 28rpx; }
 
 .store-header {
-	background: #f0c4d8;
+	background: #141414;
 	border-radius: 16rpx;
 	padding: 32rpx;
 	margin-bottom: 24rpx;
-	.store-name { font-size: 40rpx; font-weight: bold; color: #2a1218; margin-bottom: 8rpx; }
-	.store-id { font-size: 26rpx; color: #854058; }
+	.store-name { font-size: 40rpx; font-weight: bold; color: #ffffff; margin-bottom: 8rpx; }
+	.store-id { font-size: 26rpx; color: rgba(255, 255, 255, 0.5); }
 }
 
 .balance-block {
@@ -228,14 +228,14 @@ export default {
 	margin-bottom: 32rpx;
 	.balance-row {
 		flex: 1;
-		background: #f0c4d8;
+		background: #141414;
 		border-radius: 12rpx;
 		padding: 24rpx;
 		display: flex;
 		flex-direction: column;
 		gap: 8rpx;
-		.balance-label { font-size: 26rpx; color: #854058; }
-		.balance-value { font-size: 32rpx; font-weight: 600; color: #c9a227; }
+		.balance-label { font-size: 26rpx; color: rgba(255, 255, 255, 0.5); }
+		.balance-value { font-size: 32rpx; font-weight: 600; color: #81c784; }
 	}
 	.balance-row-ticket {
 		flex-direction: row;
@@ -244,7 +244,7 @@ export default {
 		.balance-ticket-left { display: flex; flex-direction: column; gap: 8rpx; }
 		.btn-buy-ticket {
 			padding: 12rpx 28rpx;
-			background: #e91e63;
+			background: #2e7d32;
 			color: #fff;
 			font-size: 28rpx;
 			font-weight: 600;
@@ -256,14 +256,14 @@ export default {
 .buy-ticket-popup {
 	padding: 40rpx 32rpx;
 	min-width: 520rpx;
-	.popup-title { font-size: 34rpx; font-weight: 600; color: #2a1218; margin-bottom: 28rpx; text-align: center; }
+	.popup-title { font-size: 34rpx; font-weight: 600; color: #ffffff; margin-bottom: 28rpx; text-align: center; }
 	.popup-row {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		margin-bottom: 20rpx;
-		.popup-label { font-size: 28rpx; color: #854058; }
-		.popup-value { font-size: 32rpx; font-weight: 600; color: #c9a227; }
+		.popup-label { font-size: 28rpx; color: rgba(255, 255, 255, 0.5); }
+		.popup-value { font-size: 32rpx; font-weight: 600; color: #81c784; }
 	}
 	.stepper {
 		display: flex;
@@ -274,20 +274,20 @@ export default {
 			height: 56rpx;
 			line-height: 56rpx;
 			text-align: center;
-			background: #e098b0;
-			color: #2a1218;
+			background: #333333;
+			color: #ffffff;
 			font-size: 36rpx;
 			border-radius: 8rpx;
 		}
-		.stepper-num { font-size: 32rpx; font-weight: 600; color: #2a1218; min-width: 48rpx; text-align: center; }
+		.stepper-num { font-size: 32rpx; font-weight: 600; color: #ffffff; min-width: 48rpx; text-align: center; }
 	}
 	.popup-tip {
 		font-size: 26rpx;
-		color: #854058;
+		color: rgba(255, 255, 255, 0.5);
 		margin-bottom: 28rpx;
-		.tip-money { color: #e91e63; font-weight: 600; font-size: 28rpx; }
+		.tip-money { color: #81c784; font-weight: 600; font-size: 28rpx; }
 	}
-	.popup-tip-ok { color: #e91e63; }
+	.popup-tip-ok { color: #81c784; }
 	.popup-btns {
 		display: flex;
 		gap: 24rpx;
@@ -299,35 +299,35 @@ export default {
 			text-align: center;
 			font-size: 30rpx;
 			border-radius: 12rpx;
-			&.cancel { background: #e098b0; color: #8f4a62; }
-			&.confirm { background: #e91e63; color: #fff; font-weight: 600; }
+			&.cancel { background: #333333; color: rgba(255, 255, 255, 0.45); }
+			&.confirm { background: #2e7d32; color: #fff; font-weight: 600; }
 		}
 	}
 }
 
 .recharge-section {
 	margin-bottom: 32rpx;
-	.recharge-title { font-size: 30rpx; color: #2a1218; margin-bottom: 20rpx; }
+	.recharge-title { font-size: 30rpx; color: #ffffff; margin-bottom: 20rpx; }
 	.recharge-item {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		background: #f0c4d8;
+		background: #141414;
 		border-radius: 12rpx;
 		padding: 28rpx 32rpx;
 		margin-bottom: 16rpx;
 		border: 2rpx solid transparent;
-		&.active { border-color: #c9a227; background: rgba(201, 162, 39, 0.08); }
+		&.active { border-color: #81c784; background: rgba(76, 175, 80, 0.08); }
 		.recharge-left {
 			display: flex;
 			flex-direction: column;
 			gap: 8rpx;
-			.recharge-line { font-size: 26rpx; color: #2a1218; }
-			.recharge-amount { font-size: 28rpx; color: #2a1218; }
-			.recharge-gift { font-size: 26rpx; color: #e91e63; }
-			.recharge-actual { font-size: 30rpx; font-weight: 600; color: #2a1218; }
+			.recharge-line { font-size: 26rpx; color: #ffffff; }
+			.recharge-amount { font-size: 28rpx; color: #ffffff; }
+			.recharge-gift { font-size: 26rpx; color: #81c784; }
+			.recharge-actual { font-size: 30rpx; font-weight: 600; color: #ffffff; }
 		}
-		.recharge-right .recharge-pay { font-size: 34rpx; font-weight: 700; color: #e91e63; }
+		.recharge-right .recharge-pay { font-size: 34rpx; font-weight: 700; color: #81c784; }
 	}
 }
 
@@ -338,19 +338,19 @@ export default {
 	bottom: 0;
 	padding: 24rpx 32rpx;
 	padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
-	background: #ffd6e8;
+	background: #0a0a0a;
 	.btn-confirm {
 		height: 88rpx;
 		line-height: 88rpx;
 		text-align: center;
-		background: #c9a227;
-		color: #2a1218;
+		background: #2e7d32;
+		color: #ffffff;
 		font-size: 32rpx;
 		font-weight: 600;
 		border-radius: 12rpx;
 		&.disabled {
 			background: #eba3b8;
-			color: #854058;
+			color: rgba(255, 255, 255, 0.5);
 			pointer-events: none;
 		}
 	}

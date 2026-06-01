@@ -1,6 +1,6 @@
 /**
- * 沉默的筹码 - 德州比赛相关 API 封装
- * 实际请求需对接后端，此处为占位与 mock 数据结构
+ * 麻将组局小程序 - API 封装
+ * 实际请求需对接后端，此处为占位与兼容空数据
  */
 import { apiRequest } from './request'
 
@@ -43,6 +43,14 @@ export function getOngoingMatches(params = {}) {
   }))
 }
 
+// 组局中的房间（招募/等待中，对接后可替换路径）
+export function getPreparingMatches(params = {}) {
+  return apiRequest('/match/list?status=A', 'GET', params).catch(() => ({
+    result: true,
+    object: { list: [] }
+  }))
+}
+
 // 所有的对局列表
 export function getMatches(params = {}) {
   return apiRequest('/match/list', 'GET', params).catch(() => ({
@@ -82,6 +90,14 @@ export function joinMatch(matchId, data = {}) {
   }))
 }
 
+// 退出房间 / 离开对局
+export function leaveMatch(matchId) {
+  return apiRequest(`/match-user/${matchId}/leave`, 'POST', {}).catch(() => ({
+    result: false,
+    message: '退出失败'
+  }))
+}
+
 // 复活（比赛中复活）
 export function reviveInMatch(matchId, data = {}) {
   return apiRequest(`/match-user/${matchId}/relive`, 'POST', data).catch(() => ({
@@ -90,9 +106,10 @@ export function reviveInMatch(matchId, data = {}) {
   }))
 }
 
-// 踢出玩家（管理员）
-export function kickPlayerFromMatch(matchId, userId) {
-  return apiRequest(`/match-user/${matchId}/kick-out/${userId}`, 'POST', {}).catch(() => ({
+// 踢出玩家（组局者，批量）
+export function kickPlayerFromMatch(matchId, userIds) {
+  const ids = Array.isArray(userIds) ? userIds : [userIds]
+  return apiRequest(`/match-user/${matchId}/kick-out`, 'POST', { userIds: ids }).catch(() => ({
     result: false,
     message: '操作失败'
   }))
@@ -368,11 +385,19 @@ export function resetMatch(matchId) {
   }))
 }
 
-// 获取比赛级别规则（小盲注、大盲注、预制分、时长等）
+// 获取玩法规则列表（id、name）
 export function getMatchRules() {
   return apiRequest('/match/rule', 'GET', {}).catch(() => ({
     result: false,
     object: null
+  }))
+}
+
+// 创建组局（大厅招募）
+export function createLobbyMatch(data) {
+  return apiRequest('/match/create', 'POST', data).catch(() => ({
+    result: false,
+    message: '创建失败'
   }))
 }
 

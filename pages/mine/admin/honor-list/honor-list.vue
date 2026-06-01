@@ -21,7 +21,7 @@
 		</view>
 
 		<!-- 创建/编辑荣誉弹窗 -->
-		<uni-popup ref="honorPopup" type="center" background-color="#f0c4d8" border-radius="16rpx">
+		<uni-popup ref="honorPopup" type="center" background-color="#141414" border-radius="16rpx">
 			<view class="honor-popup">
 				<view class="popup-title">{{ editingHonor.id ? '编辑荣誉' : '新建荣誉' }}</view>
 				<view class="popup-form">
@@ -149,8 +149,8 @@ export default {
 <style lang="scss" scoped>
 .page {
 	min-height: 100vh;
-	background: #ffd6e8;
-	color: #2a1218;
+	background: #0a0a0a;
+	color: #ffffff;
 	padding: 24rpx;
 }
 
@@ -160,7 +160,7 @@ export default {
 	margin-bottom: 24rpx;
 	.btn-add {
 		padding: 16rpx 32rpx;
-		background: #e91e63;
+		background: #2e7d32;
 		color: #fff;
 		font-size: 28rpx;
 		font-weight: 500;
@@ -168,21 +168,21 @@ export default {
 	}
 }
 
-.loading, .empty { text-align: center; padding: 48rpx; color: #683040; }
+.loading, .empty { text-align: center; padding: 48rpx; color: rgba(255, 255, 255, 0.35); }
 
 .honor-list .honor-item {
 	display: flex;
 	flex-direction: column;
-	background: #f0c4d8;
+	background: #141414;
 	border-radius: 16rpx;
 	margin-bottom: 24rpx;
 	overflow: hidden;
-	border: 1rpx solid #e098b0;
+	border: 1rpx solid #333333;
 
 	.honor-image {
 		width: 100%;
 		height: 160rpx;
-		background: #fff0f5;
+		background: #1e1e1e;
 		display: block;
 	}
 
@@ -199,13 +199,13 @@ export default {
 			.honor-name {
 				font-size: 28rpx;
 				font-weight: 600;
-				color: #2a1218;
+				color: #ffffff;
 				margin-bottom: 6rpx;
 			}
 
 			.honor-time {
 				font-size: 22rpx;
-				color: #683040;
+				color: rgba(255, 255, 255, 0.35);
 			}
 		}
 
@@ -215,9 +215,9 @@ export default {
 			border-radius: 8rpx;
 			flex-shrink: 0;
 			&.edit {
-				background: rgba(233, 30, 99, 0.15);
-				color: #e91e63;
-				border: 1rpx solid #e91e63;
+				background: rgba(76, 175, 80, 0.15);
+				color: #81c784;
+				border: 1rpx solid #81c784;
 			}
 		}
 	}
@@ -230,7 +230,7 @@ export default {
 	.popup-title {
 		font-size: 34rpx;
 		font-weight: 600;
-		color: #2a1218;
+		color: #ffffff;
 		text-align: center;
 		margin-bottom: 32rpx;
 	}
@@ -241,7 +241,7 @@ export default {
 		}
 		.form-label {
 			font-size: 26rpx;
-			color: #854058;
+			color: rgba(255, 255, 255, 0.5);
 			margin-bottom: 12rpx;
 			display: block;
 		}
@@ -249,16 +249,16 @@ export default {
 			width: 100%;
 			height: 80rpx;
 			padding: 0 24rpx;
-			background: #e8a4bc;
+			background: #1e1e1e;
 			border-radius: 12rpx;
-			color: #2a1218;
+			color: #ffffff;
 			font-size: 28rpx;
 			box-sizing: border-box;
 		}
 		.image-upload {
 			width: 100%;
 			height: 300rpx;
-			background: #e8a4bc;
+			background: #1e1e1e;
 			border-radius: 12rpx;
 			display: flex;
 			align-items: center;
@@ -274,7 +274,7 @@ export default {
 				display: flex;
 				flex-direction: column;
 				align-items: center;
-				color: #683040;
+				color: rgba(255, 255, 255, 0.35);
 				.upload-icon {
 					font-size: 64rpx;
 					margin-bottom: 12rpx;
@@ -298,11 +298,11 @@ export default {
 			font-size: 30rpx;
 			border-radius: 12rpx;
 			&.cancel {
-				background: #e098b0;
-				color: #8f4a62;
+				background: #333333;
+				color: rgba(255, 255, 255, 0.45);
 			}
 			&.confirm {
-				background: #e91e63;
+				background: #2e7d32;
 				color: #fff;
 				font-weight: 600;
 			}

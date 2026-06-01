@@ -26,15 +26,15 @@
 /* 不用 scroll-view：小程序里 flex+height:0 易导致可视高度为 0，整页用系统滚动 */
 .page.data-v-c145361c {
   min-height: 100vh;
-  background: #ffd6e8;
-  color: #2a1218;
+  background: #0a0a0a;
+  color: #ffffff;
   box-sizing: border-box;
 }
 .loading.data-v-c145361c,
 .empty.data-v-c145361c {
   text-align: center;
   padding: 48rpx;
-  color: #683040;
+  color: rgba(255, 255, 255, 0.35);
   font-size: 28rpx;
 }
 .detail-body.data-v-c145361c {
@@ -48,11 +48,16 @@
   margin-bottom: 24rpx;
 }
 .intro .match-name.data-v-c145361c {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
   font-size: 34rpx;
   font-weight: 700;
-  color: #2a1218;
+  color: #ffffff;
   text-align: center;
-  margin-bottom: 24rpx;
+  line-height: 1.45;
+  margin: 0 0 28rpx;
+  padding: 10rpx 0 12rpx;
 }
 .info-block.data-v-c145361c {
   background: rgba(252, 228, 236, 0.5);
@@ -65,7 +70,7 @@
   justify-content: space-between;
   gap: 24rpx;
   padding: 18rpx 0;
-  border-bottom: 1rpx solid rgba(233, 30, 99, 0.1);
+  border-bottom: 1rpx solid rgba(76, 175, 80, 0.1);
 }
 .info-row.data-v-c145361c:last-child {
   border-bottom: none;
@@ -73,20 +78,20 @@
 .info-row .label.data-v-c145361c {
   flex-shrink: 0;
   font-size: 26rpx;
-  color: #854058;
+  color: rgba(255, 255, 255, 0.5);
   width: 200rpx;
 }
 .info-row .value.data-v-c145361c {
   flex: 1;
   font-size: 28rpx;
-  color: #2a1218;
+  color: #ffffff;
   text-align: right;
   word-break: break-all;
 }
 .block-title.data-v-c145361c {
   font-size: 28rpx;
   font-weight: 600;
-  color: #c9a227;
+  color: #81c784;
   margin-bottom: 20rpx;
   letter-spacing: 1rpx;
 }
@@ -100,16 +105,16 @@
   align-items: center;
   justify-content: space-between;
   padding: 16rpx 20rpx;
-  background: #f0c4d8;
+  background: #141414;
   border-radius: 12rpx;
 }
 .time-item .time-label.data-v-c145361c {
   font-size: 26rpx;
-  color: #854058;
+  color: rgba(255, 255, 255, 0.5);
 }
 .time-item .time-value.data-v-c145361c {
   font-size: 28rpx;
-  color: #2a1218;
+  color: #ffffff;
   font-weight: 500;
 }
 .my-result .my-rank-card.data-v-c145361c {
@@ -118,13 +123,13 @@
   align-items: center;
   gap: 12rpx;
   padding: 32rpx;
-  background: linear-gradient(135deg, rgba(201, 162, 39, 0.2) 0%, rgba(233, 30, 99, 0.08) 100%);
+  background: linear-gradient(135deg, rgba(201, 162, 39, 0.2) 0%, rgba(76, 175, 80, 0.08) 100%);
   border-radius: 16rpx;
   border: 1rpx solid rgba(201, 162, 39, 0.35);
 }
 .my-result .my-rank-card .my-rank-label.data-v-c145361c {
   font-size: 26rpx;
-  color: #854058;
+  color: rgba(255, 255, 255, 0.5);
 }
 .my-result .my-rank-card .my-rank-value.data-v-c145361c {
   font-size: 40rpx;
@@ -134,7 +139,7 @@
 .players-empty.data-v-c145361c {
   text-align: center;
   padding: 32rpx;
-  color: #854058;
+  color: rgba(255, 255, 255, 0.5);
   font-size: 26rpx;
 }
 .rank-list.data-v-c145361c {
@@ -149,25 +154,25 @@
   align-items: center;
   gap: 16rpx;
   padding: 20rpx;
-  background: #f0c4d8;
+  background: #141414;
   border-radius: 14rpx;
-  border-left: 6rpx solid #e098b0;
+  border-left: 6rpx solid #333333;
 }
 .rank-row.rank-row--gold.data-v-c145361c {
   border-left-color: #ffd700;
-  background: linear-gradient(90deg, rgba(255, 215, 0, 0.18), #f0c4d8);
+  background: linear-gradient(90deg, rgba(255, 215, 0, 0.18), #141414);
 }
 .rank-row.rank-row--silver.data-v-c145361c {
   border-left-color: #c0c0c0;
-  background: linear-gradient(90deg, rgba(192, 192, 192, 0.2), #f0c4d8);
+  background: linear-gradient(90deg, rgba(192, 192, 192, 0.2), #141414);
 }
 .rank-row.rank-row--bronze.data-v-c145361c {
   border-left-color: #cd7f32;
-  background: linear-gradient(90deg, rgba(205, 127, 50, 0.18), #f0c4d8);
+  background: linear-gradient(90deg, rgba(205, 127, 50, 0.18), #141414);
 }
 .rank-row.has-row-bg.data-v-c145361c {
   background: transparent;
-  border: 1rpx solid rgba(233, 30, 99, 0.12);
+  border: 1rpx solid rgba(76, 175, 80, 0.12);
   border-left-width: 6rpx;
 }
 .rank-row.has-row-bg.rank-row--gold.data-v-c145361c {
@@ -223,7 +228,7 @@
   font-size: 22rpx;
   font-weight: 800;
   border-radius: 50%;
-  color: #2a1218;
+  color: #ffffff;
 }
 .rank-pos .rank-top-badge.rank-top-badge--1.data-v-c145361c {
   background: linear-gradient(145deg, #ffe566, #ffc107);
@@ -240,14 +245,14 @@
 .rank-pos .rank-num.data-v-c145361c {
   font-size: 28rpx;
   font-weight: 600;
-  color: #854058;
+  color: rgba(255, 255, 255, 0.5);
 }
 .rank-avatar.data-v-c145361c {
   width: 72rpx;
   height: 72rpx;
   border-radius: 50%;
   flex-shrink: 0;
-  background: #e8a4bc;
+  background: #1e1e1e;
   box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
 }
 .rank-main.data-v-c145361c {
@@ -260,14 +265,14 @@
 .rank-main .rank-name.data-v-c145361c {
   font-size: 28rpx;
   font-weight: 500;
-  color: #2a1218;
+  color: #ffffff;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .rank-main .rank-no.data-v-c145361c {
   font-size: 22rpx;
-  color: #854058;
+  color: rgba(255, 255, 255, 0.5);
 }
 .rank-scores.data-v-c145361c {
   flex-shrink: 0;
@@ -278,15 +283,15 @@
 }
 .rank-scores .rank-score.data-v-c145361c {
   font-size: 26rpx;
-  color: #2a1218;
+  color: #ffffff;
   font-weight: 600;
 }
 .rank-scores .rank-ticket.data-v-c145361c {
   font-size: 22rpx;
-  color: #c9a227;
+  color: #81c784;
 }
 .rank-scores .rank-reward-none.data-v-c145361c {
   font-size: 26rpx;
-  color: #854058;
+  color: rgba(255, 255, 255, 0.5);
   font-weight: 600;
 }

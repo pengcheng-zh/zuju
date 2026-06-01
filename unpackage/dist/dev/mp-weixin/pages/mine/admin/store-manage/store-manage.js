@@ -219,7 +219,7 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
   return common_vendor.e({
     a: $data.roleId == 1
   }, $data.roleId == 1 ? {
-    b: common_vendor.o((...args) => $options.openAddPopup && $options.openAddPopup(...args))
+    b: common_vendor.o((...args) => $options.openAddPopup && $options.openAddPopup(...args), "e7")
   } : {}, {
     c: $data.loading
   }, $data.loading ? {} : !$data.list.length ? {} : {
@@ -240,23 +240,23 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
     d: !$data.list.length,
     f: common_vendor.t($data.editingStore.id ? "编辑店铺" : "新增店铺"),
     g: $data.editingStore.name,
-    h: common_vendor.o(($event) => $data.editingStore.name = $event.detail.value),
+    h: common_vendor.o(($event) => $data.editingStore.name = $event.detail.value, "e0"),
     i: $data.editingStore.address
   }, $data.editingStore.address ? {
     j: common_vendor.t($data.editingStore.address)
   } : {}, {
-    k: common_vendor.o((...args) => $options.chooseLocation && $options.chooseLocation(...args)),
+    k: common_vendor.o((...args) => $options.chooseLocation && $options.chooseLocation(...args), "1f"),
     l: $data.editingStore.latitude && $data.editingStore.longitude
   }, $data.editingStore.latitude && $data.editingStore.longitude ? {
     m: common_vendor.t($data.editingStore.longitude),
     n: common_vendor.t($data.editingStore.latitude)
   } : {}, {
-    o: common_vendor.o((...args) => $options.closePopup && $options.closePopup(...args)),
-    p: common_vendor.o((...args) => $options.saveStore && $options.saveStore(...args)),
+    o: common_vendor.o((...args) => $options.closePopup && $options.closePopup(...args), "f3"),
+    p: common_vendor.o((...args) => $options.saveStore && $options.saveStore(...args), "81"),
     q: common_vendor.sr("storePopup", "90cbaa43-0"),
     r: common_vendor.p({
       type: "center",
-      ["background-color"]: "#f0c4d8",
+      ["background-color"]: "#141414",
       ["border-radius"]: "16rpx"
     }),
     s: !$data.editingStoreAdmins.length
@@ -270,10 +270,10 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
       };
     })
   }, {
-    v: common_vendor.o((...args) => $options.onAdminSearch && $options.onAdminSearch(...args)),
+    v: common_vendor.o((...args) => $options.onAdminSearch && $options.onAdminSearch(...args), "7b"),
     w: $data.adminSearchKeyword,
-    x: common_vendor.o(($event) => $data.adminSearchKeyword = $event.detail.value),
-    y: common_vendor.o((...args) => $options.onAdminSearch && $options.onAdminSearch(...args)),
+    x: common_vendor.o(($event) => $data.adminSearchKeyword = $event.detail.value, "06"),
+    y: common_vendor.o((...args) => $options.onAdminSearch && $options.onAdminSearch(...args), "b9"),
     z: $data.userListLoading
   }, $data.userListLoading ? {} : common_vendor.e({
     A: !$data.userList.length
@@ -291,12 +291,12 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
       });
     })
   }), {
-    C: common_vendor.o((...args) => $options.cancelAdminPicker && $options.cancelAdminPicker(...args)),
-    D: common_vendor.o((...args) => $options.confirmAdminPicker && $options.confirmAdminPicker(...args)),
+    C: common_vendor.o((...args) => $options.cancelAdminPicker && $options.cancelAdminPicker(...args), "a3"),
+    D: common_vendor.o((...args) => $options.confirmAdminPicker && $options.confirmAdminPicker(...args), "80"),
     E: common_vendor.sr("adminPickerPopup", "90cbaa43-1"),
     F: common_vendor.p({
       type: "bottom",
-      ["background-color"]: "#f0c4d8",
+      ["background-color"]: "#141414",
       ["border-radius"]: "24rpx 24rpx 0 0"
     })
   });

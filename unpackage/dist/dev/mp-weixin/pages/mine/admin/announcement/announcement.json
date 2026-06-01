@@ -1,6 +1,6 @@
 {
   "navigationBarTitleText": "公告管理",
-  "navigationBarBackgroundColor": "#e91e63",
+  "navigationBarBackgroundColor": "#1b5e20",
   "navigationBarTextStyle": "white",
   "usingComponents": {
     "uni-popup": "../../../../uni_modules/uni-popup/components/uni-popup/uni-popup"

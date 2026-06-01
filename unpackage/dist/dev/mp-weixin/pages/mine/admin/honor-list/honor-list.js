@@ -111,7 +111,7 @@ if (!Math) {
 }
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
   return common_vendor.e({
-    a: common_vendor.o((...args) => $options.openCreatePopup && $options.openCreatePopup(...args)),
+    a: common_vendor.o((...args) => $options.openCreatePopup && $options.openCreatePopup(...args), "9b"),
     b: $data.loading
   }, $data.loading ? {} : !$data.list.length ? {} : {
     d: common_vendor.f($data.list, (item, k0, i0) => {
@@ -127,18 +127,18 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
     c: !$data.list.length,
     e: common_vendor.t($data.editingHonor.id ? "编辑荣誉" : "新建荣誉"),
     f: $data.editingHonor.name,
-    g: common_vendor.o(($event) => $data.editingHonor.name = $event.detail.value),
+    g: common_vendor.o(($event) => $data.editingHonor.name = $event.detail.value, "66"),
     h: $data.editingHonor.imageUrl
   }, $data.editingHonor.imageUrl ? {
     i: $data.editingHonor.imageUrl
   } : {}, {
-    j: common_vendor.o((...args) => $options.chooseImage && $options.chooseImage(...args)),
-    k: common_vendor.o((...args) => $options.closePopup && $options.closePopup(...args)),
-    l: common_vendor.o((...args) => $options.saveHonor && $options.saveHonor(...args)),
+    j: common_vendor.o((...args) => $options.chooseImage && $options.chooseImage(...args), "ea"),
+    k: common_vendor.o((...args) => $options.closePopup && $options.closePopup(...args), "ce"),
+    l: common_vendor.o((...args) => $options.saveHonor && $options.saveHonor(...args), "c5"),
     m: common_vendor.sr("honorPopup", "cf9d36da-0"),
     n: common_vendor.p({
       type: "center",
-      ["background-color"]: "#f0c4d8",
+      ["background-color"]: "#141414",
       ["border-radius"]: "16rpx"
     })
   });

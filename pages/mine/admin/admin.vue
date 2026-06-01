@@ -56,13 +56,13 @@ export default {
 <style lang="scss" scoped>
 .page {
 	min-height: 100vh;
-	background: #ffd6e8;
-	color: #2a1218;
+	background: #0a0a0a;
+	color: #ffffff;
 	padding: 24rpx;
 }
 .role-tip {
 	font-size: 28rpx;
-	color: #c9a227;
+	color: #81c784;
 	margin-bottom: 32rpx;
 }
 .menu-list {
@@ -79,12 +79,12 @@ export default {
 			display: flex;
 			align-items: center;
 			justify-content: center;
-			background: #f0c4d8;
+			background: #141414;
 			border: 4rpx solid #2d5a27;
 			border-radius: 16rpx;
 			text {
 				font-size: 32rpx;
-				color: #2a1218;
+				color: #ffffff;
 				font-weight: 500;
 			}
 		}

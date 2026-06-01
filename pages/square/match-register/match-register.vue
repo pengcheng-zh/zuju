@@ -300,14 +300,14 @@ export default {
 <style lang="scss" scoped>
 .page {
 	min-height: 100vh;
-	background: #ffd6e8;
-	color: #2a1218;
+	background: #0a0a0a;
+	color: #ffffff;
 	padding: 24rpx 32rpx 48rpx;
 }
 .loading, .empty {
 	text-align: center;
 	padding: 48rpx;
-	color: #854058;
+	color: rgba(255, 255, 255, 0.5);
 	font-size: 30rpx;
 }
 .content .section {
@@ -325,11 +325,11 @@ export default {
 		padding: 12rpx 48rpx;
 		border-radius: 12rpx;
 		&.status-ongoing { background: rgba(201, 162, 39, 0.35); color: #e8c84a; }
-		&.status-end { background: rgba(128, 128, 128, 0.35); color: #854560; }
+		&.status-end { background: rgba(128, 128, 128, 0.35); color: rgba(255, 255, 255, 0.5); }
 	}
-	.intro-store { font-size: 24rpx; color: #683040; margin-bottom: 12rpx; }
+	.intro-store { font-size: 24rpx; color: rgba(255, 255, 255, 0.35); margin-bottom: 12rpx; }
 	.intro-name-row { margin-bottom: 16rpx; display: flex; justify-content: center; }
-	.intro-name { font-size: 40rpx; font-weight: 700; color: #2a1218; text-align: center; }
+	.intro-name { font-size: 40rpx; font-weight: 700; color: #ffffff; text-align: center; }
 	.intro-mode-row { margin-bottom: 24rpx; }
 	.intro-mode { font-size: 28rpx; color: #8a4060; }
 	.intro-stats-row {
@@ -337,14 +337,14 @@ export default {
 		justify-content: space-between;
 		gap: 24rpx;
 		padding: 24rpx 0;
-		border-top: 1rpx solid rgba(233, 30, 99, 0.10);
-		border-bottom: 1rpx solid rgba(233, 30, 99, 0.10);
+		border-top: 1rpx solid rgba(76, 175, 80, 0.15);
+		border-bottom: 1rpx solid rgba(76, 175, 80, 0.15);
 		margin-bottom: 24rpx;
 	}
 	.stat-item { flex: 1; text-align: center; }
-	.stat-value { font-size: 32rpx; font-weight: 600; color: #2a1218; display: block; margin-bottom: 8rpx; }
-	.stat-label { font-size: 24rpx; color: #854058; }
-	.block-title { font-size: 26rpx; color: #c9a227; margin-bottom: 16rpx; letter-spacing: 1rpx; }
+	.stat-value { font-size: 32rpx; font-weight: 600; color: #ffffff; display: block; margin-bottom: 8rpx; }
+	.stat-label { font-size: 24rpx; color: rgba(255, 255, 255, 0.5); }
+	.block-title { font-size: 26rpx; color: #81c784; margin-bottom: 16rpx; letter-spacing: 1rpx; }
 	.info-list {
 		background: rgba(255,255,255,0.03);
 		border-radius: 12rpx;
@@ -356,14 +356,14 @@ export default {
 		align-items: center;
 		justify-content: space-between;
 		padding: 16rpx 0;
-		border-bottom: 1rpx solid rgba(233, 30, 99, 0.08);
+		border-bottom: 1rpx solid rgba(76, 175, 80, 0.08);
 		&:last-child { border-bottom: none; padding-bottom: 0; }
 		&:first-child { padding-top: 0; }
 	}
-	.info-label { font-size: 28rpx; color: #854058; }
-	.info-value { font-size: 30rpx; color: #2a1218; font-weight: 500; }
+	.info-label { font-size: 28rpx; color: rgba(255, 255, 255, 0.5); }
+	.info-value { font-size: 30rpx; color: #ffffff; font-weight: 500; }
 	.level-block {
-		background: linear-gradient(135deg, rgba(201, 162, 39, 0.2) 0%, rgba(201, 162, 39, 0.08) 100%);
+		background: linear-gradient(135deg, rgba(201, 162, 39, 0.2) 0%, rgba(76, 175, 80, 0.08) 100%);
 		border: 1rpx solid rgba(201, 162, 39, 0.35);
 		border-radius: 16rpx;
 		padding: 24rpx;
@@ -371,32 +371,32 @@ export default {
 		.level-blinds-row { display: flex; justify-content: space-between; }
 		.level-big-item {
 			.level-big-value { font-size: 40rpx; font-weight: 700; color: #e8c84a; display: block; margin-bottom: 6rpx; }
-			.level-big-label { font-size: 24rpx; color: #854560; }
+			.level-big-label { font-size: 24rpx; color: rgba(255, 255, 255, 0.5); }
 		}
 	}
 }
 .assets-block {
-	.assets-title { font-size: 30rpx; font-weight: 600; color: #2a1218; margin-bottom: 20rpx; }
+	.assets-title { font-size: 30rpx; font-weight: 600; color: #ffffff; margin-bottom: 20rpx; }
 	.assets-row { display: flex; gap: 32rpx; }
 	.asset-item {
 		flex: 1;
 		text-align: center;
 		padding: 24rpx;
-		background: rgba(233, 30, 99, 0.08);
+		background: rgba(76, 175, 80, 0.08);
 		border-radius: 12rpx;
-		.asset-value { font-size: 40rpx; font-weight: 700; color: #c9a227; display: block; margin-bottom: 8rpx; }
-		.asset-label { font-size: 26rpx; color: #854058; }
+		.asset-value { font-size: 40rpx; font-weight: 700; color: #81c784; display: block; margin-bottom: 8rpx; }
+		.asset-label { font-size: 26rpx; color: rgba(255, 255, 255, 0.5); }
 	}
 }
 .seat-block {
-	.seat-title { font-size: 30rpx; font-weight: 600; color: #2a1218; margin-bottom: 24rpx; }
+	.seat-title { font-size: 30rpx; font-weight: 600; color: #ffffff; margin-bottom: 24rpx; }
 	.desk-wrap {
 		margin-bottom: 32rpx;
 		&:last-child { margin-bottom: 0; }
 	}
 	.desk-label {
 		font-size: 26rpx;
-		color: #c9a227;
+		color: #81c784;
 		margin-bottom: 16rpx;
 		font-weight: 500;
 	}
@@ -416,9 +416,9 @@ export default {
 		line-height: 56rpx;
 		text-align: center;
 		font-size: 22rpx;
-		color: #854058;
+		color: rgba(255, 255, 255, 0.5);
 		background: rgba(0,0,0,0.5);
-		border: 2rpx solid rgba(233, 30, 99, 0.16);
+		border: 2rpx solid rgba(76, 175, 80, 0.16);
 		border-radius: 12rpx;
 		z-index: 2;
 	}
@@ -443,15 +443,15 @@ export default {
 		flex-direction: column;
 		align-items: center;
 		justify-content: center;
-		background: #2a1218;
-		border: 3rpx solid #e098b0;
+		background: #1e1e1e;
+		border: 3rpx solid #333333;
 		border-radius: 50%;
 		z-index: 3;
 		.seat-num { font-size: 24rpx; font-weight: 700; color: #ffffff; }
-		.seat-tag { font-size: 20rpx; color: #854058; margin-top: 2rpx; }
+		.seat-tag { font-size: 20rpx; color: rgba(255, 255, 255, 0.5); margin-top: 2rpx; }
 		&.selected {
-			background: #c9a227;
-			border-color: #8f7318;
+			background: #2e7d32;
+			border-color: #2e7d32;
 			box-shadow: 0 0 20rpx rgba(201, 162, 39, 0.4);
 			.seat-num { color: #2a1400; }
 		}
@@ -465,11 +465,11 @@ export default {
 	.seat-tip {
 		text-align: center;
 		font-size: 26rpx;
-		color: #c9a227;
+		color: #81c784;
 	}
 }
 .pay-block {
-	.pay-title { font-size: 30rpx; font-weight: 600; color: #2a1218; margin-bottom: 20rpx; }
+	.pay-title { font-size: 30rpx; font-weight: 600; color: #ffffff; margin-bottom: 20rpx; }
 	.pay-options { display: flex; flex-direction: column; gap: 20rpx; }
 	.pay-option {
 		display: flex;
@@ -477,31 +477,31 @@ export default {
 		gap: 12rpx;
 		padding: 28rpx 32rpx;
 		background: rgba(255,255,255,0.04);
-		border: 2rpx solid rgba(233, 30, 99, 0.12);
+		border: 2rpx solid rgba(76, 175, 80, 0.12);
 		border-radius: 14rpx;
 		&.active {
-			background: rgba(201, 162, 39, 0.15);
-			border-color: #c9a227;
+			background: rgba(76, 175, 80, 0.15);
+			border-color: #81c784;
 		}
-		&.disabled .pay-option-desc { color: #683040; }
+		&.disabled .pay-option-desc { color: rgba(255, 255, 255, 0.35); }
 		.pay-option-head {
 			display: flex;
 			align-items: center;
 			justify-content: space-between;
 			gap: 16rpx;
 		}
-		.pay-option-label { font-size: 30rpx; font-weight: 600; color: #2a1218; }
+		.pay-option-label { font-size: 30rpx; font-weight: 600; color: #ffffff; }
 		.pay-option-tag {
 			font-size: 24rpx;
 			padding: 6rpx 14rpx;
 			border-radius: 8rpx;
 			&.error { background: rgba(244, 67, 54, 0.2); color: #f44336; }
 		}
-		.pay-option-desc { font-size: 26rpx; color: #854058; }
+		.pay-option-desc { font-size: 26rpx; color: rgba(255, 255, 255, 0.5); }
 		.pay-recharge-wrap { margin-top: 8rpx; }
 		.pay-recharge-link {
 			font-size: 28rpx;
-			color: #c9a227;
+			color: #81c784;
 			text-decoration: underline;
 		}
 	}
@@ -511,15 +511,15 @@ export default {
 	width: 100%;
 	font-size: 32rpx;
 	font-weight: 600;
-	background: #c9a227;
-	color: #2a1218;
+	background: #2e7d32;
+	color: #ffffff;
 	border: none;
 	border-radius: 14rpx;
 	padding: 28rpx;
 	line-height: 1.2;
 	&[disabled] {
 		background: #e898b0;
-		color: #8f4a62;
+		color: rgba(255, 255, 255, 0.45);
 	}
 }
 </style>

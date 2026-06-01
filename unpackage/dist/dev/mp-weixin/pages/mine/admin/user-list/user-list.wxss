@@ -26,8 +26,8 @@
 .page.data-v-e17e2e4a {
   height: 100vh;
   min-height: 100vh;
-  background: #ffd6e8;
-  color: #2a1218;
+  background: #0a0a0a;
+  color: #ffffff;
   padding: 24rpx;
   box-sizing: border-box;
   display: flex;
@@ -37,7 +37,7 @@
 .loading.data-v-e17e2e4a, .empty.data-v-e17e2e4a {
   text-align: center;
   padding: 48rpx;
-  color: #683040;
+  color: rgba(255, 255, 255, 0.35);
 }
 .user-list-scroll.data-v-e17e2e4a {
   flex-shrink: 0;
@@ -48,7 +48,7 @@
   text-align: center;
   padding: 24rpx 0 48rpx;
   font-size: 24rpx;
-  color: #854058;
+  color: rgba(255, 255, 255, 0.5);
 }
 .load-more-tip.muted.data-v-e17e2e4a {
   color: #9a7a8a;
@@ -63,22 +63,22 @@
   flex: 1;
   height: 72rpx;
   padding: 0 24rpx;
-  background: #f0c4d8;
+  background: #141414;
   border-radius: 12rpx;
-  color: #2a1218;
+  color: #ffffff;
   font-size: 28rpx;
 }
 .search-bar .search-btn.data-v-e17e2e4a {
   padding: 0 32rpx;
   height: 72rpx;
   line-height: 72rpx;
-  background: #e91e63;
+  background: #2e7d32;
   color: #fff;
   font-size: 28rpx;
   border-radius: 12rpx;
 }
 .user-list .user-item.data-v-e17e2e4a {
-  background: #f0c4d8;
+  background: #141414;
   border-radius: 12rpx;
   padding: 24rpx;
   margin-bottom: 20rpx;
@@ -87,7 +87,7 @@
   display: flex;
   align-items: center;
   padding-bottom: 20rpx;
-  border-bottom: 1rpx solid #e098b0;
+  border-bottom: 1rpx solid #333333;
   margin-bottom: 16rpx;
 }
 .user-list .user-item .user-header .avatar.data-v-e17e2e4a {
@@ -102,7 +102,7 @@
 .user-list .user-item .user-header .user-info .name.data-v-e17e2e4a {
   font-size: 32rpx;
   font-weight: 500;
-  color: #2a1218;
+  color: #ffffff;
   margin-bottom: 6rpx;
 }
 .user-list .user-item .user-header .user-info .user-meta-row.data-v-e17e2e4a {
@@ -115,7 +115,7 @@
 }
 .user-list .user-item .user-header .user-info .user-id.data-v-e17e2e4a {
   font-size: 24rpx;
-  color: #854058;
+  color: rgba(255, 255, 255, 0.5);
 }
 .user-list .user-item .user-header .user-info .user-origin-score.data-v-e17e2e4a {
   font-size: 24rpx;
@@ -125,7 +125,7 @@
   display: flex;
   gap: 0;
   margin-top: 16rpx;
-  border-top: 1rpx solid #e098b0;
+  border-top: 1rpx solid #333333;
   padding-top: 16rpx;
 }
 .user-list .user-item .action-row .action-item.data-v-e17e2e4a {
@@ -150,7 +150,7 @@
   background: rgba(34, 197, 94, 0.08);
 }
 .user-list .user-item .action-row .action-item.gift .action-icon.data-v-e17e2e4a, .user-list .user-item .action-row .action-item.gift .action-label.data-v-e17e2e4a {
-  color: #e91e63;
+  color: #81c784;
 }
 .user-list .user-item .action-row .action-item.deduct.data-v-e17e2e4a {
   background: rgba(239, 68, 68, 0.08);
@@ -174,14 +174,14 @@
 }
 .user-list .user-item .store-list .store-row.data-v-e17e2e4a {
   padding: 16rpx 0;
-  border-bottom: 1rpx solid #e098b0;
+  border-bottom: 1rpx solid #333333;
 }
 .user-list .user-item .store-list .store-row.data-v-e17e2e4a:last-child {
   border-bottom: none;
 }
 .user-list .user-item .store-list .store-row .store-info .store-name.data-v-e17e2e4a {
   font-size: 28rpx;
-  color: #2a1218;
+  color: #ffffff;
   margin-bottom: 8rpx;
   display: block;
 }
@@ -191,7 +191,7 @@
 }
 .user-list .user-item .store-list .store-row .store-info .balance-info .balance.data-v-e17e2e4a {
   font-size: 24rpx;
-  color: #e91e63;
+  color: #81c784;
 }
 .user-list .user-item .store-list .store-row .store-info .balance-info .ticket.data-v-e17e2e4a {
   font-size: 24rpx;
@@ -204,7 +204,7 @@
 .gift-popup .popup-title.data-v-e17e2e4a {
   font-size: 34rpx;
   font-weight: 600;
-  color: #2a1218;
+  color: #ffffff;
   text-align: center;
   margin-bottom: 20rpx;
 }
@@ -212,17 +212,17 @@
   display: flex;
   align-items: center;
   padding: 16rpx 20rpx;
-  background: #e8a4bc;
+  background: #1e1e1e;
   border-radius: 10rpx;
   margin-bottom: 24rpx;
 }
 .gift-popup .popup-user-info .popup-user-label.data-v-e17e2e4a {
   font-size: 26rpx;
-  color: #854058;
+  color: rgba(255, 255, 255, 0.5);
 }
 .gift-popup .popup-user-info .popup-user-name.data-v-e17e2e4a {
   font-size: 28rpx;
-  color: #2a1218;
+  color: #ffffff;
   font-weight: 500;
 }
 .gift-popup .popup-field.data-v-e17e2e4a {
@@ -230,7 +230,7 @@
 }
 .gift-popup .popup-field .field-label.data-v-e17e2e4a {
   font-size: 26rpx;
-  color: #854058;
+  color: rgba(255, 255, 255, 0.5);
   margin-bottom: 12rpx;
   display: block;
 }
@@ -240,9 +240,9 @@
   justify-content: space-between;
   height: 80rpx;
   padding: 0 24rpx;
-  background: #e8a4bc;
+  background: #1e1e1e;
   border-radius: 12rpx;
-  border: 1rpx solid #e098b0;
+  border: 1rpx solid #333333;
 }
 .gift-popup .popup-field .select-trigger .select-value.data-v-e17e2e4a {
   font-size: 28rpx;
@@ -250,7 +250,7 @@
 }
 .gift-popup .popup-field .select-trigger .select-arrow.data-v-e17e2e4a {
   font-size: 22rpx;
-  color: #683040;
+  color: rgba(255, 255, 255, 0.35);
 }
 .gift-popup .popup-field .type-options.data-v-e17e2e4a {
   display: flex;
@@ -263,14 +263,14 @@
   text-align: center;
   font-size: 28rpx;
   border-radius: 10rpx;
-  background: #e8a4bc;
-  color: #854560;
-  border: 1rpx solid #e098b0;
+  background: #1e1e1e;
+  color: rgba(255, 255, 255, 0.5);
+  border: 1rpx solid #333333;
 }
 .gift-popup .popup-field .type-options .type-option.active.data-v-e17e2e4a {
-  background: rgba(233, 30, 99, 0.15);
-  color: #e91e63;
-  border-color: #e91e63;
+  background: rgba(76, 175, 80, 0.15);
+  color: #81c784;
+  border-color: #81c784;
 }
 .gift-popup .popup-field .type-options .type-option.ticket-type.active.data-v-e17e2e4a {
   background: rgba(234, 179, 8, 0.15);
@@ -281,9 +281,9 @@
   width: 100%;
   height: 80rpx;
   padding: 0 24rpx;
-  background: #e8a4bc;
+  background: #1e1e1e;
   border-radius: 12rpx;
-  color: #2a1218;
+  color: #ffffff;
   font-size: 28rpx;
   box-sizing: border-box;
 }
@@ -301,11 +301,11 @@
   border-radius: 12rpx;
 }
 .gift-popup .popup-btns .popup-btn.cancel.data-v-e17e2e4a {
-  background: #e098b0;
-  color: #8f4a62;
+  background: #333333;
+  color: rgba(255, 255, 255, 0.45);
 }
 .gift-popup .popup-btns .popup-btn.confirm.data-v-e17e2e4a {
-  background: #e91e63;
+  background: #2e7d32;
   color: #fff;
   font-weight: 600;
 }
@@ -334,7 +334,7 @@
 .store-picker-popup .picker-header .picker-title.data-v-e17e2e4a {
   font-size: 32rpx;
   font-weight: 600;
-  color: #2a1218;
+  color: #ffffff;
   text-align: center;
 }
 .store-picker-popup .picker-search-row.data-v-e17e2e4a {
@@ -345,11 +345,11 @@
 .store-picker-popup .picker-search-input.data-v-e17e2e4a {
   height: 72rpx;
   padding: 0 24rpx;
-  background: #fff;
+  background: #1e1e1e;
   border-radius: 12rpx;
-  border: 1rpx solid #e098b0;
+  border: 1rpx solid #333333;
   font-size: 28rpx;
-  color: #2a1218;
+  color: #ffffff;
   box-sizing: border-box;
 }
 .store-picker-popup .picker-search-input.picker-search-input--full.data-v-e17e2e4a {
@@ -362,27 +362,27 @@
   text-align: center;
   padding: 48rpx 24rpx;
   font-size: 28rpx;
-  color: #854058;
+  color: rgba(255, 255, 255, 0.5);
 }
 .store-picker-popup .picker-list .picker-item.data-v-e17e2e4a {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   padding: 28rpx 24rpx;
-  background: #e8a4bc;
+  background: #1e1e1e;
   border-radius: 12rpx;
   margin-bottom: 16rpx;
 }
 .store-picker-popup .picker-list .picker-item.active.data-v-e17e2e4a {
-  background: rgba(233, 30, 99, 0.15);
-  border: 2rpx solid #e91e63;
+  background: rgba(76, 175, 80, 0.15);
+  border: 2rpx solid #81c784;
 }
 .store-picker-popup .picker-list .picker-item .picker-text.data-v-e17e2e4a {
   font-size: 28rpx;
-  color: #2a1218;
+  color: #ffffff;
 }
 .store-picker-popup .picker-list .picker-item .picker-check.data-v-e17e2e4a {
-  color: #e91e63;
+  color: #81c784;
   font-size: 28rpx;
   font-weight: 600;
   flex-shrink: 0;
@@ -397,7 +397,7 @@
 }
 .store-picker-popup .picker-list .picker-sub.data-v-e17e2e4a {
   font-size: 24rpx;
-  color: #854058;
+  color: rgba(255, 255, 255, 0.5);
   line-height: 1.35;
   word-break: break-all;
 }
@@ -415,11 +415,11 @@
   border-radius: 12rpx;
 }
 .store-picker-popup .picker-btns .picker-btn.cancel.data-v-e17e2e4a {
-  background: #e098b0;
-  color: #8f4a62;
+  background: #333333;
+  color: rgba(255, 255, 255, 0.45);
 }
 .store-picker-popup .picker-btns .picker-btn.confirm.data-v-e17e2e4a {
-  background: #e91e63;
+  background: #2e7d32;
   color: #fff;
   font-weight: 600;
 }

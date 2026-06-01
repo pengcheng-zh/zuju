@@ -21,7 +21,7 @@
 		</view>
 
 		<!-- 新增/编辑店铺弹窗 -->
-		<uni-popup ref="storePopup" type="center" background-color="#f0c4d8" border-radius="16rpx">
+		<uni-popup ref="storePopup" type="center" background-color="#141414" border-radius="16rpx">
 			<view class="store-popup">
 				<view class="popup-title">{{ editingStore.id ? '编辑店铺' : '新增店铺' }}</view>
 				<scroll-view class="popup-form" scroll-y>
@@ -50,7 +50,7 @@
 		</uni-popup>
 
 		<!-- 管理员选择弹窗 -->
-		<uni-popup ref="adminPickerPopup" type="bottom" background-color="#f0c4d8" border-radius="24rpx 24rpx 0 0">
+		<uni-popup ref="adminPickerPopup" type="bottom" background-color="#141414" border-radius="24rpx 24rpx 0 0">
 			<view class="admin-picker">
 				<view class="picker-header">
 					<text class="picker-title">管理店铺管理员</text>
@@ -311,8 +311,8 @@
 <style lang="scss" scoped>
 	.page {
 		min-height: 100vh;
-		background: #ffd6e8;
-		color: #2a1218;
+		background: #0a0a0a;
+		color: #ffffff;
 		padding: 24rpx;
 	}
 
@@ -323,7 +323,7 @@
 
 		.btn-add {
 			padding: 16rpx 32rpx;
-			background: #e91e63;
+			background: #2e7d32;
 			color: #fff;
 			font-size: 28rpx;
 			font-weight: 500;
@@ -335,13 +335,13 @@
 	.empty {
 		text-align: center;
 		padding: 48rpx;
-		color: #683040;
+		color: rgba(255, 255, 255, 0.35);
 	}
 
 	.store-list .store-item {
 		display: flex;
 		flex-direction: column;
-		background: #f0c4d8;
+		background: #141414;
 		border-radius: 12rpx;
 		padding: 0;
 		margin-bottom: 16rpx;
@@ -356,24 +356,24 @@
 
 		.name {
 			font-size: 30rpx;
-			color: #2a1218;
+			color: #ffffff;
 			margin-bottom: 8rpx;
 		}
 
 		.address {
 			font-size: 26rpx;
-			color: #854560;
+			color: rgba(255, 255, 255, 0.5);
 			margin-bottom: 8rpx;
 		}
 
 		.info {
 			font-size: 24rpx;
-			color: #854058;
+			color: rgba(255, 255, 255, 0.5);
 		}
 
 		.store-item-actions {
 			display: flex;
-			border-top: 1rpx solid rgba(233, 30, 99, 0.12);
+			border-top: 1rpx solid rgba(76, 175, 80, 0.12);
 		}
 		.store-action-btn {
 			flex: 1;
@@ -382,17 +382,17 @@
 			font-size: 26rpx;
 			font-weight: 500;
 			&.edit {
-				color: #e91e63;
-				background: rgba(233, 30, 99, 0.06);
-				border-right: 1rpx solid rgba(233, 30, 99, 0.1);
+				color: #81c784;
+				background: rgba(76, 175, 80, 0.06);
+				border-right: 1rpx solid rgba(76, 175, 80, 0.1);
 			}
 			&.bill {
 				color: #0f766e;
 				background: rgba(15, 118, 110, 0.08);
-				border-right: 1rpx solid rgba(233, 30, 99, 0.1);
+				border-right: 1rpx solid rgba(76, 175, 80, 0.1);
 			}
 			&.admin {
-				color: #c9a227;
+				color: #81c784;
 				background: rgba(201, 162, 39, 0.1);
 			}
 			&:active {
@@ -409,7 +409,7 @@
 		.popup-title {
 			font-size: 34rpx;
 			font-weight: 600;
-			color: #2a1218;
+			color: #ffffff;
 			margin-bottom: 32rpx;
 			text-align: center;
 		}
@@ -423,7 +423,7 @@
 
 			.form-label {
 				font-size: 26rpx;
-				color: #854058;
+				color: rgba(255, 255, 255, 0.5);
 				margin-bottom: 12rpx;
 				display: block;
 			}
@@ -432,9 +432,9 @@
 				width: 100%;
 				height: 80rpx;
 				padding: 0 24rpx;
-				background: #e8a4bc;
+				background: #1e1e1e;
 				border-radius: 12rpx;
-				color: #2a1218;
+				color: #ffffff;
 				font-size: 28rpx;
 				box-sizing: border-box;
 			}
@@ -445,14 +445,14 @@
 			justify-content: space-between;
 			min-height: 80rpx;
 			padding: 16rpx 24rpx;
-			background: #e8a4bc;
+			background: #1e1e1e;
 			border-radius: 12rpx;
-			color: #2a1218;
+			color: #ffffff;
 			font-size: 28rpx;
 			box-sizing: border-box;
 
 			.placeholder {
-				color: #683040;
+				color: rgba(255, 255, 255, 0.35);
 			}
 
 				.address-text {
@@ -470,14 +470,14 @@
 
 			.form-value {
 				font-size: 26rpx;
-				color: #854058;
+				color: rgba(255, 255, 255, 0.5);
 				display: block;
 				padding: 8rpx 0;
 			}
 
 			.form-latlng {
 				font-size: 24rpx;
-				color: #854058;
+				color: rgba(255, 255, 255, 0.5);
 				display: block;
 				padding: 8rpx 0;
 			}
@@ -497,12 +497,12 @@
 				border-radius: 12rpx;
 
 				&.cancel {
-					background: #e098b0;
-					color: #8f4a62;
+					background: #333333;
+					color: rgba(255, 255, 255, 0.45);
 				}
 
 				&.confirm {
-					background: #e91e63;
+					background: #2e7d32;
 					color: #fff;
 					font-weight: 600;
 				}
@@ -522,12 +522,12 @@
 			.picker-title {
 				font-size: 32rpx;
 				font-weight: 600;
-				color: #2a1218;
+				color: #ffffff;
 			}
 
 			.picker-close {
 				font-size: 40rpx;
-				color: #854058;
+				color: rgba(255, 255, 255, 0.5);
 				padding: 8rpx;
 			}
 		}
@@ -538,12 +538,12 @@
 		.picker-section-label {
 			display: block;
 			font-size: 24rpx;
-			color: #854058;
+			color: rgba(255, 255, 255, 0.5);
 			margin-bottom: 12rpx;
 		}
 		.picker-empty-inline {
 			font-size: 26rpx;
-			color: #854560;
+			color: rgba(255, 255, 255, 0.5);
 			padding: 16rpx 0 8rpx;
 		}
 		.picker-current-list {
@@ -555,9 +555,9 @@
 			align-items: center;
 			justify-content: space-between;
 			padding: 20rpx 24rpx;
-			background: #fff;
+			background: #1e1e1e;
 			border-radius: 12rpx;
-			border: 1rpx solid #e098b0;
+			border: 1rpx solid #333333;
 			margin-bottom: 12rpx;
 		}
 		.picker-current-info {
@@ -566,12 +566,12 @@
 		}
 		.picker-current-name {
 			font-size: 28rpx;
-			color: #2a1218;
+			color: #ffffff;
 			display: block;
 		}
 		.picker-current-id {
 			font-size: 24rpx;
-			color: #854058;
+			color: rgba(255, 255, 255, 0.5);
 			margin-top: 6rpx;
 			display: block;
 		}
@@ -595,11 +595,11 @@
 			flex: 1;
 			height: 72rpx;
 			padding: 0 24rpx;
-			background: #fff;
+			background: #1e1e1e;
 			border-radius: 12rpx;
-			border: 1rpx solid #e098b0;
+			border: 1rpx solid #333333;
 			font-size: 28rpx;
-			color: #2a1218;
+			color: #ffffff;
 			box-sizing: border-box;
 		}
 		.picker-search-btn {
@@ -607,7 +607,7 @@
 			padding: 0 28rpx;
 			height: 72rpx;
 			line-height: 72rpx;
-			background: #e91e63;
+			background: #2e7d32;
 			color: #fff;
 			font-size: 28rpx;
 			border-radius: 12rpx;
@@ -616,7 +616,7 @@
 		.picker-loading {
 			text-align: center;
 			padding: 48rpx;
-			color: #683040;
+			color: rgba(255, 255, 255, 0.35);
 		}
 
 		.picker-list {
@@ -626,19 +626,19 @@
 				text-align: center;
 				padding: 48rpx 24rpx;
 				font-size: 28rpx;
-				color: #854058;
+				color: rgba(255, 255, 255, 0.5);
 			}
 
 			.picker-item {
 				display: flex;
 				align-items: center;
 				padding: 24rpx;
-				background: #e8a4bc;
+				background: #1e1e1e;
 				border-radius: 12rpx;
 				margin-bottom: 16rpx;
 
 				&.active {
-					border: 2rpx solid #e91e63;
+					border: 2rpx solid #81c784;
 				}
 
 				.picker-avatar {
@@ -653,24 +653,24 @@
 
 					.picker-name {
 						font-size: 28rpx;
-						color: #2a1218;
+						color: #ffffff;
 						display: block;
 					}
 
 					.picker-id {
 						font-size: 24rpx;
-						color: #854058;
+						color: rgba(255, 255, 255, 0.5);
 					}
 				}
 
 				.picker-check {
-					color: #e91e63;
+					color: #81c784;
 					font-size: 26rpx;
 					font-weight: 600;
 					flex-shrink: 0;
 				}
 				.picker-add-hint {
-					color: #c9a227;
+					color: #81c784;
 					font-size: 26rpx;
 					font-weight: 500;
 					flex-shrink: 0;
@@ -689,8 +689,8 @@
 				text-align: center;
 				font-size: 30rpx;
 				border-radius: 12rpx;
-				&.cancel { background: #e098b0; color: #8f4a62; }
-				&.confirm { background: #e91e63; color: #fff; font-weight: 600; }
+				&.cancel { background: #333333; color: rgba(255, 255, 255, 0.45); }
+				&.confirm { background: #2e7d32; color: #fff; font-weight: 600; }
 			}
 		}
 	}

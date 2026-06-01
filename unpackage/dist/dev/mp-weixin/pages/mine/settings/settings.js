@@ -106,22 +106,22 @@ const _sfc_main = {
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
   return common_vendor.e({
     a: $data.userInfo.avatar || "/static/logo.png",
-    b: common_vendor.o((...args) => $options.onChooseAvatar && $options.onChooseAvatar(...args)),
+    b: common_vendor.o((...args) => $options.onChooseAvatar && $options.onChooseAvatar(...args), "e8"),
     c: $data.userInfo.username,
-    d: common_vendor.o((...args) => $options.onNicknameBlur && $options.onNicknameBlur(...args)),
-    e: common_vendor.o((...args) => $options.onNicknameInput && $options.onNicknameInput(...args)),
+    d: common_vendor.o((...args) => $options.onNicknameBlur && $options.onNicknameBlur(...args), "60"),
+    e: common_vendor.o((...args) => $options.onNicknameInput && $options.onNicknameInput(...args), "98"),
     f: common_vendor.t($data.userInfo.userNo || "--"),
     g: $data.userInfo.honorImage
   }, $data.userInfo.honorImage ? {
     h: $data.userInfo.honorImage
   } : {}, {
-    i: common_vendor.o((...args) => $options.goMyHonors && $options.goMyHonors(...args)),
-    j: common_vendor.o((...args) => $options.goConsumeRecord && $options.goConsumeRecord(...args)),
+    i: common_vendor.o((...args) => $options.goMyHonors && $options.goMyHonors(...args), "2e"),
+    j: common_vendor.o((...args) => $options.goConsumeRecord && $options.goConsumeRecord(...args), "76"),
     k: common_vendor.t($data.userInfo.tierScore || 0),
-    l: common_vendor.o((...args) => $options.goAbout && $options.goAbout(...args)),
-    m: common_vendor.o((...args) => $options.goUserAgreement && $options.goUserAgreement(...args)),
-    n: common_vendor.o((...args) => $options.goPrivacyPolicy && $options.goPrivacyPolicy(...args)),
-    o: common_vendor.o((...args) => $options.onLogout && $options.onLogout(...args))
+    l: common_vendor.o((...args) => $options.goAbout && $options.goAbout(...args), "2d"),
+    m: common_vendor.o((...args) => $options.goUserAgreement && $options.goUserAgreement(...args), "a2"),
+    n: common_vendor.o((...args) => $options.goPrivacyPolicy && $options.goPrivacyPolicy(...args), "52"),
+    o: common_vendor.o((...args) => $options.onLogout && $options.onLogout(...args), "8a")
   });
 }
 const MiniProgramPage = /* @__PURE__ */ common_vendor._export_sfc(_sfc_main, [["render", _sfc_render], ["__scopeId", "data-v-8f402690"]]);

@@ -101,15 +101,15 @@ if (!Math) {
 }
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
   return common_vendor.e({
-    a: common_vendor.o((...args) => $options.goSettings && $options.goSettings(...args)),
+    a: common_vendor.o((...args) => $options.goSettings && $options.goSettings(...args), "26"),
     b: $data.userInfo && ($data.userInfo.roleId == 1 || $data.userInfo.roleId == 2)
   }, $data.userInfo && ($data.userInfo.roleId == 1 || $data.userInfo.roleId == 2) ? {
-    c: common_vendor.o((...args) => $options.goAdmin && $options.goAdmin(...args))
+    c: common_vendor.o((...args) => $options.goAdmin && $options.goAdmin(...args), "bb")
   } : {}, {
     d: $data.userInfo && $data.userInfo.stealth == "A"
   }, $data.userInfo && $data.userInfo.stealth == "A" ? {} : {}, {
     e: $data.userInfo && $data.userInfo.stealth == "A" ? 1 : "",
-    f: common_vendor.o((...args) => $options.toggleStealth && $options.toggleStealth(...args)),
+    f: common_vendor.o((...args) => $options.toggleStealth && $options.toggleStealth(...args), "90"),
     g: $data.userInfo && $data.userInfo.isStealth ? "显示在线" : "隐身",
     h: $data.userInfo.avatar || "/static/logo.png",
     i: common_vendor.t($data.userInfo.username || "--"),
@@ -118,7 +118,7 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
     l: common_vendor.t($data.userInfo.winnerCount),
     m: common_vendor.t($data.userInfo.winnerRate),
     n: common_vendor.t($data.userInfo.enterFinalCount),
-    o: common_vendor.o((...args) => $options.openRechargePopup && $options.openRechargePopup(...args)),
+    o: common_vendor.o((...args) => $options.openRechargePopup && $options.openRechargePopup(...args), "f8"),
     p: $data.userInfo && $data.userInfo.balanceList && $data.userInfo.balanceList.length
   }, $data.userInfo && $data.userInfo.balanceList && $data.userInfo.balanceList.length ? {
     q: common_vendor.f($data.userInfo.balanceList, (item, k0, i0) => {
@@ -146,13 +146,13 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
   }, !$data.rechargeStoreList.length && !$data.rechargeListLoading ? {} : {}, {
     t: $data.rechargeListLoading
   }, $data.rechargeListLoading ? {} : {}, {
-    v: common_vendor.o((...args) => $options.closeRechargePopup && $options.closeRechargePopup(...args)),
-    w: common_vendor.o((...args) => $options.confirmRecharge && $options.confirmRecharge(...args)),
+    v: common_vendor.o((...args) => $options.closeRechargePopup && $options.closeRechargePopup(...args), "f5"),
+    w: common_vendor.o((...args) => $options.confirmRecharge && $options.confirmRecharge(...args), "57"),
     x: common_vendor.sr("rechargePopup", "897c80b5-0"),
     y: common_vendor.p({
       type: "bottom",
       borderRadius: "24rpx 24rpx 0 0",
-      ["background-color"]: "#f0c4d8"
+      ["background-color"]: "#1a1a1a"
     }),
     z: $props.active
   });

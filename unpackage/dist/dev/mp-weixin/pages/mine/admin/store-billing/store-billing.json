@@ -1,7 +1,7 @@
 {
   "navigationBarTitleText": "店铺账单",
-  "navigationBarBackgroundColor": "#e91e63",
+  "navigationBarBackgroundColor": "#1b5e20",
   "navigationBarTextStyle": "white",
-  "backgroundColor": "#ffd6e8",
+  "backgroundColor": "#0a0a0a",
   "usingComponents": {}
 }

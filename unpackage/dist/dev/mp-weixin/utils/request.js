@@ -1,6 +1,6 @@
 "use strict";
 const common_vendor = require("../common/vendor.js");
-const apiHost = "https://api.silentstack.cn";
+const apiHost = "http://localhost:8080";
 const getHeaderAuth = () => {
   const authToken = common_vendor.index.getStorageSync("authToken");
   if (authToken && typeof authToken === "string" && authToken.trim().length > 0) {

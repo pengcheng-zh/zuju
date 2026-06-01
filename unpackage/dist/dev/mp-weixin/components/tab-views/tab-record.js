@@ -166,9 +166,9 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
     c: common_vendor.t(((_c = $data.stats) == null ? void 0 : _c.winnerRate) || 0),
     d: common_vendor.t(((_d = $data.stats) == null ? void 0 : _d.enterFinalCount) || 0),
     e: common_vendor.t($options.currentTimeLabel),
-    f: common_vendor.o((...args) => $options.openTimePopup && $options.openTimePopup(...args)),
+    f: common_vendor.o((...args) => $options.openTimePopup && $options.openTimePopup(...args), "c0"),
     g: common_vendor.t($options.currentTypeLabel),
-    h: common_vendor.o((...args) => $options.openTypePopup && $options.openTypePopup(...args)),
+    h: common_vendor.o((...args) => $options.openTypePopup && $options.openTypePopup(...args), "96"),
     i: $data.listLoading
   }, $data.listLoading ? {} : !$data.recordList.length ? {} : {
     k: common_vendor.f($data.recordList, (item, k0, i0) => {
@@ -195,13 +195,13 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
         e: common_vendor.o(($event) => $data.pendingTimeFilter = opt.value, opt.value)
       });
     }),
-    m: common_vendor.o((...args) => $options.closeTimePopup && $options.closeTimePopup(...args)),
-    n: common_vendor.o((...args) => $options.confirmTime && $options.confirmTime(...args)),
+    m: common_vendor.o((...args) => $options.closeTimePopup && $options.closeTimePopup(...args), "38"),
+    n: common_vendor.o((...args) => $options.confirmTime && $options.confirmTime(...args), "29"),
     o: common_vendor.sr("timePopup", "8a672a1c-0"),
     p: common_vendor.p({
       type: "bottom",
       borderRadius: "24rpx 24rpx 0 0",
-      ["background-color"]: "#f0c4d8"
+      ["background-color"]: "#1a1a1a"
     }),
     q: common_vendor.f($data.typeOptions, (opt, k0, i0) => {
       return common_vendor.e({
@@ -213,13 +213,13 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
         e: common_vendor.o(($event) => $data.pendingTypeFilter = opt.value, opt.value)
       });
     }),
-    r: common_vendor.o((...args) => $options.closeTypePopup && $options.closeTypePopup(...args)),
-    s: common_vendor.o((...args) => $options.confirmType && $options.confirmType(...args)),
+    r: common_vendor.o((...args) => $options.closeTypePopup && $options.closeTypePopup(...args), "04"),
+    s: common_vendor.o((...args) => $options.confirmType && $options.confirmType(...args), "24"),
     t: common_vendor.sr("typePopup", "8a672a1c-1"),
     v: common_vendor.p({
       type: "bottom",
       borderRadius: "24rpx 24rpx 0 0",
-      ["background-color"]: "#f0c4d8"
+      ["background-color"]: "#1a1a1a"
     }),
     w: $props.active
   });

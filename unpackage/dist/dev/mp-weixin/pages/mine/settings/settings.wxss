@@ -25,12 +25,12 @@
 /* 文章场景相关 */
 .page.data-v-8f402690 {
   min-height: 100vh;
-  background: #ffd6e8;
-  color: #2a1218;
+  background: #0a0a0a;
+  color: #ffffff;
   padding: 24rpx;
 }
 .user-section.data-v-8f402690 {
-  background: #f0c4d8;
+  background: #141414;
   border-radius: 16rpx;
   padding: 8rpx 0;
   margin-bottom: 24rpx;
@@ -40,14 +40,14 @@
   justify-content: space-between;
   align-items: center;
   padding: 24rpx 28rpx;
-  border-bottom: 1rpx solid #e098b0;
+  border-bottom: 1rpx solid #333333;
 }
 .user-section .avatar-row.data-v-8f402690:last-child, .user-section .info-row.data-v-8f402690:last-child {
   border-bottom: none;
 }
 .user-section .label.data-v-8f402690 {
   font-size: 28rpx;
-  color: #2a1218;
+  color: #ffffff;
 }
 .user-section .avatar-btn.data-v-8f402690 {
   display: flex;
@@ -75,13 +75,13 @@
 .user-section .nickname-input-inline.data-v-8f402690 {
   text-align: right;
   font-size: 28rpx;
-  color: #2a1218;
+  color: #ffffff;
   background: transparent;
   border: none;
   width: 300rpx;
 }
 .user-section .nickname-placeholder.data-v-8f402690 {
-  color: #683040;
+  color: rgba(255, 255, 255, 0.35);
 }
 .user-section .bg-card.data-v-8f402690 {
   width: 120rpx;
@@ -90,28 +90,28 @@
 }
 .user-section .value.data-v-8f402690 {
   font-size: 28rpx;
-  color: #854058;
+  color: rgba(255, 255, 255, 0.5);
 }
 .user-section .value.highlight.data-v-8f402690 {
-  color: #e91e63;
+  color: #81c784;
   font-weight: 600;
 }
 .user-section .arrow.data-v-8f402690 {
-  color: #683040;
+  color: rgba(255, 255, 255, 0.35);
   font-size: 24rpx;
 }
 .menu-list .menu-item.data-v-8f402690 {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: #f0c4d8;
+  background: #141414;
   border-radius: 12rpx;
   padding: 28rpx;
   margin-bottom: 16rpx;
   font-size: 28rpx;
 }
 .menu-list .menu-item .arrow.data-v-8f402690 {
-  color: #854058;
+  color: rgba(255, 255, 255, 0.5);
 }
 .menu-list .menu-item.logout.data-v-8f402690 {
   justify-content: center;

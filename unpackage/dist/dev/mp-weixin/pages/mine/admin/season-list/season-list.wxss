@@ -25,8 +25,8 @@
 /* 文章场景相关 */
 .page.data-v-15546df9 {
   min-height: 100vh;
-  background: #ffd6e8;
-  color: #2a1218;
+  background: #0a0a0a;
+  color: #ffffff;
   padding: 24rpx;
 }
 .header-bar.data-v-15546df9 {
@@ -36,7 +36,7 @@
 }
 .header-bar .btn-add.data-v-15546df9 {
   padding: 16rpx 32rpx;
-  background: #e91e63;
+  background: #2e7d32;
   color: #fff;
   font-size: 28rpx;
   font-weight: 500;
@@ -45,12 +45,12 @@
 .loading.data-v-15546df9, .empty.data-v-15546df9 {
   text-align: center;
   padding: 48rpx;
-  color: #683040;
+  color: rgba(255, 255, 255, 0.35);
 }
 .season-list .season-item.data-v-15546df9 {
   display: flex;
   flex-direction: column;
-  background: #f0c4d8;
+  background: #141414;
   border-radius: 12rpx;
   padding: 24rpx;
   margin-bottom: 16rpx;
@@ -67,12 +67,12 @@
 }
 .season-list .season-item .season-info .info-row .label.data-v-15546df9 {
   font-size: 26rpx;
-  color: #854058;
+  color: rgba(255, 255, 255, 0.5);
   width: 160rpx;
 }
 .season-list .season-item .season-info .info-row .value.data-v-15546df9 {
   font-size: 26rpx;
-  color: #2a1218;
+  color: #ffffff;
 }
 .season-list .season-item .season-actions.data-v-15546df9 {
   display: flex;
@@ -81,7 +81,7 @@
   gap: 24rpx;
   margin-top: 20rpx;
   padding-top: 20rpx;
-  border-top: 1rpx solid rgba(233, 30, 99, 0.15);
+  border-top: 1rpx solid rgba(76, 175, 80, 0.15);
 }
 .season-list .season-item .season-actions .action-btn.data-v-15546df9 {
   flex: 1;
@@ -92,8 +92,8 @@
   border-radius: 12rpx;
 }
 .season-list .season-item .season-actions .action-btn.edit.data-v-15546df9 {
-  background: rgba(233, 30, 99, 0.12);
-  color: #e91e63;
+  background: rgba(76, 175, 80, 0.12);
+  color: #81c784;
 }
 .season-list .season-item .season-actions .action-btn.delete.data-v-15546df9 {
   background: rgba(239, 68, 68, 0.12);
@@ -106,7 +106,7 @@
 .season-popup .popup-title.data-v-15546df9 {
   font-size: 34rpx;
   font-weight: 600;
-  color: #2a1218;
+  color: #ffffff;
   text-align: center;
   margin-bottom: 32rpx;
 }
@@ -115,7 +115,7 @@
 }
 .season-popup .popup-form .form-label.data-v-15546df9 {
   font-size: 26rpx;
-  color: #854058;
+  color: rgba(255, 255, 255, 0.5);
   margin-bottom: 12rpx;
   display: block;
 }
@@ -123,9 +123,9 @@
   width: 100%;
   height: 80rpx;
   padding: 0 24rpx;
-  background: #e8a4bc;
+  background: #1e1e1e;
   border-radius: 12rpx;
-  color: #2a1218;
+  color: #ffffff;
   font-size: 28rpx;
   box-sizing: border-box;
 }
@@ -135,16 +135,16 @@
   justify-content: space-between;
   height: 80rpx;
   padding: 0 24rpx;
-  background: #e8a4bc;
+  background: #1e1e1e;
   border-radius: 12rpx;
-  color: #2a1218;
+  color: #ffffff;
   font-size: 28rpx;
 }
 .season-popup .popup-form .form-picker .placeholder.data-v-15546df9 {
-  color: #683040;
+  color: rgba(255, 255, 255, 0.35);
 }
 .season-popup .popup-form .form-picker .arrow.data-v-15546df9 {
-  color: #854058;
+  color: rgba(255, 255, 255, 0.5);
   font-size: 24rpx;
 }
 .season-popup .popup-btns.data-v-15546df9 {
@@ -161,11 +161,11 @@
   border-radius: 12rpx;
 }
 .season-popup .popup-btns .popup-btn.cancel.data-v-15546df9 {
-  background: #e098b0;
-  color: #8f4a62;
+  background: #333333;
+  color: rgba(255, 255, 255, 0.45);
 }
 .season-popup .popup-btns .popup-btn.confirm.data-v-15546df9 {
-  background: #e91e63;
+  background: #2e7d32;
   color: #fff;
   font-weight: 600;
 }

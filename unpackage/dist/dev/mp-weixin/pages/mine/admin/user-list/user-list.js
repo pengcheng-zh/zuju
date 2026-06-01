@@ -274,10 +274,10 @@ if (!Math) {
 }
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
   return common_vendor.e({
-    a: common_vendor.o((...args) => $options.onSearch && $options.onSearch(...args)),
+    a: common_vendor.o((...args) => $options.onSearch && $options.onSearch(...args), "81"),
     b: $data.keyword,
-    c: common_vendor.o(($event) => $data.keyword = $event.detail.value),
-    d: common_vendor.o((...args) => $options.onSearch && $options.onSearch(...args)),
+    c: common_vendor.o(($event) => $data.keyword = $event.detail.value, "7f"),
+    d: common_vendor.o((...args) => $options.onSearch && $options.onSearch(...args), "c8"),
     e: $data.loading && !$data.list.length
   }, $data.loading && !$data.list.length ? {} : common_vendor.e({
     f: !$data.list.length
@@ -318,48 +318,48 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
   }, $data.list.length && $data.loadingMore ? {} : $data.list.length && !$data.listHasMore ? {} : {}, {
     l: $data.list.length && !$data.listHasMore,
     m: $data.scrollViewHeightPx + "px",
-    n: common_vendor.o((...args) => $options.loadMore && $options.loadMore(...args))
+    n: common_vendor.o((...args) => $options.loadMore && $options.loadMore(...args), "a7")
   }), {
     o: common_vendor.t($data.popupMode === "deduct" ? "扣除" : "赠送"),
     p: common_vendor.n($data.popupMode === "deduct" ? "deduct-title" : ""),
     q: common_vendor.t($data.giftUser.username || "--"),
     r: common_vendor.t($data.giftStore.storeName || "请选择店铺"),
-    s: common_vendor.o((...args) => $options.openStorePicker && $options.openStorePicker(...args)),
+    s: common_vendor.o((...args) => $options.openStorePicker && $options.openStorePicker(...args), "5b"),
     t: common_vendor.t($data.popupMode === "deduct" ? "扣除类型" : "赠送类型"),
     v: common_vendor.t($data.popupMode === "deduct" ? "扣余额" : "赠金额"),
     w: $data.giftType === "money" ? 1 : "",
-    x: common_vendor.o(($event) => $data.giftType = "money"),
+    x: common_vendor.o(($event) => $data.giftType = "money", "c5"),
     y: common_vendor.t($data.popupMode === "deduct" ? "扣门票" : "赠门票"),
     z: $data.giftType === "ticket" ? 1 : "",
-    A: common_vendor.o(($event) => $data.giftType = "ticket"),
+    A: common_vendor.o(($event) => $data.giftType = "ticket", "fd"),
     B: common_vendor.t($data.giftType === "money" ? "金额（元）" : "票数（张）"),
     C: $data.giftType === "money" ? $data.popupMode === "deduct" ? "请输入扣除金额" : "请输入赠送金额" : $data.popupMode === "deduct" ? "请输入扣除票数" : "请输入赠送票数",
     D: $data.giftAmount,
-    E: common_vendor.o(($event) => $data.giftAmount = $event.detail.value),
-    F: common_vendor.o((...args) => $options.closeGiftPopup && $options.closeGiftPopup(...args)),
+    E: common_vendor.o(($event) => $data.giftAmount = $event.detail.value, "f4"),
+    F: common_vendor.o((...args) => $options.closeGiftPopup && $options.closeGiftPopup(...args), "6b"),
     G: common_vendor.t($data.popupMode === "deduct" ? "确认扣除" : "确认赠送"),
     H: common_vendor.n($data.popupMode === "deduct" ? "deduct" : ""),
-    I: common_vendor.o((...args) => $options.confirmGift && $options.confirmGift(...args)),
+    I: common_vendor.o((...args) => $options.confirmGift && $options.confirmGift(...args), "08"),
     J: common_vendor.sr("giftPopup", "e17e2e4a-0"),
     K: common_vendor.p({
       type: "center",
-      ["background-color"]: "#f0c4d8",
+      ["background-color"]: "#141414",
       ["border-radius"]: "16rpx"
     }),
     L: common_vendor.t($data.scoreUser.username || "--"),
     M: common_vendor.t($options.scoreDisplayCurrent),
     N: $data.scoreInput,
-    O: common_vendor.o(($event) => $data.scoreInput = $event.detail.value),
-    P: common_vendor.o((...args) => $options.closeScorePopup && $options.closeScorePopup(...args)),
-    Q: common_vendor.o((...args) => $options.confirmScore && $options.confirmScore(...args)),
+    O: common_vendor.o(($event) => $data.scoreInput = $event.detail.value, "d4"),
+    P: common_vendor.o((...args) => $options.closeScorePopup && $options.closeScorePopup(...args), "ba"),
+    Q: common_vendor.o((...args) => $options.confirmScore && $options.confirmScore(...args), "f9"),
     R: common_vendor.sr("scorePopup", "e17e2e4a-1"),
     S: common_vendor.p({
       type: "center",
-      ["background-color"]: "#f0c4d8",
+      ["background-color"]: "#141414",
       ["border-radius"]: "16rpx"
     }),
     T: $data.storePickerKeyword,
-    U: common_vendor.o(($event) => $data.storePickerKeyword = $event.detail.value),
+    U: common_vendor.o(($event) => $data.storePickerKeyword = $event.detail.value, "03"),
     V: !$options.filteredStoresForPicker.length
   }, !$options.filteredStoresForPicker.length ? {
     W: common_vendor.t($data.storeList.length ? "无匹配店铺" : "暂无店铺")
@@ -378,12 +378,12 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
         g: common_vendor.o(($event) => $options.onStorePickerItemTap(store), store.id)
       });
     }),
-    Y: common_vendor.o((...args) => $options.closeStorePicker && $options.closeStorePicker(...args)),
-    Z: common_vendor.o((...args) => $options.confirmStorePicker && $options.confirmStorePicker(...args)),
+    Y: common_vendor.o((...args) => $options.closeStorePicker && $options.closeStorePicker(...args), "94"),
+    Z: common_vendor.o((...args) => $options.confirmStorePicker && $options.confirmStorePicker(...args), "50"),
     aa: common_vendor.sr("storePickerPopup", "e17e2e4a-2"),
     ab: common_vendor.p({
       type: "bottom",
-      ["background-color"]: "#f0c4d8",
+      ["background-color"]: "#141414",
       ["border-radius"]: "24rpx 24rpx 0 0"
     })
   });

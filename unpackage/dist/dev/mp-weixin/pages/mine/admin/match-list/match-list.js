@@ -430,7 +430,7 @@ if (!Math) {
 }
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
   return common_vendor.e({
-    a: common_vendor.o((...args) => $options.openCreatePopup && $options.openCreatePopup(...args)),
+    a: common_vendor.o((...args) => $options.openCreatePopup && $options.openCreatePopup(...args), "8c"),
     b: $data.loading
   }, $data.loading ? {} : !$data.list.length ? {} : {
     d: common_vendor.f($data.list, (item, k0, i0) => {
@@ -456,74 +456,74 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
     c: !$data.list.length,
     e: common_vendor.t($data.editingMatch.id ? "编辑比赛" : "创建比赛"),
     f: $data.editingMatch.matchName,
-    g: common_vendor.o(($event) => $data.editingMatch.matchName = $event.detail.value),
+    g: common_vendor.o(($event) => $data.editingMatch.matchName = $event.detail.value, "6b"),
     h: $data.editingMatch.typeName
   }, $data.editingMatch.typeName ? {
     i: common_vendor.t($data.editingMatch.typeName)
   } : {}, {
-    j: common_vendor.o((...args) => $options.openTypePicker && $options.openTypePicker(...args)),
+    j: common_vendor.o((...args) => $options.openTypePicker && $options.openTypePicker(...args), "af"),
     k: $data.editingMatch.deskCount,
-    l: common_vendor.o(($event) => $data.editingMatch.deskCount = $event.detail.value),
+    l: common_vendor.o(($event) => $data.editingMatch.deskCount = $event.detail.value, "65"),
     m: $data.editingMatch.originChips,
-    n: common_vendor.o(($event) => $data.editingMatch.originChips = $event.detail.value),
+    n: common_vendor.o(($event) => $data.editingMatch.originChips = $event.detail.value, "42"),
     o: $data.editingMatch.storeName
   }, $data.editingMatch.storeName ? {
     p: common_vendor.t($data.editingMatch.storeName)
   } : {}, {
-    q: common_vendor.o((...args) => $options.openStorePicker && $options.openStorePicker(...args)),
+    q: common_vendor.o((...args) => $options.openStorePicker && $options.openStorePicker(...args), "89"),
     r: $data.editingMatch.currentLevelName
   }, $data.editingMatch.currentLevelName ? {
     s: common_vendor.t($data.editingMatch.currentLevelName)
   } : {}, {
-    t: common_vendor.o((...args) => $options.openLevelPicker && $options.openLevelPicker(...args)),
+    t: common_vendor.o((...args) => $options.openLevelPicker && $options.openLevelPicker(...args), "81"),
     v: $data.editingMatch.minChips,
-    w: common_vendor.o(($event) => $data.editingMatch.minChips = $event.detail.value),
+    w: common_vendor.o(($event) => $data.editingMatch.minChips = $event.detail.value, "16"),
     x: $data.editingMatch.maxChips,
-    y: common_vendor.o(($event) => $data.editingMatch.maxChips = $event.detail.value),
+    y: common_vendor.o(($event) => $data.editingMatch.maxChips = $event.detail.value, "3b"),
     z: $data.editingMatch.preChips,
-    A: common_vendor.o(($event) => $data.editingMatch.preChips = $event.detail.value),
+    A: common_vendor.o(($event) => $data.editingMatch.preChips = $event.detail.value, "c5"),
     B: $data.editingMatch.firstHalfDuration,
-    C: common_vendor.o(($event) => $data.editingMatch.firstHalfDuration = $event.detail.value),
+    C: common_vendor.o(($event) => $data.editingMatch.firstHalfDuration = $event.detail.value, "fd"),
     D: $data.editingMatch.secondHalfDuration,
-    E: common_vendor.o(($event) => $data.editingMatch.secondHalfDuration = $event.detail.value),
+    E: common_vendor.o(($event) => $data.editingMatch.secondHalfDuration = $event.detail.value, "94"),
     F: $data.editingMatch.userReliveCount,
-    G: common_vendor.o(($event) => $data.editingMatch.userReliveCount = $event.detail.value),
+    G: common_vendor.o(($event) => $data.editingMatch.userReliveCount = $event.detail.value, "4e"),
     H: $data.editingMatch.mushReliveCount,
-    I: common_vendor.o(($event) => $data.editingMatch.mushReliveCount = $event.detail.value),
+    I: common_vendor.o(($event) => $data.editingMatch.mushReliveCount = $event.detail.value, "26"),
     J: $data.editingMatch.joinAmount,
-    K: common_vendor.o(($event) => $data.editingMatch.joinAmount = $event.detail.value),
+    K: common_vendor.o(($event) => $data.editingMatch.joinAmount = $event.detail.value, "de"),
     L: $data.editingMatch.joinTicket,
-    M: common_vendor.o(($event) => $data.editingMatch.joinTicket = $event.detail.value),
+    M: common_vendor.o(($event) => $data.editingMatch.joinTicket = $event.detail.value, "26"),
     N: !$options.canEditRankRewards ? 1 : "",
     O: !$options.canEditRankRewards,
     P: $data.editingMatch.rankOneScore,
-    Q: common_vendor.o(($event) => $data.editingMatch.rankOneScore = $event.detail.value),
+    Q: common_vendor.o(($event) => $data.editingMatch.rankOneScore = $event.detail.value, "24"),
     R: !$options.canEditRankRewards ? 1 : "",
     S: !$options.canEditRankRewards,
     T: $data.editingMatch.rankOneTicket,
-    U: common_vendor.o(($event) => $data.editingMatch.rankOneTicket = $event.detail.value),
+    U: common_vendor.o(($event) => $data.editingMatch.rankOneTicket = $event.detail.value, "03"),
     V: !$options.canEditRankRewards ? 1 : "",
     W: !$options.canEditRankRewards,
     X: $data.editingMatch.rankTwoScore,
-    Y: common_vendor.o(($event) => $data.editingMatch.rankTwoScore = $event.detail.value),
+    Y: common_vendor.o(($event) => $data.editingMatch.rankTwoScore = $event.detail.value, "51"),
     Z: !$options.canEditRankRewards ? 1 : "",
     aa: !$options.canEditRankRewards,
     ab: $data.editingMatch.rankTwoTicket,
-    ac: common_vendor.o(($event) => $data.editingMatch.rankTwoTicket = $event.detail.value),
+    ac: common_vendor.o(($event) => $data.editingMatch.rankTwoTicket = $event.detail.value, "60"),
     ad: !$options.canEditRankRewards ? 1 : "",
     ae: !$options.canEditRankRewards,
     af: $data.editingMatch.rankThreeScore,
-    ag: common_vendor.o(($event) => $data.editingMatch.rankThreeScore = $event.detail.value),
+    ag: common_vendor.o(($event) => $data.editingMatch.rankThreeScore = $event.detail.value, "6e"),
     ah: !$options.canEditRankRewards ? 1 : "",
     ai: !$options.canEditRankRewards,
     aj: $data.editingMatch.rankThreeTicket,
-    ak: common_vendor.o(($event) => $data.editingMatch.rankThreeTicket = $event.detail.value),
-    al: common_vendor.o((...args) => $options.closePopup && $options.closePopup(...args)),
-    am: common_vendor.o((...args) => $options.saveMatch && $options.saveMatch(...args)),
+    ak: common_vendor.o(($event) => $data.editingMatch.rankThreeTicket = $event.detail.value, "96"),
+    al: common_vendor.o((...args) => $options.closePopup && $options.closePopup(...args), "46"),
+    am: common_vendor.o((...args) => $options.saveMatch && $options.saveMatch(...args), "c0"),
     an: common_vendor.sr("matchPopup", "3d4fcdfc-0"),
     ao: common_vendor.p({
       type: "center",
-      ["background-color"]: "#f0c4d8",
+      ["background-color"]: "#141414",
       ["border-radius"]: "16rpx"
     }),
     ap: common_vendor.f($data.typeOptions, (item, k0, i0) => {
@@ -536,12 +536,12 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
         e: common_vendor.o(($event) => $options.onTypeItemTap(item), item.id)
       });
     }),
-    aq: common_vendor.o((...args) => $options.closeTypePicker && $options.closeTypePicker(...args)),
-    ar: common_vendor.o((...args) => $options.confirmTypePicker && $options.confirmTypePicker(...args)),
+    aq: common_vendor.o((...args) => $options.closeTypePicker && $options.closeTypePicker(...args), "9f"),
+    ar: common_vendor.o((...args) => $options.confirmTypePicker && $options.confirmTypePicker(...args), "ed"),
     as: common_vendor.sr("typePickerPopup", "3d4fcdfc-1"),
     at: common_vendor.p({
       type: "bottom",
-      ["background-color"]: "#f0c4d8",
+      ["background-color"]: "#141414",
       ["border-radius"]: "24rpx 24rpx 0 0"
     }),
     av: $data.levelLoading
@@ -557,18 +557,18 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
       });
     })
   }, {
-    ax: common_vendor.o((...args) => $options.closeLevelPicker && $options.closeLevelPicker(...args)),
-    ay: common_vendor.o((...args) => $options.confirmLevelPicker && $options.confirmLevelPicker(...args)),
+    ax: common_vendor.o((...args) => $options.closeLevelPicker && $options.closeLevelPicker(...args), "c6"),
+    ay: common_vendor.o((...args) => $options.confirmLevelPicker && $options.confirmLevelPicker(...args), "c7"),
     az: common_vendor.sr("levelPickerPopup", "3d4fcdfc-2"),
     aA: common_vendor.p({
       type: "bottom",
-      ["background-color"]: "#f0c4d8",
+      ["background-color"]: "#141414",
       ["border-radius"]: "24rpx 24rpx 0 0"
     }),
-    aB: common_vendor.o((...args) => $options.onStoreSearch && $options.onStoreSearch(...args)),
+    aB: common_vendor.o((...args) => $options.onStoreSearch && $options.onStoreSearch(...args), "ec"),
     aC: $data.storeSearchKeyword,
-    aD: common_vendor.o(($event) => $data.storeSearchKeyword = $event.detail.value),
-    aE: common_vendor.o((...args) => $options.onStoreSearch && $options.onStoreSearch(...args)),
+    aD: common_vendor.o(($event) => $data.storeSearchKeyword = $event.detail.value, "2d"),
+    aE: common_vendor.o((...args) => $options.onStoreSearch && $options.onStoreSearch(...args), "09"),
     aF: $data.storeSearchLoading
   }, $data.storeSearchLoading ? {} : common_vendor.e({
     aG: !$data.storePickerResults.length
@@ -590,12 +590,12 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
       });
     })
   }), {
-    aJ: common_vendor.o((...args) => $options.closeStorePicker && $options.closeStorePicker(...args)),
-    aK: common_vendor.o((...args) => $options.confirmStorePicker && $options.confirmStorePicker(...args)),
+    aJ: common_vendor.o((...args) => $options.closeStorePicker && $options.closeStorePicker(...args), "b2"),
+    aK: common_vendor.o((...args) => $options.confirmStorePicker && $options.confirmStorePicker(...args), "6b"),
     aL: common_vendor.sr("storePickerPopup", "3d4fcdfc-3"),
     aM: common_vendor.p({
       type: "bottom",
-      ["background-color"]: "#f0c4d8",
+      ["background-color"]: "#141414",
       ["border-radius"]: "24rpx 24rpx 0 0"
     })
   });

@@ -133,21 +133,21 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
     d: common_vendor.t($data.rechargeInfo.balance),
     e: common_vendor.t($data.ticketPrice),
     f: common_vendor.t($data.rechargeInfo.ticket || 0),
-    g: common_vendor.o((...args) => $options.openBuyTicketPopup && $options.openBuyTicketPopup(...args)),
-    h: common_vendor.o(($event) => $data.buyTicketCount > 1 && $data.buyTicketCount--),
+    g: common_vendor.o((...args) => $options.openBuyTicketPopup && $options.openBuyTicketPopup(...args), "ba"),
+    h: common_vendor.o(($event) => $data.buyTicketCount > 1 && $data.buyTicketCount--, "22"),
     i: common_vendor.t($data.buyTicketCount),
-    j: common_vendor.o(($event) => $data.buyTicketCount++),
+    j: common_vendor.o(($event) => $data.buyTicketCount++, "4c"),
     k: common_vendor.t($options.buyTicketTotal),
     l: $options.buyNeedRecharge > 0
   }, $options.buyNeedRecharge > 0 ? {
     m: common_vendor.t($options.buyNeedRecharge)
   } : {}, {
-    n: common_vendor.o((...args) => $options.closeBuyTicketPopup && $options.closeBuyTicketPopup(...args)),
-    o: common_vendor.o((...args) => $options.confirmBuyTicket && $options.confirmBuyTicket(...args)),
+    n: common_vendor.o((...args) => $options.closeBuyTicketPopup && $options.closeBuyTicketPopup(...args), "2b"),
+    o: common_vendor.o((...args) => $options.confirmBuyTicket && $options.confirmBuyTicket(...args), "04"),
     p: common_vendor.sr("buyTicketPopup", "bcfcef8c-0"),
     q: common_vendor.p({
       type: "center",
-      ["background-color"]: "#f0c4d8",
+      ["background-color"]: "#141414",
       ["border-radius"]: "16rpx"
     }),
     r: $data.rechargeInfo && $data.rechargeInfo.rechargeList && $data.rechargeInfo.rechargeList.length > 0
@@ -168,7 +168,7 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
     })
   } : {}, {
     t: $data.selectedIndex === null ? 1 : "",
-    v: common_vendor.o(($event) => $data.selectedIndex !== null && $options.onConfirm())
+    v: common_vendor.o(($event) => $data.selectedIndex !== null && $options.onConfirm(), "51")
   }));
 }
 const MiniProgramPage = /* @__PURE__ */ common_vendor._export_sfc(_sfc_main, [["render", _sfc_render], ["__scopeId", "data-v-bcfcef8c"]]);

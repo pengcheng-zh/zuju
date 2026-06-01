@@ -66,7 +66,7 @@
 		</scroll-view>
 
 		<!-- 时间选择 popup -->
-		<uni-popup ref="timePopup" type="bottom" borderRadius="24rpx 24rpx 0 0" background-color="#f0c4d8">
+		<uni-popup ref="timePopup" type="bottom" borderRadius="24rpx 24rpx 0 0" background-color="#1a1a1a">
 			<view class="record-popup">
 				<view class="record-popup-title">选择时间</view>
 				<scroll-view scroll-y class="record-popup-list">
@@ -89,7 +89,7 @@
 		</uni-popup>
 
 		<!-- 对局类型选择 popup -->
-		<uni-popup ref="typePopup" type="bottom" borderRadius="24rpx 24rpx 0 0" background-color="#f0c4d8">
+		<uni-popup ref="typePopup" type="bottom" borderRadius="24rpx 24rpx 0 0" background-color="#1a1a1a">
 			<view class="record-popup">
 				<view class="record-popup-title">选择对局类型</view>
 				<scroll-view scroll-y class="record-popup-list">
@@ -245,18 +245,17 @@ export default {
 <style lang="scss" scoped>
 .record-page {
 	min-height: 100vh;
-	background: #ffd6e8;
-	color: #2a1218;
+	background: #0a0a0a;
+	color: rgba(255, 255, 255, 0.92);
 	padding: 24rpx;
-	// 底部 tab bar 区域高度
 	padding-bottom: 360rpx;
 }
 
-/* 上部分：统计卡片，value 在上、label 在下，value 放大加粗 */
 .stats-card {
 	display: flex;
 	justify-content: space-between;
-	background: #f0c4d8;
+	background: #141414;
+	border: 1rpx solid rgba(76, 175, 80, 0.25);
 	border-radius: 16rpx;
 	padding: 32rpx;
 	margin-bottom: 24rpx;
@@ -267,12 +266,11 @@ export default {
 		align-items: center;
 		justify-content: center;
 		gap: 8rpx;
-		.stat-value { font-size: 36rpx; font-weight: bold; color: #2a1218; }
-		.stat-label { font-size: 24rpx; color: #854058; }
+		.stat-value { font-size: 36rpx; font-weight: bold; color: #fff; }
+		.stat-label { font-size: 24rpx; color: rgba(255, 255, 255, 0.5); }
 	}
 }
 
-/* 筛选行：时间、对局类型，下拉样式 */
 .filter-row {
 	display: flex;
 	gap: 24rpx;
@@ -283,28 +281,29 @@ export default {
 		align-items: center;
 		justify-content: space-between;
 		padding: 20rpx 24rpx;
-		background: #f0c4d8;
+		background: #141414;
 		border-radius: 12rpx;
-		.filter-label { font-size: 28rpx; color: #854058; }
+		border: 1rpx solid rgba(76, 175, 80, 0.2);
+		.filter-label { font-size: 28rpx; color: rgba(255, 255, 255, 0.5); }
 		.filter-value-wrap {
 			display: flex;
 			align-items: center;
 			gap: 8rpx;
-			.filter-value { font-size: 28rpx; color: #2a1218; }
-			.filter-arrow { font-size: 20rpx; color: #854058; }
+			.filter-value { font-size: 28rpx; color: #fff; }
+			.filter-arrow { font-size: 20rpx; color: rgba(255, 255, 255, 0.4); }
 		}
 	}
 }
 
 .list-scroll { height: 60vh; box-sizing: border-box; padding-bottom: 40rpx; }
-.loading, .empty { text-align: center; padding: 48rpx; color: #683040; }
+.loading, .empty { text-align: center; padding: 48rpx; color: rgba(255, 255, 255, 0.45); }
 
 .record-list .record-item {
-	background: #f0c4d8;
+	background: #141414;
 	border-radius: 14rpx;
 	padding: 28rpx 28rpx 24rpx;
 	margin-bottom: 16rpx;
-	border-left: 6rpx solid #e098b0;
+	border-left: 6rpx solid #43a047;
 	
 	&:active { opacity: 0.8; }
 
@@ -318,7 +317,7 @@ export default {
 			flex: 1;
 			font-size: 30rpx;
 			font-weight: 600;
-			color: #2a1218;
+			color: #fff;
 			margin-right: 16rpx;
 			overflow: hidden;
 			text-overflow: ellipsis;
@@ -334,29 +333,29 @@ export default {
 			
 			&.rank-champion {
 				background: linear-gradient(135deg, #ffd700, #ffaa00);
-				color: #2a1218;
+				color: #ffffff;
 			}
 			&.rank-second {
 				background: linear-gradient(135deg, #c0c0c0, #a0a0a0);
-				color: #2a1218;
+				color: #ffffff;
 			}
 			&.rank-third {
 				background: linear-gradient(135deg, #cd7f32, #a0522d);
-				color: #2a1218;
+				color: #ffffff;
 			}
 			&.rank-top {
-				background: rgba(233, 30, 99, 0.15);
-				color: #e91e63;
-				border: 1rpx solid rgba(34, 197, 94, 0.4);
+				background: rgba(76, 175, 80, 0.15);
+				color: #81c784;
+				border: 1rpx solid rgba(129, 199, 132, 0.45);
 			}
 			&.rank-circle {
-				background: rgba(233, 30, 99, 0.15);
-				color: #4ade80;
-				border: 1rpx solid rgba(34, 197, 94, 0.3);
+				background: rgba(76, 175, 80, 0.12);
+				color: #a5d6a7;
+				border: 1rpx solid rgba(129, 199, 132, 0.35);
 			}
 			&.rank-normal {
-				background: rgba(100, 100, 100, 0.3);
-				color: #854058;
+				background: rgba(255, 255, 255, 0.08);
+				color: rgba(255, 255, 255, 0.55);
 			}
 		}
 	}
@@ -366,12 +365,12 @@ export default {
 		align-items: center;
 		gap: 8rpx;
 		font-size: 26rpx;
-		color: #854058;
+		color: rgba(255, 255, 255, 0.5);
 		margin-bottom: 16rpx;
 		
 		.store-dot {
 			font-size: 18rpx;
-			color: #e91e63;
+			color: #66bb6a;
 		}
 	}
 
@@ -382,7 +381,7 @@ export default {
 		
 		.record-time {
 			font-size: 24rpx;
-			color: #683040;
+			color: rgba(255, 255, 255, 0.45);
 		}
 		
 		.record-score {
@@ -392,13 +391,13 @@ export default {
 			
 			.score-label {
 				font-size: 22rpx;
-				color: #854058;
+				color: rgba(255, 255, 255, 0.45);
 			}
 			
 			.score-value {
 				font-size: 34rpx;
 				font-weight: 700;
-				color: #c9a227;
+				color: #81c784;
 			}
 		}
 	}
@@ -410,9 +409,9 @@ export default {
 	.record-popup-title {
 		padding: 32rpx;
 		font-size: 32rpx;
-		color: #2a1218;
+		color: #fff;
 		text-align: center;
-		border-bottom: 1rpx solid #e098b0;
+		border-bottom: 1rpx solid rgba(255, 255, 255, 0.08);
 	}
 	.record-popup-list { max-height: 50vh; padding: 16rpx 0; }
 	.record-popup-item {
@@ -421,13 +420,13 @@ export default {
 		justify-content: space-between;
 		padding: 28rpx 32rpx;
 		font-size: 30rpx;
-		color: #2a1218;
-		&.active { color: #c9a227; }
-		.record-popup-check { color: #c9a227; font-size: 32rpx; }
+		color: rgba(255, 255, 255, 0.85);
+		&.active { color: #81c784; }
+		.record-popup-check { color: #66bb6a; font-size: 32rpx; }
 	}
 	.record-popup-actions {
 		display: flex;
-		border-top: 1rpx solid #e098b0;
+		border-top: 1rpx solid rgba(255, 255, 255, 0.08);
 		padding-bottom: calc(100rpx + env(safe-area-inset-bottom));
 		box-sizing: border-box;
 		.record-popup-btn {
@@ -435,8 +434,8 @@ export default {
 			padding: 28rpx;
 			font-size: 30rpx;
 			text-align: center;
-			&.cancel { color: #854058; }
-			&.confirm { color: #c9a227; font-weight: 500; }
+			&.cancel { color: rgba(255, 255, 255, 0.45); }
+			&.confirm { color: #81c784; font-weight: 500; }
 		}
 	}
 }

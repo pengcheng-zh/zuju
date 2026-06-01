@@ -24,7 +24,7 @@
 	</view>
 
 	<!-- 赋予荣誉弹窗（底部弹出） -->
-	<uni-popup ref="assignPopup" type="bottom" background-color="#f0c4d8">
+	<uni-popup ref="assignPopup" type="bottom" background-color="#141414">
 		<view class="assign-popup">
 			<view class="popup-header">
 				<text class="popup-title">选择荣誉</text>
@@ -161,15 +161,15 @@ export default {
 <style lang="scss" scoped>
 .page {
 	min-height: 100vh;
-	background: #ffd6e8;
-	color: #2a1218;
+	background: #0a0a0a;
+	color: #ffffff;
 	padding: 24rpx;
 }
 
 .user-header {
 	display: flex;
 	align-items: center;
-	background: #f0c4d8;
+	background: #141414;
 	border-radius: 16rpx;
 	padding: 24rpx;
 	margin-bottom: 24rpx;
@@ -185,12 +185,12 @@ export default {
 		.username {
 			font-size: 32rpx;
 			font-weight: 600;
-			color: #2a1218;
+			color: #ffffff;
 			margin-bottom: 6rpx;
 		}
 		.user-id {
 			font-size: 24rpx;
-			color: #854058;
+			color: rgba(255, 255, 255, 0.5);
 		}
 	}
 }
@@ -203,12 +203,12 @@ export default {
 
 	.section-title {
 		font-size: 28rpx;
-		color: #854560;
+		color: rgba(255, 255, 255, 0.5);
 		font-weight: 500;
 	}
 	.add-btn {
 		padding: 12rpx 28rpx;
-		background: #e91e63;
+		background: #2e7d32;
 		color: #fff;
 		font-size: 26rpx;
 		border-radius: 10rpx;
@@ -219,7 +219,7 @@ export default {
 .loading, .empty {
 	text-align: center;
 	padding: 60rpx;
-	color: #683040;
+	color: rgba(255, 255, 255, 0.35);
 	font-size: 26rpx;
 }
 
@@ -229,16 +229,16 @@ export default {
 	gap: 20rpx;
 
 	.honor-item {
-		background: #f0c4d8;
+		background: #141414;
 		border-radius: 16rpx;
 		overflow: hidden;
-		border: 1rpx solid #e098b0;
+		border: 1rpx solid #333333;
 
 		.honor-image {
 			width: 100%;
 			height: 160rpx;
 			display: block;
-			background: #fff0f5;
+			background: #1e1e1e;
 		}
 
 		.honor-footer {
@@ -254,7 +254,7 @@ export default {
 				.honor-name {
 					font-size: 28rpx;
 					font-weight: 600;
-					color: #2a1218;
+					color: #ffffff;
 					margin-bottom: 6rpx;
 					overflow: hidden;
 					text-overflow: ellipsis;
@@ -262,7 +262,7 @@ export default {
 				}
 				.honor-time {
 					font-size: 22rpx;
-					color: #683040;
+					color: rgba(255, 255, 255, 0.35);
 				}
 			}
 
@@ -289,7 +289,7 @@ export default {
 	width: 100%;
 	box-sizing: border-box;
 	padding: 32rpx 32rpx calc(env(safe-area-inset-bottom) + 32rpx);
-	background: #f0c4d8;
+	background: #141414;
 	border-radius: 24rpx 24rpx 0 0;
 
 	.popup-header {
@@ -301,11 +301,11 @@ export default {
 		.popup-title {
 			font-size: 32rpx;
 			font-weight: 600;
-			color: #2a1218;
+			color: #ffffff;
 		}
 		.popup-close {
 			font-size: 32rpx;
-			color: #683040;
+			color: rgba(255, 255, 255, 0.35);
 			padding: 8rpx;
 		}
 	}
@@ -313,7 +313,7 @@ export default {
 	.honor-loading, .honor-empty {
 		text-align: center;
 		padding: 40rpx;
-		color: #683040;
+		color: rgba(255, 255, 255, 0.35);
 		font-size: 26rpx;
 	}
 
@@ -326,20 +326,20 @@ export default {
 			align-items: center;
 			gap: 20rpx;
 			padding: 16rpx 0;
-			border-bottom: 1rpx solid #e098b0;
+			border-bottom: 1rpx solid #333333;
 			&:last-child { border-bottom: none; }
 
 			&.active {
-				.option-name { color: #e91e63; }
+				.option-name { color: #81c784; }
 			}
 
 			.option-img {
 				width: 120rpx;
 				height: 56rpx;
 				border-radius: 8rpx;
-				background: #fff0f5;
+				background: #1e1e1e;
 				flex-shrink: 0;
-				border: 1rpx solid #e098b0;
+				border: 1rpx solid #333333;
 			}
 
 			.option-info {
@@ -353,7 +353,7 @@ export default {
 
 			.option-check {
 				font-size: 32rpx;
-				color: #e91e63;
+				color: #81c784;
 				font-weight: 700;
 				flex-shrink: 0;
 			}
@@ -371,8 +371,8 @@ export default {
 			text-align: center;
 			font-size: 30rpx;
 			border-radius: 16rpx;
-			&.cancel { background: #e8a4bc; color: #8f4a62; }
-			&.confirm { background: #e91e63; color: #fff; font-weight: 600; }
+			&.cancel { background: #1e1e1e; color: rgba(255, 255, 255, 0.45); }
+			&.confirm { background: #2e7d32; color: #fff; font-weight: 600; }
 		}
 	}
 }
